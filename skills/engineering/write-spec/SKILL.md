@@ -3,9 +3,6 @@ name: write-spec
 description: "Turns agreed context from the conversation or supplied materials into a lightweight specification of behavior, technical decisions, and testing. Use when turning an agreed intent or discussion into a spec, or updating that spec with revised decisions. Not for feature specs or PRDs started from scratch, discovery interviews, traceable requirements or task plans, issue decomposition, or implementation."
 argument-hint: "[context]"
 compatibility: Registers the spec in a Linear or GitHub tracker when one is configured; otherwise writes it to docs/specs/.
-metadata:
-  inspired-by:
-    - "to-spec — https://github.com/mattpocock/skills/blob/main/skills/engineering/to-spec/SKILL.md"
 ---
 
 # Write Spec
