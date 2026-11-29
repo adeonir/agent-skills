@@ -28,5 +28,5 @@ Stop and report when the task contradicts the spec or the code, when a test is w
 Return only:
 {task, commits, verification: [{command, exit code, commit}], notes: [observation], blockers: [reason]}
 
-A blocker is a reason the task could not be finished. Anything else you observed — a behavior no test covers, a merge with nothing to merge, a limit of the change — is a note, and a note never blocks.
+A blocker is a reason the task could not be finished. Anything else you observed — a behavior no test covers, a manual check, a merge with nothing to merge, a limit of the change — is a note, and a note never blocks.
 ```
