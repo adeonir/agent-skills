@@ -44,11 +44,11 @@ ALWAYS use this exact template structure.
 - **Environments:** [the environments in use]
 - **CI/CD:** [how a change reaches production]
 
-## Non-Functional Requirements
+## Quality Requirements
 
-[For each NFR-N the design must satisfy, how the design meets it. Cite the NFR by ID; do not restate it. Cover only the requirements that shape the design.]
+[For each PRD quality requirement the design must satisfy, how the design meets it. Name the requirement in a few words; do not restate it. Cover only the requirements that shape the design.]
 
-- **[NFR-N]:** [how it is met]
+- **[Quality requirement]:** [how it is met]
 
 ## Conventions
 
@@ -68,4 +68,4 @@ ALWAYS use this exact template structure.
 
 - [[repository path]]([path relative to this document])
 
-MUST NOT contain: product KPIs, personas, journey walkthroughs, or restated PRD prose or requirement text — cite the PRD and NFR IDs instead; nor product framing; nor conversation narrative ("as discussed", "we agreed", "the user confirmed").
+MUST NOT contain: product KPIs, personas, journey walkthroughs, or restated PRD prose or requirement text — cite the PRD and name its requirements in a few words instead; nor product framing; nor conversation narrative ("as discussed", "we agreed", "the user confirmed").

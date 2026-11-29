@@ -1,6 +1,6 @@
 Use this template as written:
 <!--
-PRD skeleton. Delete every comment and replace every square-bracket slot before writing the file.
+PRD skeleton. Remove a priority subsection that has no requirements, and Later when nothing waits for a later release. Delete every comment and replace every square-bracket slot before writing the file.
 
 ALWAYS use this exact template structure.
 -->
@@ -10,44 +10,58 @@ ALWAYS use this exact template structure.
 - Created: [YYYY-MM-DD]
 - Updated: [YYYY-MM-DD]
 
-## 1. Problem
+## Problem
 
 [The pain, who has it, how they cope today, the evidence behind it (or an explicit hypothesis), and why it is worth solving now.]
 
-## 2. Audience
+## Audience
 
-- **[User profile]:** [context and main use cases]
+- [User profile]: [context and main use cases]
 
-## 3. Expected Outcome
+## Expected Outcome
 
 [What changes for the user once the problem is solved.]
 
-Primary metric: [the one metric that defines success] — [a number the user supplied, the target in words, or TBD]
+- Primary metric: [the one metric that defines success] — [a number the user supplied, the target in words, or TBD] — [how it is measured]
 
-## 4. Scope
+## Scope
 
-- FR-1 [P0 | P1 | P2] [requirement]
-- FR-2 [P0 | P1 | P2] [requirement]
-- FR-3 [P0 | P1 | P2] [requirement]
+### P0
+
+- [requirement, as user-visible behavior]
+
+### P1
+
+- [requirement]
+
+### P2
+
+- [requirement]
+
+### Later
+
+<!-- Optional: only when something waits for a later release. -->
+
+- [What waits for a later release] — [what would bring it in]
 
 ### Out of Scope
 
 - [What is left out] — [why it is out]
 
-## 5. Non-Functional Requirements
+## Quality Requirements
 
-- NFR-1 [quality the product needs: performance, security, accessibility, privacy, in words or with a number the user supplied]
+- [quality the product needs: performance, security, accessibility, privacy, in words or with a number the user supplied]
 
-## 6. Assumptions & Risks
+## Assumptions & Risks
 
-- **Assumption:** [what is taken as true; if wrong, the plan changes]
-- **Risk:** [what could invalidate the project] — [mitigation]
+- Assumption: [what is taken as true; if wrong, the plan changes]
+- Risk: [what could invalidate the project] — [mitigation]
 
-## 7. Open Questions
+## Open Questions
 
 - [ ] [Question with no safe default]
 
-## 8. References
+## References
 
 <!-- One link per line to a related document that exists, such as the Design Doc, an ADR, or research: the repository path as the link text and the path relative to this document as the target. Write a URL bare. Write `- None` when none exists. -->
 

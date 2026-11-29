@@ -26,7 +26,7 @@ Read [discovery.md](discovery.md) at the start of discovery, and [quality.md](qu
 
 Write a Design Doc when the project has technical choices worth recording, and keep it as short as the design allows.
 
-**Boundary with PRD:** the Design Doc never reframes the product. It cites the PRD and its NFR IDs and does not restate them. It is not visual or UI design, and not an exhaustive technical spec.
+**Boundary with PRD:** the Design Doc never reframes the product. It cites the PRD, names its quality requirements in a few words, and does not restate them. It is not visual or UI design, and not an exhaustive technical spec.
 
 **Boundary with ADR:** the Design Doc carries the foundation with one line of reasoning per stack choice. An ADR records a single decision and its trade-offs in full. When a stack choice has real trade-offs, see `## ADR Linkage`.
 
@@ -56,7 +56,7 @@ Apply [discovery.md](discovery.md) `## Reading Project Files`, then look for `do
 | PRD Section | Feeds Design Doc |
 |-------------|------------------|
 | Problem, Scope | Overview (a paragraph, no recap) |
-| Non-Functional Requirements | Non-Functional Requirements (how each is met) |
+| Quality Requirements | Quality Requirements (how each is met) |
 
 If no PRD exists, gather the required context during discovery.
 
@@ -90,12 +90,12 @@ If no PRD exists, gather the required context during discovery.
 
 **Complete when:** the design can be drawn (a component or system-context sketch) and the main entities and integrations are named to the depth the decisions require, no more.
 
-#### Topic 3: Infra, NFRs & Conventions
+#### Topic 3: Infra, Quality Requirements & Conventions
 
 **Opening questions:**
 
 - Where does the system run, in which environments, and how does a change reach production?
-- Which non-functional requirements shape the design, and how are they met?
+- Which quality requirements shape the design, and how are they met?
 
 **Ask follow-up when:**
 
@@ -103,7 +103,7 @@ If no PRD exists, gather the required context during discovery.
 - A requirement matters but lacks detail → "How does it change the design?"
 - Conventions are not documented elsewhere → ask for the folder structure, code patterns, and testing approach
 
-**Complete when:** hosting, environments, and CI/CD are stated, and each NFR that shapes the design has a way to be met. Leave out the rest instead of marking it N/A.
+**Complete when:** hosting, environments, and CI/CD are stated, and each quality requirement that shapes the design has a way to be met. Leave out the rest instead of marking it N/A.
 
 ### Phase 2: Drafting
 
@@ -114,7 +114,7 @@ Use the template below. Run the checks in [quality.md](quality.md) before writin
 - Overview is one paragraph plus the diagram, never a recap of the PRD.
 - Each stack item carries one line of justification; the full trade-offs live in the ADR.
 - Data Model, External Integrations, and Conventions are optional. Include them only when a decision needs them.
-- Non-Functional Requirements cite each NFR by ID and state how the design meets it, never the requirement text.
+- Quality Requirements name each PRD quality requirement in a few words and state how the design meets it, never the requirement text.
 - Mark unknowns as TBD rather than inventing technical answers.
 - The `## Sources` section holds the files and URLs the user supplied as input. References lists related documents that exist, such as the PRD and ADRs.
 
@@ -136,7 +136,7 @@ For a new document, read `<this-skill>/assets/design-doc.template.md`, copy its 
 | Data Model (optional) | Main entities and relationships | Topic 2 |
 | External Integrations (optional) | Third-party services and behavior on failure | Topic 2 |
 | Infra & Deploy | Hosting, environments, CI/CD | Topic 3 |
-| Non-Functional Requirements | How the design meets each NFR it shapes | Topic 3 |
+| Quality Requirements | How the design meets each quality requirement it shapes | Topic 3 |
 | Conventions (optional) | Folder structure, code patterns, testing, when not documented elsewhere | Topic 3 |
 | References | PRD, ADRs, and other related documents that exist | All phases |
 
@@ -149,7 +149,7 @@ Do not size the Design Doc by a fixed tier. Keep it as short as the design allow
 - Lead with the stack and architecture; that is the doc's value
 - Keep Overview to one paragraph; never duplicate PRD prose
 - Use Mermaid for diagrams — version-control friendly
-- Cover Infra, NFRs, and optional sections only where they shape the design
+- Cover Infra, quality requirements, and optional sections only where they shape the design
 - Track ADR linkage by adding `ADR-NNN` to the stack item it records
 - Update the document when implementation reveals new structure or decisions
 
@@ -175,7 +175,7 @@ Set `Updated:` to the current date and preserve `Created:`. Report any change th
 
 ## Anti-Pattern: Product Prose in Technical Sections
 
-Summarize the system in Overview with one paragraph. Do not repeat the PRD's Problem or Audience, and do not restate NFR text. Cite the PRD and the NFR IDs and remove repeated product content.
+Summarize the system in Overview with one paragraph. Do not repeat the PRD's Problem or Audience, and do not restate quality requirement text. Cite the PRD, name each quality requirement in a few words, and remove repeated product content.
 
 ## Anti-Pattern: Exhaustive Coverage
 

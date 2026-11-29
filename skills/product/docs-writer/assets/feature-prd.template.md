@@ -1,5 +1,5 @@
 Use this template as written:
-<!-- Feature PRD. ALWAYS use this exact template structure. Remove an optional section that has no content. Delete every comment and replace every square-bracket slot before writing the file. -->
+<!-- Feature PRD. ALWAYS use this exact template structure. Remove an optional section that has no content, and a priority subsection that has no requirements. Delete every comment and replace every square-bracket slot before writing the file. -->
 
 # Feature PRD: [Feature Name]
 
@@ -16,8 +16,23 @@ Use this template as written:
 
 ## Scope
 
-- FR-1 [P0 | P1 | P2] [requirement]
-- FR-2 [P0 | P1 | P2] [requirement]
+### P0
+
+- [requirement, as user-visible behavior]
+
+### P1
+
+- [requirement]
+
+### P2
+
+- [requirement]
+
+### Later
+
+<!-- Optional: only when something waits for a later release. -->
+
+- [What waits for a later release] — [what would bring it in]
 
 ### Out of Scope
 
@@ -27,14 +42,14 @@ Use this template as written:
 
 <!-- Optional: only when the feature has its own measurable impact. -->
 
-- [The metric, and a target only when the user supplied one.]
+- [The metric] — [a target only when the user supplied one, or TBD] — [how it is measured]
 
 ## Assumptions & Risks
 
-<!-- Optional. -->
+<!-- Optional: only when the feature carries an assumption or a risk. The project PRD always carries this section, because its discovery requires assumptions and risks to be named. -->
 
-- **Assumption:** [what is taken as true; if wrong, the plan changes]
-- **Risk:** [what could invalidate the feature] — [mitigation]
+- Assumption: [what is taken as true; if wrong, the plan changes]
+- Risk: [what could invalidate the feature] — [mitigation]
 
 ## Open Questions
 

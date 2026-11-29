@@ -1,6 +1,6 @@
 # PRD — Product Requirements Document
 
-Capture product requirements: problem, audience, expected outcome, and scope.
+Capture product requirements: problem, audience, expected outcome, scope, and quality requirements.
 
 ## Contents
 
@@ -13,7 +13,7 @@ Capture product requirements: problem, audience, expected outcome, and scope.
 
 ## Scope
 
-Product requirements only: problem, audience, expected outcome, scope. Never carries implementation content — no architecture, tech stack, UI components, API endpoints, or code-level decisions — nor strategic positioning (brand personality, anti-references). Architecture and implementation details belong to the Design Doc or ADR; positioning belongs to PRODUCT.
+Product requirements only: problem, audience, expected outcome, scope, and quality requirements. Never carries implementation content — no architecture, tech stack, UI components, API endpoints, or code-level decisions — nor strategic positioning (brand personality, anti-references). Architecture and implementation details belong to the Design Doc or ADR; positioning belongs to PRODUCT.
 
 A section is a technical decision in disguise when it presents two implementation options and asks the reader to choose — microservices vs monolith, SQL vs NoSQL, REST vs GraphQL, framework choice, deployment topology. Move that decision to the Design Doc or an ADR and leave a reference here.
 
@@ -47,7 +47,7 @@ Apply [discovery.md](discovery.md) `## Reading Project Files`, then check `docs/
 | Key Assumption | Assumptions | carry |
 | Open Questions | Open Questions | carry |
 
-Present each supplied topic as an interpretation for the user to confirm or correct. Do not repeat its opening questions. Run discovery for information the upstream document does not contain: audience, the requirements with their priority, order, and FR IDs, and NFRs.
+Present each supplied topic as an interpretation for the user to confirm or correct. Do not repeat its opening questions. Run discovery for information the upstream document does not contain: audience, the requirements with their priority and order, what waits for a later release, and the quality requirements.
 
 Do not copy rejected alternatives, Revision History, or the direction's name into the PRD. Carry only the confirmed problem, constraints, and criteria, expressed as product requirements.
 
@@ -121,7 +121,8 @@ The earlier direction supplies product intent. Codebase inspection supplies fact
 
 **Opening questions:**
 
-- What does the user need the product to do, and is each item a blocker for shipping the product (P0), a significant improvement with a workaround that can ship later (P1), or a low-impact improvement (P2)?
+- What does the user need the product to do, and is each item a blocker for shipping the product (P0), a significant improvement that ships in this release though a workaround exists (P1), or a low-impact improvement, the first cut when time runs short (P2)?
+- What waits for a later release, and what would bring it in?
 - What does the product deliberately not do?
 - What changes for the user once the problem is solved, and what could invalidate the project?
 
@@ -131,14 +132,14 @@ The earlier direction supplies product intent. Codebase inspection supplies fact
 - Requirements cover only the path where everything works → "What does the user see when this fails, comes back empty, or hits a limit?" Record the answer as user-visible behavior, never as the mechanism behind it.
 - Scope keeps expanding → "We started with X, now it's X+Y+Z. Should we narrow down?"
 - Features without clear user connection → "Which user profile needs this? What problem does it solve for them?"
-- No success measure → "What single metric would tell you this worked?"
+- No success measure → "What single metric would tell you this worked, and how is it measured?"
 - Quality needs (performance, security, accessibility, privacy) not mentioned → "Does the product have quality requirements beyond its features?"
 
 **Complete when:**
 
-- Each requirement carries a priority (P0, P1, P2) and, within a priority, the requirements are ordered from most to least important to the user; each Out of Scope item carries a reason
+- Each requirement carries a priority (P0, P1, P2) and, within a priority, the requirements are ordered from most to least important to the user; each Later item says what would bring it in; each Out of Scope item carries a reason
 - The expected outcome states what changes for the user
-- A primary metric exists or is marked TBD
+- A primary metric exists, with how it is measured, or is marked TBD
 - Assumptions and risks are named
 
 ### Phase 2: Validation
@@ -149,7 +150,7 @@ Challenge what was learned.
 2. **Question scope**: Is the scope realistic? If not, push back
 3. **Suggest simplifications**: Propose cuts when scope is ambitious. "How much does the user need X?"
 4. **Flag a fragile direction**: If the direction itself seems fragile after discovery, say so and recommend reopening the direction decision before specifying — the PRD does not generate or choose alternatives
-5. **Define scope**: Give each requirement a priority, order requirements within a priority from most to least important to the user, and record exclusions under Out of Scope
+5. **Define scope**: Give each requirement a priority, order requirements within a priority from most to least important to the user, record what waits for a later release under Later, and record exclusions under Out of Scope
 6. **Identify hypotheses**: What assumptions need evidence before or during implementation?
 
 ### Phase 3: Drafting
@@ -163,9 +164,9 @@ Challenge what was learned.
 **Drafting notes:**
 
 - Market & differentiation content, and any value proposition, go to PRODUCT, not PRD
-- Out of Scope lists what is left out, without FR IDs, each with the reason for exclusion
-- Reordering requirements never renumbers an FR ID
-- NFRs state the requirement without prescribing the mechanism ("search stays responsive on mobile networks", not "use Redis caching"). Add a number only when the user supplies one; otherwise keep the requirement in words
+- Requirements sit under the subsection of their priority; remove a priority subsection that has none
+- Later lists what waits for a later release, each with what would bring it in; Out of Scope lists what never enters, each with the reason for exclusion
+- Quality requirements state the requirement without prescribing the mechanism ("search stays responsive on mobile networks", not "use Redis caching"). Add a number only when the user supplies one; otherwise keep the requirement in words
 - Assumptions & Risks is a flat list; each risk carries its mitigation
 - Out-of-team blockers enter Assumptions & Risks; technical dependencies belong in the Design Doc
 
@@ -175,18 +176,19 @@ For a new document, read `<this-skill>/assets/prd.template.md`, copy its exact s
 
 ## PRD Schema
 
-8 numbered sections matching the template:
+The sections of the template:
 
 | Section | Content | Discovery Source |
 |---------|---------|-----------------|
-| 1. Problem | The pain, who has it, how they cope today, evidence, why it is worth solving | Topic 1: Problem |
-| 2. Audience | User profiles and main use cases | Topic 2: Users |
-| 3. Expected Outcome | What changes for the user and one primary metric | Topic 1: Problem, Topic 4: Scope |
-| 4. Scope | Requirements (FR-1...) with a priority (P0, P1, P2), from most to least important within a priority, and Out of Scope | Topic 4: Scope |
-| 5. Non-Functional Requirements | Quality requirements (NFR-1...) in words or with a supplied number | Topic 4: Scope |
-| 6. Assumptions & Risks | What is assumed and what could invalidate the project, with mitigations | Validation phase |
-| 7. Open Questions | Unresolved questions as a checklist | Validation phase |
-| 8. References | Links to related documents that exist | All phases |
+| Problem | The pain, who has it, how they cope today, evidence, why it is worth solving | Topic 1: Problem |
+| Audience | User profiles and main use cases | Topic 2: Users |
+| Expected Outcome | What changes for the user and one primary metric with how it is measured | Topic 1: Problem, Topic 4: Scope |
+| Scope | Requirements grouped under P0, P1, and P2, from most to least important within a priority, then Later and Out of Scope | Topic 4: Scope |
+| Quality Requirements | Performance, security, accessibility, or privacy needs in words or with a supplied number | Topic 4: Scope |
+| Assumptions & Risks | What is assumed and what could invalidate the project, with mitigations | Validation phase |
+| Open Questions | Unresolved questions as a checklist | Validation phase |
+| References | Links to related documents that exist | All phases |
+| Sources | Links to the files the user supplied as input | All phases |
 
 Topic 3 (Market & Differentiation) supplies PRODUCT, not the PRD.
 
@@ -196,7 +198,7 @@ Topic 3 (Market & Differentiation) supplies PRODUCT, not the PRD.
 - Challenge weak claims during discovery, validation, and updates.
 - Mark unknowns as TBD rather than inventing constraints or numbers
 - Discover PRODUCT if absent. Update only the requested parts if present.
-- Record a reason for exclusion on every Out of Scope item
+- Record a reason for exclusion on every Out of Scope item, and what would bring it in on every Later item
 - Reference only documents that exist; write `- None` when none exists
 
 ## Output

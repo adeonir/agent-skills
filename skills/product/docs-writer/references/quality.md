@@ -24,13 +24,13 @@ A section that keeps alternatives, such as an ADR's Alternatives Considered, rec
 
 Before writing any document to disk, verify:
 
-- [ ] No contradictions: read each statement that excludes or limits (an Out of Scope item) against each statement that requires (a functional requirement, a phase delivery). A pair that cannot both hold is a contradiction — resolve it with the user.
+- [ ] No contradictions: read each statement that excludes or limits (an Out of Scope item) against each statement that requires (a requirement under P0, P1, or P2). A pair that cannot both hold is a contradiction — resolve it with the user.
 - [ ] No unresolved TBDs that block the document's purpose
 - [ ] Scope is focused (one document, one purpose)
 - [ ] Cross-references to other docs are valid
 - [ ] Every claim that another document says something was checked against that document: read the passage and cite it as file:line
 - [ ] Requirements are concrete (no vague adjectives) and carry no invented numbers
-- [ ] In a PRD or a feature PRD, every requirement serves the stated problem; resolve one that does not with the user, by cutting it or moving it to Out of Scope
+- [ ] In a PRD or a feature PRD, every requirement serves the stated problem; resolve one that does not with the user, by cutting it or moving it to Later or Out of Scope
 - [ ] The document declares and does not narrate, per `## Declare, Don't Narrate`
 
 **If any check fails, fix the document, run that check again, and write only after it passes.** Apply all checks to both new and updated documents.
@@ -63,17 +63,21 @@ When the document is an ADR, additionally verify:
 
 ## Document Boundaries
 
-Apply these boundaries to the PRD and Design Doc. Keep each subject in its owning document and link to it from related documents.
+Apply these boundaries to the PRD, the feature PRD, the Design Doc, and the feature design doc. Keep each subject in its owning document and link to it from related documents.
 
-**When the document is a PRD, verify:**
+**When the document is a PRD or a feature PRD, verify:**
 
 - [ ] Nothing the template's `MUST NOT contain` line names appears in any section
-- [ ] NFRs state the requirement without prescribing the mechanism ("search stays responsive on mobile networks" not "use Redis caching")
+- [ ] Quality requirements state the requirement without prescribing the mechanism ("search stays responsive on mobile networks" not "use Redis caching")
+
+**When the document is a feature design doc, verify:**
+
+- [ ] Nothing the template's `MUST NOT contain` line names appears in any section
 
 **When the document is a Design Doc, verify:**
 
 - [ ] Overview is one paragraph plus a diagram and does not duplicate the PRD's Problem or Audience
-- [ ] PRD requirements are cited by ID, not restated
+- [ ] PRD requirements are named in a few words, not restated
 - [ ] No product framing prose ("users will love...", "this drives engagement...") in any section
 
 ## Design Doc-Specific Gates
@@ -81,6 +85,6 @@ Apply these boundaries to the PRD and Design Doc. Keep each subject in its ownin
 When the document is a Design Doc, additionally verify:
 
 - [ ] Every Stack item carries a one-line justification, and `ADR-NNN` where an ADR records the choice
-- [ ] Non-Functional Requirements cite each NFR by ID and state how the design meets it, never the requirement text
+- [ ] Quality Requirements name each PRD quality requirement in a few words and state how the design meets it, never the requirement text
 - [ ] Optional sections appear only where they shape the design — no exhaustive coverage of axes with no decision behind them
 - [ ] The `## Sources` section holds supplied input; References lists related documents that exist

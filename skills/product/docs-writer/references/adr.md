@@ -51,7 +51,7 @@ Scan project documents for decisions that might need their own ADR:
 |--------|---------------------|
 | `PROJECT.md` | `## Decisions` entries not yet recorded as ADRs |
 | `docs/product/design-doc.md` | `## Stack` items without an `ADR-NNN` (candidates for promotion) |
-| `docs/product/PRD.md` | Constraints, NFR rationale, research notes |
+| `docs/product/PRD.md` | Constraints, quality requirement rationale, research notes |
 
 Read `PROJECT.md` only when it exists. Keep an entry as a candidate only when it meets the conditions under `## Scope` and none of `## When NOT to Write an ADR`.
 

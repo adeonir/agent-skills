@@ -25,9 +25,8 @@ For a feature request that asks for both documents, load `feature-prd.md` first 
 
 ```mermaid
 flowchart TD
-    trigger --> detect --> load --> locate --> drafting
-    locate -.->|"document absent"| full[full discovery] -.-> drafting
-    locate -.->|"document exists"| update
-    locate -.->|ADR| record
-    archive --> select --> move
+    request --> type{document type}
+    type -->|document absent| discovery --> validation --> drafting --> quality[quality checks] --> write
+    type -->|document exists| update[update requested parts] --> quality
+    type -->|archive feature| archive[select folders and move]
 ```
