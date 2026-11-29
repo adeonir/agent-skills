@@ -38,7 +38,7 @@ npx skills add adeonir/agent-skills/<skill-name>
 | **[to-tasks](skills/engineering/to-tasks)** | Break the work in the conversation or in supplied material into tasks with their blocking issues, as sub-issues when an issue is supplied |
 | **[tracker-config](skills/engineering/tracker-config)** | Configure tracker destinations and operate issues through Linear or GitHub |
 | **[write-intents](skills/engineering/write-intents)** | Turn inputs into concrete intents with the user |
-| **[write-spec](skills/engineering/write-spec)** | Turn agreed context into a behavior and technical specification tracked as an issue |
+| **[write-spec](skills/engineering/write-spec)** | Turn agreed context into a behavior and technical specification, saved as a tracker issue or in `docs/specs/` |
 
 ### Product
 
@@ -158,6 +158,7 @@ docs/
 ├── design/         # design-md-builder: locked direction (moodboard.md) · craft-ui: chosen mockup · storytelling: storytelling.md
 ├── intents/        # write-intents: <id>-<slug>.md per intent
 ├── product/        # briefing: briefing.md · brainstorm: brainstorm.md · docs-writer: project PRD · copywriting: copy.yaml · app-flow: FLOWS.md
+├── specs/          # write-spec: <NNN>-<slug>.md per spec when no tracker is configured
 └── tech/           # docs-writer: design-doc
 
 GLOSSARY.md         # domain-modeling: canonical domain terms
