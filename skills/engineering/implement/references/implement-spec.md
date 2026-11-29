@@ -14,7 +14,7 @@ Progress:
 - [ ] Step 4: Investigate, when the tasks need it
 - [ ] Step 5: Dispatch the ready tasks
 - [ ] Step 6: Integrate each finished task; return to Step 5 while ready tasks remain
-- [ ] Step 7: Run the agent checks
+- [ ] Step 7: Run the agent checks and write the playbook
 - [ ] Step 8: Write the notes
 - [ ] Step 9: Review, with `--review`
 - [ ] Step 10: Report
@@ -42,7 +42,25 @@ Progress:
 
    Return to Step 5 while ready tasks remain. When no task is ready or running, remove `.artifacts/implement/[issue-id]/worktrees/` if it is empty. Done when no task is ready or running.
 
-7. **Run the agent checks.** Skip this step when the spec's testing decisions list no check an agent runs, or when any task in scope is not integrated. Create the check worktree with `git worktree add --detach .artifacts/implement/[issue-id]/worktrees/checks [integration branch]`, after removing one an earlier run left there with `git worktree remove --force`. Run the project in the check worktree and run each check the spec's testing decisions list for an agent, computer use included, comparing the observed result with the expected one. A check whose observed result differs from the expected one is a blocker, with the check and the observed result as its reason. Then run `git worktree remove` on the check worktree from the main checkout, and remove `.artifacts/implement/[issue-id]/worktrees/` if it is empty. Done when every check has a result and the check worktree is removed, or when the step is skipped.
+7. **Run the agent checks and write the playbook.** Skip this step when any task in scope is not integrated. When the spec's testing decisions list no check an agent runs, skip to the playbook. Create the check worktree with `git worktree add --detach .artifacts/implement/[issue-id]/worktrees/checks [integration branch]`, after removing one an earlier run left there with `git worktree remove --force`. Run the project in the check worktree and run each check the spec's testing decisions list for an agent, computer use included, comparing the observed result with the expected one. A check whose observed result differs from the expected one is a blocker, with the check and the observed result as its reason. Then run `git worktree remove` on the check worktree from the main checkout, and remove `.artifacts/implement/[issue-id]/worktrees/` if it is empty. When the spec's testing decisions list a manual check, write `.artifacts/implement/[issue-id]/playbook.md`, replacing the file an earlier run left, with one section per manual check, taken from the spec:
+
+   ```markdown
+   # Playbook: [issue-id] [spec title]
+
+   Integration branch: [name]
+   Setup: [how to run the project, shared by every check]
+
+   ## [short name of the check]
+
+   - [ ] Status
+   - Conditions: [state or data needed before starting]
+   - Steps:
+     1. [action]
+   - Expected: [observable result]
+   - Result: [empty until run; what was observed when it fails]
+   ```
+
+   Done when every agent check has a result, the check worktree is removed, and the playbook holds every manual check, or when the step is skipped.
 
 8. **Write the notes.** Append to `.artifacts/implement/[issue-id]/notes.md`, creating the directory when it is missing, the `## Notes` heading when the file lacks it, and one line per observation from the implementer and merger reports, each prefixed with its task ID: `[task-id]: [observation]`. An observation that spans tasks gets a line of its own with no prefix. `review-lens` reads this file. Done when every observation from the implementer and merger reports is in the file.
 
@@ -66,6 +84,7 @@ Progress:
    Notes: [each observation from the implementer and merger reports, or none]
    Not started: [each task still waiting on a blocker, or none]
    Checks: [each agent check with passed or failed and the observed result; or skipped, with the reason]
+   Playbook: [path of the playbook, or none]
    Review: [mode, each fix commit, the verification, and each finding left unapplied; or skipped or blocked, with the reason]
    Spec compliance: [each finding for the user to decide, or none; or not reviewed]
    ```
