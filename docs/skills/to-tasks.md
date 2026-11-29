@@ -22,20 +22,19 @@ flowchart TD
 | Investigation | Prefactor candidates, wide mechanical changes, and answered open questions, including the spec's open notes |
 | Breakdown | Tasks cut as vertical slices that together cover the spec, each with its blocking tasks |
 | Breakdown review | User-approved titles, one-line summaries, and blocking tasks |
-| Registration | One sub-issue per task, or one entry per task in the spec file |
+| Registration | One sub-issue per task, with its blocking tasks |
 | Review | User-approved tasks |
 
 ## Usage
 
 ```text
 /to-tasks break this spec issue into tasks
-/to-tasks split docs/specs/001-export-csv.md into tasks
 ```
 
 ## Output
 
-For a spec issue, one sub-issue per task with the `task` label and its blocking issues. For a spec file, a `## Tasks` section at the end of the file, with one entry per task: an ID such as `001-01`, a `Blocked by:` line, and the task body.
+One sub-issue of the spec issue per task, with the `task` label and its blocking tasks.
 
 ## Requirements
 
-A connected tracker tool or authenticated CLI when the spec is an issue. None when the spec is a file.
+A connected tracker tool or authenticated CLI.

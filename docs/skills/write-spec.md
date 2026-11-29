@@ -20,7 +20,7 @@ flowchart TD
 | Investigation | Grounded decisions, unverified claims marked, and a recommended test boundary |
 | Open decisions | Each open decision answered, delegated by the user, or recorded in Notes |
 | Specification | Draft spec with problem, current state, decision, behavior, out of scope, implementation and testing decisions, notes, and references |
-| Save | One tracker issue with the `spec` label, or one file in `docs/specs/` |
+| Save | One tracker issue with the `spec` label |
 | Review | User-approved spec, with the test boundary confirmed |
 
 ## Usage
@@ -33,8 +33,8 @@ flowchart TD
 
 ## Output
 
-One spec per unit of work. With a configured tracker, the spec is an issue with the `spec` label. Without one, the spec is `docs/specs/NNN-<title-in-kebab-case>.md`, where `NNN` is the next three-digit number in the folder.
+One tracker issue per spec, with the `spec` label, reviewed in the tracker.
 
 ## Requirements
 
-None. A connected tracker tool or authenticated CLI is used when the project configures one.
+A connected tracker tool or authenticated CLI.

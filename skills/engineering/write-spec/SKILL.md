@@ -2,7 +2,7 @@
 name: write-spec
 description: "Turns agreed context from the conversation or supplied materials into a lightweight specification of behavior, technical decisions, and testing. Use when turning an agreed intent or discussion into a spec, or updating that spec with revised decisions. Not for feature specs or PRDs started from scratch, discovery interviews, traceable requirements or task plans, issue decomposition, or implementation."
 argument-hint: "[context]"
-compatibility: Registers the spec in a Linear or GitHub tracker when one is configured; otherwise writes it to docs/specs/.
+compatibility: Requires a Linear or GitHub tracker.
 ---
 
 # Write Spec
@@ -33,9 +33,9 @@ Progress:
 
 4. **Draft the spec.** Write the work title and fill every section in Spec format, in the glossary's terms when the project has a glossary. Check the draft against the context and code evidence: split each requested behavior and constraint into its clauses and name, for each clause, the acceptance line or decision that carries it at its stated strength, keeping that mapping out of the spec. Check that each section follows its rule. If a check fails, correct the draft and repeat it. Done when the draft passes both checks.
 
-5. **Save the draft.** Save only a draft that passed the Step 4 checks. When the project has a configured issue tracker, use it: when updating an existing spec issue, replace its title and body with the draft; otherwise create an issue from the draft and apply the `spec` label, creating the label when it does not exist. Without a tracker, write the draft to `docs/specs/NNN-<title-in-kebab-case>.md`, with the title as the `#` heading and `NNN` as the next three-digit number after the highest one in `docs/specs/`; when updating an existing spec file, replace its content and keep any `## Tasks` section at its end unchanged. Verify that the saved spec matches the draft. Done when the draft has one verified issue or file.
+5. **Save the draft.** Save only a draft that passed the Step 4 checks. Use the project's configured issue tracker. When updating an existing spec issue, replace its title and body with the draft; otherwise create an issue from the draft and apply the `spec` label, creating the label when it does not exist. Verify that the saved spec matches the draft. Done when the draft has one verified issue.
 
-6. **Review the saved spec.** Return the issue link or the file path and ask the user to review the spec there, including the recommended test boundary. Before each correction, read the issue or file again and keep the edits the user made in it. Classify the correction: spec content goes through Steps 4 and 5; a constraint on how the work is executed binds the implementing agent, not the spec, and stays out of it. Done when the user has approved the spec.
+6. **Review the saved spec.** Return the issue link and ask the user to review the spec there, including the recommended test boundary. Before each correction, read the issue again and keep the edits the user made in it. Classify the correction: spec content goes through Steps 4 and 5; a constraint on how the work is executed binds the implementing agent, not the spec, and stays out of it. Done when the user has approved the spec.
 
 ## Spec format
 
