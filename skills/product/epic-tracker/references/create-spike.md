@@ -66,7 +66,7 @@ Apply the resumption gate before proceeding:
 
 Done when the template is filled and the gate passes.
 
-**Step 3. Validate the exit criteria.** Read [ac-validation.md](ac-validation.md) and run its rules on the drafted conditions. A spike's conditions carry no requirement link, so the rules are the whole validation. If any rule fails: surface the structured error (condition, rule name, suggested fix), do not proceed to push. Loop back to Step 2 until the user fixes the conditions. Validation runs locally, before any tracker round-trip. Done when every rule passes.
+**Step 3. Validate the exit criteria.** Read [ac-validation.md](ac-validation.md) and run its rules on the drafted conditions. The rules are the whole validation for a spike. If any rule fails: surface the structured error (condition, rule name, suggested fix), do not proceed to push. Loop back to Step 2 until the user fixes the conditions. Validation runs locally, before any tracker round-trip. Done when every rule passes.
 
 **Step 4. Dispatch.** Dispatch the draft through `tracker.md` "Create", passing the parent epic's id when the spike has one, so it is created as that epic's child. The tracker is the source of truth; nothing is written locally. An explicit destination follows `tracker.md` "Explicit Override". Done when the tracker returns the spike's id and URL.
 

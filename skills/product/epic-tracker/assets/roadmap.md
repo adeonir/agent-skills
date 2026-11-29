@@ -20,7 +20,7 @@ sources:
 {{One to three sentences on the outcome the epic delivers and its boundary.}}
 
 - **Driven by:** {{outcome or requirement that motivates this epic}}
-- **Requirements:** {{FR/BR/EC/NFR IDs this epic owns — omit the field when the epic owns none}}
+- **Requirements:** {{the PRD requirements this epic owns, each in a few words, separated by semicolons — omit the field when the epic owns none}}
 - **Blocked by:** {{epic titles in kebab case that this one depends on — omit the field when nothing blocks it}}
 - **Tags:** {{foundation | high-risk | external-dependency | validation, comma-separated — omit the field when none applies}}
 
@@ -30,7 +30,7 @@ sources:
 | --- | --- |
 | {{condition the release must meet}} | {{check that proves it}} |
 
-MUST NOT contain, in any entry: deadlines or dates, per-task detail, section numbers, `ADR-NNN`, or implementation specifics. The frontmatter's `updated` is the only permitted date. Inside an entry, requirement IDs appear only in the `Requirements` field and dependencies only in the `Blocked by` field. The Definition of Done may cite requirement IDs, and carries no dates, section numbers, or `ADR-NNN`. Tags are short signals only; they never replace the outcome description or introduce scheduling.
+MUST NOT contain, in any entry: deadlines or dates, per-task detail, section numbers, `ADR-NNN`, or implementation specifics. The frontmatter's `updated` is the only permitted date. Inside an entry, requirements appear only in the `Requirements` field and dependencies only in the `Blocked by` field. The Definition of Done may name requirements, and carries no dates, section numbers, or `ADR-NNN`. Tags are short signals only; they never replace the outcome description or introduce scheduling.
 ````
 
 Serialize the settled set: this file owns the roadmap's form, never its content. Never reorder, re-partition, or re-derive an entry here.

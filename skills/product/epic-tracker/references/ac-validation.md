@@ -1,25 +1,25 @@
 # AC Validation
 
-Enforce the checklist of conditions on Task, Spike, and Bug create and on edits that change a condition. Each condition is one checklist line, optionally ending with one requirement link. A well-formed line keeps each condition testable and parseable; a malformed one is ambiguous to anything that consumes it. Shape is what this reference judges — how many outcomes a condition carries is settled while it is drafted, and what it promises is measured against the requirement it links, upstream, where the epic is in hand.
+Enforce the checklist of conditions on Task, Spike, and Bug create and on edits that change a condition. Each condition is one checklist line. A well-formed line keeps each condition testable and parseable; a malformed one is ambiguous to anything that consumes it. Shape is what this reference judges — how many outcomes a condition carries is settled while it is drafted, and what it promises is measured against the epic's requirements, upstream, where the epic is in hand.
 
 ## Contents
 
 - Condition Schema
 - Workflow
-- Requirement linkage
+- Requirements
 - Read-path tolerance
 - Guidelines
 - Error Handling
 
 ## Condition Schema
 
-Each condition is a checklist line under `## Acceptance Criteria` (`## Exit Criteria` on a spike): `- [ ]`, then the condition, then an optional requirement link — ` — ` followed by one `FR/NFR` id.
+Each condition is a checklist line under `## Acceptance Criteria` (`## Exit Criteria` on a spike): `- [ ]`, then the condition.
 
 ````markdown
 ## Acceptance Criteria
 
-- [ ] A signed-in user can reset their password without contacting support — FR-3
-- [ ] A reset link stops working 15 minutes after it is issued — FR-4
+- [ ] A signed-in user can reset their password without contacting support
+- [ ] A reset link stops working 15 minutes after it is issued
 - [ ] The reset screen is reachable from the sign-in screen
 ````
 
@@ -28,10 +28,7 @@ Rules:
 - One line is one condition, one outcome.
 - The line starts with `- [ ]`.
 - The condition text is non-empty.
-- The requirement link is optional; when present it is the final element of the line and names exactly one id matching `FR/NFR-<n>` — a single id, never a list.
-- A spike's or bug's conditions carry no requirement link.
-- No two conditions share the same text once their requirement links are removed.
-- Keep this shape stable; the link is parsed from the end of the line.
+- No two conditions share the same text.
 
 ## Workflow
 
@@ -43,24 +40,23 @@ Resolve `<this-skill>` to the directory the `SKILL.md` was read from. Pass the w
 python3 <this-skill>/scripts/validate_conditions.py --type <task|spike|bug>
 ```
 
-The script reads the section under `## Acceptance Criteria`, or `## Exit Criteria` on a spike, up to the next `## ` heading. Every line opening with a checklist marker begins a new condition, and a following line with no marker continues it. It splits the requirement link off at the last spaced dash (`—`, `–`, or `-`) when the text after that dash begins with `FR` or `NFR`; a dash followed by anything else is prose and stays in the condition text.
+The script reads the section under `## Acceptance Criteria`, or `## Exit Criteria` on a spike, up to the next `## ` heading. Every line opening with a checklist marker begins a new condition, and a following line with no marker continues it.
 
 It tolerates tracker normalization: trailing whitespace, blank lines between items, `*` for `-`, a checked box `[x]` for `[ ]`, escaped brackets, and items rewrapped across lines.
 
-On a pass it exits 0 and prints each condition's number and link. On a failure it exits 1 and prints one error per failed rule.
+On a pass it exits 0 and prints the number of conditions. On a failure it exits 1 and prints one error per failed rule on stderr.
 
 ### 2. The rules
 
-The script enforces V1-V4 against the parsed conditions and the raw section text. Every rule is strict.
+The script enforces V1-V3 against the parsed conditions and the raw section text. Every rule is strict.
 
 | # | Rule | Trigger |
 |---|------|---------|
 | V1 | The artifact has at least one condition | parse yields zero checklist lines |
 | V2 | Each condition has text | a checklist line with no text after the marker, or text under the heading before the first checklist line |
-| V3 | No duplicate condition | two conditions with identical normalized text, requirement link excluded |
-| V4 | The requirement link is one well-formed id | a spaced dash followed by `FR` or `NFR` is present but its value is not exactly one `FR/NFR-<n>` id (a list, or malformed), or a spike or bug condition carries any requirement link |
+| V3 | No duplicate condition | two conditions with identical normalized text |
 
-What a condition asserts beyond its requirement — a timing, a count, a threshold, a mechanism, an extra outcome — is not checked here. Its source is the requirement the condition links, and this reference holds the id, never the epic that carries the statement. See Requirement linkage below.
+What a condition asserts beyond its requirement — a timing, a count, a threshold, a mechanism, an extra outcome — is not checked here. Its source is a requirement the epic declares, and this reference reads the task in isolation. See Requirements below.
 
 ### 3. Report
 
@@ -78,21 +74,18 @@ Artifact fails V1: no checklist lines under the criteria heading. Add at least o
 Condition 2 fails V2: empty condition. Write the condition after the marker, or remove the line.
 
 Condition 3 fails V3: duplicate of condition 1. Remove or differentiate one of them.
-
-Condition 1 fails V4: link "FR-3, FR-4" names two ids. Name exactly one requirement per condition; split the condition if it operationalizes two.
 ```
 
 If any rule fails: do not dispatch. The caller (the validation step of `create-task.md`, `create-spike.md`, or `report-bug.md`, or `edit-artifact.md`) loops back to Draft until the user fixes the conditions.
 
-## Requirement linkage
+## Requirements
 
-V4 checks the shape of a requirement link. Three further relations hold across the epic↔task boundary — none parsed here (this reference reads the task's section in isolation), all owned by the create/edit flow that has the parent epic in hand:
+Two relations hold across the epic↔task boundary — neither checked here (this reference reads the task's section in isolation), both owned by the create/edit flow that has the parent epic in hand:
 
-- **Link validity** — a present link references a requirement the parent epic declares in its `## Requirements`. This reference cannot check it: it reads the task in isolation and holds the id, never the epic. `create-task.md` Step 3 runs it, right after V1-V4, with the epic it fetched in Step 1; a dangling id routes back to fix.
-- **Bound provenance** — a bound in a condition traces to the statement of the requirement it links. Resolving the id yields the statement, so `create-task.md` Step 3 runs this on the same resolution as link validity.
-- **Requirement coverage** — every requirement the epic declares is operationalized by ≥1 link across its children: a condition on a task. It is settled in two halves, neither here: `break-down-epic.md` assigns each of the epic's requirement IDs to the child that will carry it, and `create-task.md` confirms that child wrote a link for every ID it was assigned. Coverage then holds by construction — no pass re-checks it across the children afterward.
+- **Bound provenance** — a bound in a condition traces to a requirement the epic declares. `create-task.md` Step 3 checks it, right after V1-V3, with the epic it fetched in Step 1.
+- **Requirement coverage** — every requirement the epic declares is demonstrated by a condition on at least one of its tasks. It is settled in two halves, neither here: `break-down-epic.md` assigns each of the epic's requirements to the child that will carry it, and `create-task.md` confirms that child's conditions demonstrate every requirement it was assigned. Coverage then holds by construction — no pass re-checks it across the children afterward.
 
-The link stays optional per condition: a condition may be implied quality with no backing requirement. What this reference enforces is shape (V4); the three relations above hold upstream.
+A condition may demonstrate no requirement: it may be implied quality with no backing requirement. What this reference enforces is shape; the two relations above hold upstream.
 
 ## Read-path tolerance
 

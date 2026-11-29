@@ -13,8 +13,8 @@ Read [tracker.md](tracker.md) and run its Resolve the Tracker step before editin
 | Type | Template | Body fields | Metadata |
 | ---- | -------- | ----------- | -------- |
 | Epic | [epic.md](../assets/epic.md) | title, outcome, why, scope, success criteria, requirements, open questions, references | `blocked_by`, `priority` |
-| Task | [task.md](../assets/task.md) | title, summary, conditions, references | `blocked_by`, `priority`, `estimate` |
-| Spike | [spike.md](../assets/spike.md) | title, question, why, scope, exit criteria, deliverable, references | `blocked_by`, `priority`, `estimate` |
+| Task | [task.md](../assets/task.md) | title, summary, conditions, out of scope, open questions, references | `blocked_by`, `priority`, `estimate` |
+| Spike | [spike.md](../assets/spike.md) | title, question, why, scope, out of scope, exit criteria, deliverable, references | `blocked_by`, `priority`, `estimate` |
 | Bug | [bug.md](../assets/bug.md) | title, summary, repro steps, behavior, signals, environment, workaround, conditions, references | severity, `priority`, `estimate`, `blocked_by` |
 
 ## Workflow
@@ -37,14 +37,14 @@ Progress:
 
 **Step 3. Reconcile.** Run the check for the artifact's type before validating:
 
-- **Epic.** When `## Requirements` changes, the requirement links on the children's conditions may dangle. Run `list_artifacts` filtered to this epic's tasks, then `fetch_artifact` on each to read the requirement links on its conditions — the listing carries no body. Surface which children reference a removed ID and settle them before writing; a requirement is not silently dropped from under its children.
+- **Epic.** When `## Requirements` changes, the children's conditions may demonstrate a requirement the epic no longer owns, or a changed requirement no condition demonstrates. Run `list_artifacts` filtered to this epic's tasks, then `fetch_artifact` on each to read its conditions — the listing carries no body. Surface which children demonstrate a removed or changed requirement and settle them before writing; a requirement is not silently dropped from under its children.
 - **Task.** Reconcile the Summary and the conditions in whichever direction the edit moved. The Summary states the outcome the task owes and the conditions demonstrate it; they are drafted together and describe the same thing, one in prose and one in verifiable conditions. An edit that moves one half and leaves the other behind ships a task whose two halves disagree. When the conditions changed, bring the Summary to the outcome the task now owes. When the Summary changed, check that the conditions still demonstrate the outcome it now states — an outcome no condition demonstrates is a coverage hole to settle with the user, not prose to leave standing.
 - **Spike.** Reconcile the Question and the Exit Criteria in whichever direction the edit moved. The Question states what must be answered and the conditions say when it is.
 - **Bug.** Reconcile Expected Behavior and the conditions. The first condition restates the expected behavior as a check.
 
 Done when the two halves agree, or the epic's children are settled.
 
-**Step 4. Re-validate only when the conditions changed.** On a task, spike, or bug, read [ac-validation.md](ac-validation.md) and run its rules, including when a requirement link was added, removed, or re-pointed. On a task, then resolve each requirement link against the epic's `## Requirements`, as `create-task.md` Step 3 does. That resolution needs the epic: the `fetch_artifact` in Step 1 returns the task's `parent`, so `fetch_artifact` on that id reads it — a standalone task has no parent and stops at the rules. An edit that leaves the conditions untouched skips validation; the existing conditions are preserved as written. Done when the rules pass, or the conditions are untouched.
+**Step 4. Re-validate only when the conditions changed.** On a task, spike, or bug, read [ac-validation.md](ac-validation.md) and run its rules. On a task, then check each condition against the epic's `## Requirements`, as `create-task.md` Step 3 does. That resolution needs the epic: the `fetch_artifact` in Step 1 returns the task's `parent`, so `fetch_artifact` on that id reads it — a standalone task has no parent and stops at the rules. An edit that leaves the conditions untouched skips validation; the existing conditions are preserved as written. Done when the rules pass, or the conditions are untouched.
 
 **Step 5. Dispatch.** Dispatch the update through `tracker.md` "Update", which refetches immediately before writing. When someone wrote in between, it re-applies this edit onto their body rather than over it, and reports what merged. On a task, spike, or bug, the condition contract runs again on that merged result, because the validation in Step 4 saw the draft, not what will be written. Two identical conditions is the ordinary outcome of a merge, and the duplicate rule is what catches it. Done when `update_artifact` succeeds.
 

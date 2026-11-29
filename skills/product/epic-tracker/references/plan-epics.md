@@ -46,7 +46,7 @@ Copy this checklist and tick it off:
 Progress:
 - [ ] Step 1: Derive the candidate epics
 - [ ] Step 2: Score and order them
-- [ ] Step 3: Partition the requirement IDs
+- [ ] Step 3: Partition the requirements
 - [ ] Step 4: Set each epic's blocked_by
 - [ ] Step 5: Group into milestones
 - [ ] Step 6: Settle with the user. If the user changes the set, return to the step it affects
@@ -55,31 +55,25 @@ Progress:
 - [ ] Step 9: Report
 ```
 
-**Step 1. Derive the candidates.** Read [derivation.md](derivation.md) and cluster the PRD into epics by its seams — user outcomes as the primary seams, NFRs that serve several outcomes as foundation epics. **Translate, don't replicate** — PRD tokens (section numbers, doc framing) never cross into an entry. Done when every candidate carries its one-line boundary.
+**Step 1. Derive the candidates.** Read [derivation.md](derivation.md) and cluster the PRD into epics by its seams — user outcomes as the primary seams, quality requirements that serve several outcomes as foundation epics. **Translate, don't replicate** — PRD tokens (section numbers, doc framing) never cross into an entry. Done when every candidate carries its one-line boundary.
 
-**Step 2. Evaluate and order.** Read [ice-scoring.md](ice-scoring.md) and score the candidates. Order the set: **flow-dependency is primary and bounds the sequence** — an epic never precedes one it depends on — and **ICE decides within that bound**, breaking ties among unblocked peers. Where the ICE order differs from the PRD's order of requirements, keep the ICE order and state the difference and its reason at Step 6. Done when the set has one order.
+**Step 2. Evaluate and order.** Read [ice-scoring.md](ice-scoring.md) and score the candidates. Order the set: **flow-dependency is primary and bounds the sequence** — an epic never precedes one it depends on — and **ICE decides within that bound**, breaking ties among unblocked peers. Where the ICE order differs from the PRD's priorities or its order of requirements, keep the ICE order and state the difference and its reason at Step 6. Done when the set has one order.
 
-**Step 3. Partition the requirements.** Assign every in-scope PRD requirement ID (`FR/NFR`) to **exactly one** epic: no orphans (every ID lands on an epic, or its omission is confirmed), no duplicates (an ID on two epics means the boundary is wrong). An epic with no requirements is legitimate — validation or enabling work derives from no PRD line. The partition works in **IDs only**; the statement behind each ID stays in the PRD, resolved by `create-epic.md` when it drafts the epic body.
+**Step 3. Partition the requirements.** Assign every in-scope PRD requirement — each line under the Scope priorities and under Quality Requirements — to **exactly one** epic: no orphans (every requirement lands on an epic, or its omission is confirmed), no duplicates (a requirement on two epics means the boundary is wrong). Later and Out of Scope items are not requirements and are not assigned. An epic with no requirements is legitimate — validation or enabling work derives from no PRD line.
 
-Check the partition. Resolve `<this-skill>` to the directory the `SKILL.md` was read from, and pass `{"assignments": {"<epic title>": ["FR-1"]}, "omitted": ["FR-9"]}` on stdin, where `omitted` lists only the IDs whose omission the user confirmed:
-
-```bash
-python3 <this-skill>/scripts/check_requirements.py --source docs/product/PRD.md
-```
-
-Resolve each `ORPHAN`, `DUPLICATE`, and `UNKNOWN` line it prints, and run it again. Done when the script exits 0.
+Check the partition by walking the PRD's requirements in order against the assignment: name each one that lands on no epic, and each one that lands on two. Resolve every hit with the user, by moving a boundary or confirming the omission, and walk again. Done when every requirement sits on one epic or its omission is confirmed.
 
 **Step 4. Decide the dependencies.** Set each epic's `blocked_by` — the epics that must finish before it can start. These are the hard edges the ordering respects; they are recorded per entry so a re-run reads them back instead of re-deriving. Done when each epic has its `blocked_by`, or none.
 
-**Step 5. Group into milestones.** The first milestone is the smallest run of the ordered set, foundation epics included, that resolves the problem the PRD states. The remaining epics form later milestones, or the set stays flat when it needs no grouping. When the user asked for a roadmap file, also state the ordering criteria, each epic's tags, and the Definition of Done: the conditions the release must meet, each with the check that proves it. Done when each epic has its milestone, or the set is flat.
+**Step 5. Group into milestones.** The first milestone is the smallest run of the ordered set, foundation epics included, that resolves the problem the PRD states and carries every P0 requirement. The remaining epics form later milestones, or the set stays flat when it needs no grouping. When the user asked for a roadmap file, also state the ordering criteria, each epic's tags, and the Definition of Done: the conditions the release must meet, each with the check that proves it. Done when each epic has its milestone, or the set is flat.
 
-**Step 6. Settle with the user.** Show the proposed set as a draft in the chat — each epic with its one-line boundary (the outcome it owns and the adjacent one it does not), its requirement IDs, its dependencies, its position, and its milestone, plus the tags, ordering criteria, and Definition of Done when Step 5 set them. The user adds, drops, merges, splits, renames, or reorders. **Wait for explicit approval before writing anything**: approval authorizes creating the epics, unless the user asked in the chat for only the roadmap. Without approval, stop and report that nothing was written. Done when the user approved the set.
+**Step 6. Settle with the user.** Show the proposed set as a draft in the chat — each epic with its one-line boundary (the outcome it owns and the adjacent one it does not), the requirements it owns, its dependencies, its position, and its milestone, plus the tags, ordering criteria, and Definition of Done when Step 5 set them. The user adds, drops, merges, splits, renames, or reorders. **Wait for explicit approval before writing anything**: approval authorizes creating the epics, unless the user asked in the chat for only the roadmap. Without approval, stop and report that nothing was written. Done when the user approved the set.
 
-**Step 7. Write the roadmap when asked.** When the user did not ask for a roadmap file, skip to Step 8. When the user asked for one, read [roadmap.md](../assets/roadmap.md) and write the settled set through it — title, outcome description, `Driven by`, `Requirements` IDs, `Blocked by`, tags, the tracker link of an epic that already exists, milestone, the ordering criteria, and the Definition of Done. When the user asked for only the roadmap, skip to Step 9: the roadmap is written, nothing is materialized. Done when the roadmap holds the settled set, or none was asked for.
+**Step 7. Write the roadmap when asked.** When the user did not ask for a roadmap file, skip to Step 8. When the user asked for one, read [roadmap.md](../assets/roadmap.md) and write the settled set through it — title, outcome description, `Driven by`, `Requirements`, `Blocked by`, tags, the tracker link of an epic that already exists, milestone, the ordering criteria, and the Definition of Done. When the user asked for only the roadmap, skip to Step 9: the roadmap is written, nothing is materialized. Done when the roadmap holds the settled set, or none was asked for.
 
 **Step 8. Materialize.** Materialize in **dependency order** — a blocker before its dependents. The settled set records `Blocked by` as epic **titles** (the only stable reference at plan time, before any epic has a tracker id); creating in dependency order means each epic's blockers already exist when it is created, so their titles resolve to tracker ids from the epic's roadmap link, the epics created earlier this run, or `list_artifacts`. Pass those resolved ids as the epic's `blocked_by` dispatch input.
 
-Idempotent: run `list_artifacts` filtered to epics, and dispatch only the **missing** ones to [create-epic.md](create-epic.md), passing the resolved `blocked_by` ids, the epic's milestone, and the requirement IDs it owns. Each epic reads the PRD for their statements, and drafts its body.
+Idempotent: run `list_artifacts` filtered to epics, and dispatch only the **missing** ones to [create-epic.md](create-epic.md), passing the resolved `blocked_by` ids, the epic's milestone, and the requirements it owns. Each epic drafts its body from them.
 
 When `docs/product/ROADMAP.md` exists, write the tracker link of each epic created in this run into it through the same template.
 

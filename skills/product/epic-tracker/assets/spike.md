@@ -34,7 +34,7 @@ MUST NOT contain: sibling artifact names — state each boundary in terms of wha
 
 {Adapt each line to this spike, and add a line for any condition the answer must meet, such as a measured threshold. Each line is one verifiable condition. See `ac-validation.md` for the contract.}
 
-MUST NOT contain: a condition that presumes the answer, a condition no output of this spike can show, or a requirement link.
+MUST NOT contain: a condition that presumes the answer, or a condition no output of this spike can show.
 
 ## Expected Deliverable
 

@@ -96,7 +96,7 @@ Done when the parent is settled.
 - **Environment**: what identifies the run the fix ships to, as plain lines — browser and OS for a client defect; deploy, version, commit, runtime, and region for a server defect. Omit when nothing about the running system bears on the defect, and never skip it for a client-side defect
 - **Regression**: when the defect first appeared and the last known good — only when it is a regression
 - **Workaround**: the known mitigation; omit when none is known
-- **Acceptance Criteria**: a checklist, one verifiable condition per line, that says when the bug is fixed. The first condition states that the steps above produce the expected behavior. A condition about a check that fails before the fix and passes after it is present only when the project can run one. Conditions carry no requirement link and no fix mechanism. Validated in Step 5 against `ac-validation.md`
+- **Acceptance Criteria**: a checklist, one verifiable condition per line, that says when the bug is fixed. The first condition states that the steps above produce the expected behavior. A condition about a check that fails before the fix and passes after it is present only when the project can run one. Conditions carry no fix mechanism. Validated in Step 5 against `ac-validation.md`
 - **References**: durable pointers to what the tracker does not model, chosen for what matters to this bug — a design doc, a related issue, material the fix starts from. The parent epic and every dependency are tracker relations, so they never appear here. Omit the section when there is nothing to point at
 
 For a bug, the tokens that survive translation under `artifact-content.md` are the source links and identifiers, which travel in `## Signals` together with the verbatim evidence — a fact extracted from a paste enters as a standing statement, never as the report of it. An `ADR-NNN` belongs to the fix, not to the defect, and enters the bug nowhere.
@@ -110,7 +110,7 @@ Apply the resumption gate before proceeding:
 
 Done when the template is filled and the gate passes.
 
-**Step 5. Validate the conditions.** Read [ac-validation.md](ac-validation.md) and run its rules on the drafted conditions. A bug's conditions carry no requirement link, so the rules are the whole validation. If any rule fails: surface the structured error (condition, rule name, suggested fix), do not proceed to push. Loop back to Step 4 until the user fixes the conditions. Validation runs locally, before any tracker round-trip. Done when every rule passes.
+**Step 5. Validate the conditions.** Read [ac-validation.md](ac-validation.md) and run its rules on the drafted conditions. The rules are the whole validation for a bug. If any rule fails: surface the structured error (condition, rule name, suggested fix), do not proceed to push. Loop back to Step 4 until the user fixes the conditions. Validation runs locally, before any tracker round-trip. Done when every rule passes.
 
 **Step 6. Dispatch.** Dispatch the draft through `tracker.md` "Create", passing the parent epic's id when the bug has one. Pass the bug type and severity as structured metadata. The tracker is the source of truth; nothing is written locally. An explicit destination follows `tracker.md` "Explicit Override". Done when the tracker returns the bug's id and URL.
 

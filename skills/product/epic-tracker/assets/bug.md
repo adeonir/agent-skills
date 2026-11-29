@@ -67,7 +67,7 @@ mainline is unverified. Drop a line with nothing to say.}
 
 {Each line is one verifiable condition. See `ac-validation.md` for the contract.}
 
-MUST NOT contain: a requirement link, a fix mechanism, or a condition no outcome of the fix can show.
+MUST NOT contain: a fix mechanism, or a condition no outcome of the fix can show.
 
 ## References
 

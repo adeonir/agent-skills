@@ -5,7 +5,7 @@ Use this template as written:
 
 {{The result this epic delivers. One to three sentences.}}
 
-MUST NOT contain: conversation narrative ("as discussed", "we agreed", "the user confirmed"), decision history, scenario narratives, `§x.x` section numbers, document references, sibling epic names, roadmap language, a list of children, or implementation details. Requirement IDs (`FR/NFR`) belong in `## Requirements`, never the Outcome; `ADR-NNN` belongs in References.
+MUST NOT contain: conversation narrative ("as discussed", "we agreed", "the user confirmed"), decision history, scenario narratives, `§x.x` section numbers, document references, sibling epic names, roadmap language, a list of children, or implementation details. Requirement statements belong in `## Requirements`, never the Outcome; `ADR-NNN` belongs in References.
 
 ## Why
 
@@ -27,7 +27,7 @@ MUST NOT contain: conversation narrative ("as discussed", "we agreed", "the user
 positioning, or what the user stated. Finding no criterion is a result,
 not a gap to fill.}
 
-- {{Observable condition that says the epic delivered, checked after it ships. Example: "Password reset stops appearing among the top support contact reasons" not "FR-3 is satisfied"}}
+- {{Observable condition that says the epic delivered, checked after it ships. Example: "Password reset stops appearing among the top support contact reasons" not "the reset requirement is satisfied"}}
 
 MUST NOT contain: a restatement of a requirement (`## Requirements` owns what must hold), a metric with no source in the PRD, PRODUCT, or what the user stated, a date or deadline, or a condition phrased as a gate — a criterion is observed after the epic ships and closes nothing, since the epic closes when its children do.
 
@@ -35,16 +35,16 @@ MUST NOT contain: a restatement of a requirement (`## Requirements` owns what mu
 
 {Remove this section when the epic derives from a feature PRD or feature design doc with no enumerated requirements, or from no PRD.}
 
-- {{ID — statement. One PRD requirement this epic owns, as `FR-3 — <what it demands>`. The children operationalize these, each task condition linking back with its requirement id. Every requirement here must be coverable by a child inside this epic.}}
+- {{One PRD requirement this epic owns, as the statement of what it demands. The children's conditions demonstrate these. Every requirement here must be coverable by a child inside this epic.}}
 
 Example:
 
 ```markdown
-- FR-3 — A signed-in user must be able to reset their password without contacting support.
-- FR-4 — A reset link expires 15 minutes after it is issued.
+- A signed-in user must be able to reset their password without contacting support.
+- A reset link expires 15 minutes after it is issued.
 ```
 
-MUST NOT contain: a statement that reads looser or stricter than the PRD's — the modal, the actor, the object, and every bound (timing, count, threshold) carry over unchanged. No `§x.x` section numbers, sibling names, roadmap refs, or `ADR-NNN` (a decision dependency → References).
+MUST NOT contain: a statement that reads looser or stricter than the PRD's — the modal, the actor, the object, and every bound (timing, count, threshold) carry over unchanged. No `§x.x` section numbers, priority labels, sibling names, roadmap refs, or `ADR-NNN` (a decision dependency → References).
 
 ## Open Questions
 

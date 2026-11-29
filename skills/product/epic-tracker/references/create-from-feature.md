@@ -48,4 +48,4 @@ The seams decide the count. A feature that reads as one configuration change, on
 - **Standalone bug** → [report-bug.md](report-bug.md), with no epic id.
 - **Standalone spike** → [create-spike.md](create-spike.md), with no epic id.
 
-When the feature source enumerates requirements (`FR/NFR`) and the gate picks a single standalone artifact, no epic declares them, so nothing carries a requirement link. The statements enter as what the artifact must hold, as conditions, translated in form but never in norm: the modal, the actor, the object, and every bound survive the trip. A requirement that reaches no condition is surfaced, and the user adds coverage or confirms the omission. Done when the create instruction reports the artifact.
+When the feature source enumerates requirements and the gate picks a single standalone artifact, no epic declares them. The statements enter as what the artifact must hold, as conditions, translated in form but never in norm: the modal, the actor, the object, and every bound survive the trip. On a task, `create-task.md` confirms that every one reaches a condition. Done when the create instruction reports the artifact.

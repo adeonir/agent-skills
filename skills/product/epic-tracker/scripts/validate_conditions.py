@@ -1,14 +1,11 @@
 #!/usr/bin/env python3
-"""Parse an artifact body from stdin and enforce the condition contract (V1-V4)."""
+"""Parse an artifact body from stdin and enforce the condition contract (V1-V3)."""
 import argparse
 import re
 import sys
 
 HEADINGS = {"task": "Acceptance Criteria", "bug": "Acceptance Criteria", "spike": "Exit Criteria"}
 MARKER = re.compile(r"^\s*[-*]\s+\\?\[\s*[xX]?\s*\\?\]\s*(.*)$")
-SPACED_DASH = re.compile(r"\s[—–-]\s")
-LINK_START = re.compile(r"N?FR(?![A-Za-z])")
-LINK = re.compile(r"N?FR-\d+")
 
 
 def section_lines(body, heading):
@@ -39,15 +36,6 @@ def parse(lines):
     return conditions, stray
 
 
-def split_link(condition):
-    dashes = list(SPACED_DASH.finditer(condition))
-    if dashes:
-        tail = condition[dashes[-1].end() :].strip()
-        if LINK_START.match(tail):
-            return condition[: dashes[-1].start()].strip(), tail
-    return condition, None
-
-
 def normalize(text):
     return " ".join(text.lower().split())
 
@@ -60,11 +48,8 @@ def validate(body, artifact_type):
     if stray:
         errors.append("Artifact fails V2: text under the heading before the first checklist line. Move it into a condition, or remove it.")
 
-    parsed = []
     seen = {}
-    for number, condition in enumerate(conditions, start=1):
-        text, link = split_link(condition)
-        parsed.append((number, text, link))
+    for number, text in enumerate(conditions, start=1):
         if not text:
             errors.append(f"Condition {number} fails V2: empty condition. Write the condition after the marker, or remove the line.")
         else:
@@ -72,25 +57,18 @@ def validate(body, artifact_type):
             if key in seen:
                 errors.append(f"Condition {number} fails V3: duplicate of condition {seen[key]}. Remove or differentiate one of them.")
             seen.setdefault(key, number)
-        if link is not None:
-            if artifact_type != "task":
-                errors.append(f'Condition {number} fails V4: a {artifact_type} condition carries the link "{link}". Remove the requirement link.')
-            elif not LINK.fullmatch(link):
-                errors.append(f'Condition {number} fails V4: link "{link}" is not exactly one id. Name exactly one requirement per condition; split the condition if it operationalizes two.')
-    return parsed, errors
+    return conditions, errors
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--type", required=True, choices=sorted(HEADINGS), help="artifact type, which selects the criteria heading and the link rule")
+    parser.add_argument("--type", required=True, choices=sorted(HEADINGS), help="artifact type, which selects the criteria heading")
     args = parser.parse_args()
     parsed, errors = validate(sys.stdin.read(), args.type)
     if errors:
-        print("\n".join(errors))
+        print("\n".join(errors), file=sys.stderr)
         return 1
     print(f"PASS: {len(parsed)} conditions")
-    for number, _, link in parsed:
-        print(f"{number}: {link or 'no link'}")
     return 0
 
 
