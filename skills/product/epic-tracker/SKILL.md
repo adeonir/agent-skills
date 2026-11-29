@@ -1,6 +1,6 @@
 ---
 name: epic-tracker
-description: "Roadmap and delivery artifact management in Linear or GitHub. Use when creating, editing, decomposing, moving, or closing roadmaps, epics, tasks, spikes, or bugs as tracker issues, listing what is in progress, setting blockers, or sizing an existing feature document into those issues. Not for implementing a named task, tracker setup, writing feature documents, project overviews, or quick fixes."
+description: "Roadmap and delivery artifact management in Linear or GitHub. Use when creating, editing, decomposing, moving, or closing roadmaps, epics, tasks, spikes, or bugs as tracker issues, listing what is in progress, setting blockers, or sizing an existing feature document into those issues. Not for breaking a spec into tasks, implementing a named task, tracker setup, writing feature documents, project overviews, or quick fixes."
 compatibility: Requires python3 and a Linear or GitHub tracker.
 ---
 
