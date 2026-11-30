@@ -68,7 +68,7 @@ Apply these boundaries to the PRD, the feature PRD, the Design Doc, and the feat
 **When the document is a PRD or a feature PRD, verify:**
 
 - [ ] Nothing the template's `MUST NOT contain` line names appears in any section
-- [ ] Quality requirements state the requirement without prescribing the mechanism ("search stays responsive on mobile networks" not "use Redis caching")
+- [ ] Non-functional requirements state the requirement without prescribing the mechanism ("search stays responsive on mobile networks" not "use Redis caching")
 
 **When the document is a feature design doc, verify:**
 
@@ -85,6 +85,6 @@ Apply these boundaries to the PRD, the feature PRD, the Design Doc, and the feat
 When the document is a Design Doc, additionally verify:
 
 - [ ] Every Stack item carries a one-line justification, and `ADR-NNN` where an ADR records the choice
-- [ ] Quality Requirements name each PRD quality requirement in a few words and state how the design meets it, never the requirement text
+- [ ] Non-Functional Requirements name each PRD non-functional requirement in a few words and state how the design meets it, never the requirement text
 - [ ] Optional sections appear only where they shape the design — no exhaustive coverage of axes with no decision behind them
 - [ ] The `## Sources` section holds supplied input; References lists related documents that exist

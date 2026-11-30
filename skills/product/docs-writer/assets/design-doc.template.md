@@ -44,11 +44,11 @@ ALWAYS use this exact template structure.
 - **Environments:** [the environments in use]
 - **CI/CD:** [how a change reaches production]
 
-## Quality Requirements
+## Non-Functional Requirements
 
-[For each PRD quality requirement the design must satisfy, how the design meets it. Name the requirement in a few words; do not restate it. Cover only the requirements that shape the design.]
+[For each PRD non-functional requirement the design must satisfy, how the design meets it. Name the requirement in a few words; do not restate it. Cover only the requirements that shape the design.]
 
-- **[Quality requirement]:** [how it is met]
+- **[Non-functional requirement]:** [how it is met]
 
 ## Conventions
 

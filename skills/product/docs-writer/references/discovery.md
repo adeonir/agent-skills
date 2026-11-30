@@ -78,7 +78,7 @@ Move on when:
 |------|-----------|-------|
 | PRD | 4 topics | Problem, users, market (PRODUCT only), scope |
 | PRODUCT | 1 topic | Positioning: register, audience posture, personality, anti-references, principles (part of the product-doc pair; depth = full minus what an existing sibling already supplies) |
-| Design Doc | 3 topics | Overview & stack; architecture, data & integrations; infra, quality requirements & conventions |
+| Design Doc | 3 topics | Overview & stack; architecture, data & integrations; infra, non-functional requirements & conventions |
 | ADR | 1 topic | The decision: context forces, response, consequences (lightweight) |
 
 Design Doc discovery stays lean. See `design.md` for the topic-by-topic workflow and the ADR linkage pattern that promotes stack choices into formal ADRs.

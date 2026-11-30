@@ -28,15 +28,15 @@ ALWAYS use this exact template structure.
 
 ### P0
 
-- [requirement, as user-visible behavior]
+- FR-[N]: [requirement, as user-visible behavior]
 
 ### P1
 
-- [requirement]
+- FR-[N]: [requirement]
 
 ### P2
 
-- [requirement]
+- FR-[N]: [requirement]
 
 ### Later
 
@@ -48,9 +48,9 @@ ALWAYS use this exact template structure.
 
 - [What is left out] — [why it is out]
 
-## Quality Requirements
+## Non-Functional Requirements
 
-- [quality the product needs: performance, security, accessibility, privacy, in words or with a number the user supplied]
+- NFR-[N]: [non-functional requirement: performance, security, accessibility, privacy, in words or with a number the user supplied]
 
 ## Assumptions & Risks
 

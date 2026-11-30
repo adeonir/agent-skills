@@ -1,6 +1,6 @@
 # PRD — Product Requirements Document
 
-Capture product requirements: problem, audience, expected outcome, scope, and quality requirements.
+Capture product requirements: problem, audience, expected outcome, scope, and non-functional requirements.
 
 ## Contents
 
@@ -13,7 +13,7 @@ Capture product requirements: problem, audience, expected outcome, scope, and qu
 
 ## Scope
 
-Product requirements only: problem, audience, expected outcome, scope, and quality requirements. Never carries implementation content — no architecture, tech stack, UI components, API endpoints, or code-level decisions — nor strategic positioning (brand personality, anti-references). Architecture and implementation details belong to the Design Doc or ADR; positioning belongs to PRODUCT.
+Product requirements only: problem, audience, expected outcome, scope, and non-functional requirements. Never carries implementation content — no architecture, tech stack, UI components, API endpoints, or code-level decisions — nor strategic positioning (brand personality, anti-references). Architecture and implementation details belong to the Design Doc or ADR; positioning belongs to PRODUCT.
 
 A section is a technical decision in disguise when it presents two implementation options and asks the reader to choose — microservices vs monolith, SQL vs NoSQL, REST vs GraphQL, framework choice, deployment topology. Move that decision to the Design Doc or an ADR and leave a reference here.
 
@@ -47,7 +47,7 @@ Apply [discovery.md](discovery.md) `## Reading Project Files`, then check `docs/
 | Key Assumption | Assumptions | carry |
 | Open Questions | Open Questions | carry |
 
-Present each supplied topic as an interpretation for the user to confirm or correct. Do not repeat its opening questions. Run discovery for information the upstream document does not contain: audience, the requirements with their priority and order, what waits for a later release, and the quality requirements.
+Present each supplied topic as an interpretation for the user to confirm or correct. Do not repeat its opening questions. Run discovery for information the upstream document does not contain: audience, the requirements with their priority and order, what waits for a later release, and the non-functional requirements.
 
 Do not copy rejected alternatives, Revision History, or the direction's name into the PRD. Carry only the confirmed problem, constraints, and criteria, expressed as product requirements.
 
@@ -133,7 +133,7 @@ The earlier direction supplies product intent. Codebase inspection supplies fact
 - Scope keeps expanding → "We started with X, now it's X+Y+Z. Should we narrow down?"
 - Features without clear user connection → "Which user profile needs this? What problem does it solve for them?"
 - No success measure → "What single metric would tell you this worked, and how is it measured?"
-- Quality needs (performance, security, accessibility, privacy) not mentioned → "Does the product have quality requirements beyond its features?"
+- Non-functional needs (performance, security, accessibility, privacy) not mentioned → "Does the product have non-functional requirements beyond its features?"
 
 **Complete when:**
 
@@ -165,8 +165,9 @@ Challenge what was learned.
 
 - Market & differentiation content, and any value proposition, go to PRODUCT, not PRD
 - Requirements sit under the subsection of their priority; remove a priority subsection that has none
+- Each requirement under P0, P1, and P2 carries an `FR-N` ID, and each non-functional requirement an `NFR-N` ID. A new requirement takes the next unused number. Never renumber or reuse an ID, even when numbers run out of order. Later and Out of Scope items carry no ID
 - Later lists what waits for a later release, each with what would bring it in; Out of Scope lists what never enters, each with the reason for exclusion
-- Quality requirements state the requirement without prescribing the mechanism ("search stays responsive on mobile networks", not "use Redis caching"). Add a number only when the user supplies one; otherwise keep the requirement in words
+- Non-functional requirements state the requirement without prescribing the mechanism ("search stays responsive on mobile networks", not "use Redis caching"). Add a number only when the user supplies one; otherwise keep the requirement in words
 - Assumptions & Risks is a flat list; each risk carries its mitigation
 - Out-of-team blockers enter Assumptions & Risks; technical dependencies belong in the Design Doc
 
@@ -183,8 +184,8 @@ The sections of the template:
 | Problem | The pain, who has it, how they cope today, evidence, why it is worth solving | Topic 1: Problem |
 | Audience | User profiles and main use cases | Topic 2: Users |
 | Expected Outcome | What changes for the user and one primary metric with how it is measured | Topic 1: Problem, Topic 4: Scope |
-| Scope | Requirements grouped under P0, P1, and P2, from most to least important within a priority, then Later and Out of Scope | Topic 4: Scope |
-| Quality Requirements | Performance, security, accessibility, or privacy needs in words or with a supplied number | Topic 4: Scope |
+| Scope | Requirements with an `FR-N` ID, grouped under P0, P1, and P2, from most to least important within a priority, then Later and Out of Scope | Topic 4: Scope |
+| Non-Functional Requirements | Performance, security, accessibility, or privacy needs, each with an `NFR-N` ID, in words or with a supplied number | Topic 4: Scope |
 | Assumptions & Risks | What is assumed and what could invalidate the project, with mitigations | Validation phase |
 | Open Questions | Unresolved questions as a checklist | Validation phase |
 | References | Links to related documents that exist | All phases |

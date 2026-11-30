@@ -18,15 +18,15 @@ Use this template as written:
 
 ### P0
 
-- [requirement, as user-visible behavior]
+- FR-[N]: [requirement, as user-visible behavior]
 
 ### P1
 
-- [requirement]
+- FR-[N]: [requirement]
 
 ### P2
 
-- [requirement]
+- FR-[N]: [requirement]
 
 ### Later
 
