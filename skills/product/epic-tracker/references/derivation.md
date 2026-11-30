@@ -11,13 +11,13 @@ An epic groups tasks around **one outcome that users receive and evaluate on the
 Read the PRD for the natural cut lines. Cluster requirements into epics along these seams, most-primary first:
 
 - **User outcomes** — requirements that serve one outcome users can evaluate on its own form one epic, even when several outcomes serve one product goal. The order of the requirements in the PRD never decides what stays together.
-- **Cross-cutting quality requirements** — a quality requirement that serves *several* outcomes (identity, permissions, performance) does not belong inside one epic; it becomes a **foundation epic** the others depend on.
+- **Cross-cutting non-functional requirements** — a non-functional requirement that serves *several* outcomes (identity, permissions, performance) does not belong inside one epic; it becomes a **foundation epic** the others depend on.
 
 ## Boundaries
 
 Every candidate carries a one-line boundary: the outcome it owns and the adjacent outcome it explicitly does not. Boundaries partition the PRD's scope — where one epic's slice ends, the neighbor's begins. Work claimed by two epics means the boundary is wrong, not that the work is shared.
 
-A foundation epic derived from cross-cutting quality requirements carries those requirements; an epic derived from purely enabling work with no PRD line legitimately carries none.
+A foundation epic derived from cross-cutting non-functional requirements carries those requirements; an epic derived from purely enabling work with no PRD line legitimately carries none.
 
 ## Guidelines
 

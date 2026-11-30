@@ -55,11 +55,11 @@ Progress:
 - [ ] Step 9: Report
 ```
 
-**Step 1. Derive the candidates.** Read [derivation.md](derivation.md) and cluster the PRD into epics by its seams — user outcomes as the primary seams, quality requirements that serve several outcomes as foundation epics. **Translate, don't replicate** — PRD tokens (section numbers, doc framing) never cross into an entry. Done when every candidate carries its one-line boundary.
+**Step 1. Derive the candidates.** Read [derivation.md](derivation.md) and cluster the PRD into epics by its seams — user outcomes as the primary seams, non-functional requirements that serve several outcomes as foundation epics. **Translate, don't replicate** — PRD tokens (section numbers, doc framing) never cross into an entry. Done when every candidate carries its one-line boundary.
 
 **Step 2. Evaluate and order.** Read [ice-scoring.md](ice-scoring.md) and score the candidates. Order the set: **flow-dependency is primary and bounds the sequence** — an epic never precedes one it depends on — and **ICE decides within that bound**, breaking ties among unblocked peers. Where the ICE order differs from the PRD's priorities or its order of requirements, keep the ICE order and state the difference and its reason at Step 6. Done when the set has one order.
 
-**Step 3. Partition the requirements.** Assign every in-scope PRD requirement — each line under the Scope priorities and under Quality Requirements — to **exactly one** epic: no orphans (every requirement lands on an epic, or its omission is confirmed), no duplicates (a requirement on two epics means the boundary is wrong). Later and Out of Scope items are not requirements and are not assigned. An epic with no requirements is legitimate — validation or enabling work derives from no PRD line.
+**Step 3. Partition the requirements.** Assign every in-scope PRD requirement — each line under the Scope priorities and under Non-Functional Requirements — to **exactly one** epic: no orphans (every requirement lands on an epic, or its omission is confirmed), no duplicates (a requirement on two epics means the boundary is wrong). Later and Out of Scope items are not requirements and are not assigned. An epic with no requirements is legitimate — validation or enabling work derives from no PRD line.
 
 Check the partition by walking the PRD's requirements in order against the assignment: name each one that lands on no epic, and each one that lands on two. Resolve every hit with the user, by moving a boundary or confirming the omission, and walk again. Done when every requirement sits on one epic or its omission is confirmed.
 
