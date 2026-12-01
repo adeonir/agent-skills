@@ -61,7 +61,6 @@ ALWAYS use this exact template structure:
 ---
 created: [YYYY-MM-DD]
 updated: [YYYY-MM-DD]
-status: active
 date: [YYYY-MM-DD]
 context: [meeting / 1:1 / feedback / standup / lecture / course / workshop / webinar]
 tags:

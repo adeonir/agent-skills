@@ -3,7 +3,6 @@ Use this template as written:
 ````markdown
 ---
 updated: {{YYYY-MM-DD}}
-status: {{draft | stable}}
 sources:
   - PRD: {{link to docs/product/PRD.md}}
   - PRODUCT: {{link to PRODUCT.md or "None"}}

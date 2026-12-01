@@ -49,7 +49,6 @@ ALWAYS use this exact template structure:
 ```markdown
 ---
 direction: [locked name]
-status: locked
 operation: pick | blend | refine
 sources:
   - [catalog direction]

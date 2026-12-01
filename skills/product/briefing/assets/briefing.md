@@ -5,7 +5,6 @@ MUST NOT contain: requirements, features, user stories, or a prioritized list of
 ALWAYS use this exact template structure, from the frontmatter to the end of References. Write `None` in a section with nothing to record:
 
 ---
-status: [draft | agreed]
 created: [YYYY-MM-DD]
 updated: [YYYY-MM-DD]
 ---

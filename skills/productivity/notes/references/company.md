@@ -43,7 +43,6 @@ ALWAYS use this exact template structure:
 ---
 created: [YYYY-MM-DD]
 updated: [YYYY-MM-DD]
-status: [applied / screening / interview / offer / rejected]
 company: [company-name]
 role: [role]
 stack:

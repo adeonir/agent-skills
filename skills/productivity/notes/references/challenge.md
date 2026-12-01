@@ -46,7 +46,6 @@ ALWAYS use this exact template structure:
 ---
 created: [YYYY-MM-DD]
 updated: [YYYY-MM-DD]
-status: [pending / completed / submitted / feedback-received]
 company: [company]
 stack:
   - [technology]
