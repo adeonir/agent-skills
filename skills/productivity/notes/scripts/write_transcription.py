@@ -8,7 +8,7 @@ Usage:
 vault in Obsidian's obsidian.json, or the open one.
 
 The meta file is JSON:
-  {"frontmatter": {"created": "...", "updated": "...", "status": "active",
+  {"frontmatter": {"created": "...", "updated": "...",
                    "date": "...", "context": "...", "tags": ["..."]},
    "title": "...", "observations": ["#category text"],
    "relations": ["[[Note]]"], "source_link": "https://..." or null}
@@ -30,7 +30,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from vault import default_vault  # noqa: E402
 
 BODY_END = re.compile(r"^## (?:Observations|Relations)\b")
-FRONTMATTER_ORDER = ["created", "updated", "status", "date", "context", "tags"]
+FRONTMATTER_ORDER = ["created", "updated", "date", "context", "tags"]
 
 
 def scalar(value):

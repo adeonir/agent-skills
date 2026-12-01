@@ -20,7 +20,7 @@ Progress:
 - [ ] Step 6: Report
 ```
 
-**Step 1. Gather.** Gather the company (when part of an interview process), a brief description, the tech stack, the time constraints, and the status (pending, completed, submitted, feedback received). Done when each is known or stated as absent.
+**Step 1. Gather.** Gather the company (when part of an interview process), a brief description, the tech stack, and the time constraints. Done when each is known or stated as absent.
 
 **Step 2. Generate the path.** `Challenges/<Company>/<Type Topic>.md`, Title Case; use a context name such as `Algo` when no company applies. Examples: `Challenges/Stripe/System Design URL Shortener.md`, `Challenges/Algo/Binary Tree Traversal.md`. Done when the path is set.
 

@@ -5,13 +5,11 @@ Use this format:
 ---
 
 ```markdown
----
-product: [name]
-platform: [any target — e.g. website, mobile app, desktop, PWA]
-updated: [date]
----
-
 # FLOWS — [product name]
+
+- Platform: [any target — e.g. website, mobile app, desktop, PWA]
+- Created: [YYYY-MM-DD]
+- Updated: [YYYY-MM-DD]
 
 One flow per task. Priority flows carry full branch coverage; the rest are happy-path-only until promoted.
 

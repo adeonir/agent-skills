@@ -43,7 +43,7 @@ obsidian vault="<vault>" search query="Checkout Kickoff" path="<destination>/" f
 
 When a note on the same topic exists, ask whether to append or create a new one. Keep only the relation candidates the search finds. Done when the note path is set and each kept relation exists.
 
-**Step 4. Write.** Write a meta JSON file to a temporary location — `frontmatter` (`created`, `updated`, `status`, `date`, `context`, `tags` as the template sets them), `title`, `observations`, `relations` as `[[Note]]` strings, and `source_link` or `null` — then run:
+**Step 4. Write.** Write a meta JSON file to a temporary location — `frontmatter` (`created`, `updated`, `date`, `context`, `tags` as the template sets them), `title`, `observations`, `relations` as `[[Note]]` strings, and `source_link` or `null` — then run:
 
 ```bash
 python3 <this-skill>/scripts/write_transcription.py --source "<file>" --meta "<meta-file>" --note "<note-path>"

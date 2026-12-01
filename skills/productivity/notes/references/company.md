@@ -29,9 +29,9 @@ obsidian vault="<vault>" search query="Senior Frontend Engineer Stripe" path="Co
 
 When a note for the same role and company exists, ask whether to append a timeline entry or create a separate note, such as for a later re-application. Done when the path is free, or the user chose.
 
-**Step 3. Compose.** For a new note, fill the template below. For an update, compose a Timeline row, the new `status`, and any new observation. Done when a status change carries its Timeline row.
+**Step 3. Compose.** For a new note, fill the template below. For an update, compose a Timeline row and any new observation. Done when a status change carries its Timeline row.
 
-**Step 4. Write.** Create a new note with the Create operation in note-conventions.md Vault Access. For an update, read the note, append the Timeline row with Patch, and set `status` with Set property; never overwrite the existing timeline. Done when the note is written.
+**Step 4. Write.** Create a new note with the Create operation in note-conventions.md Vault Access. For an update, read the note, append the Timeline row with Patch; never overwrite the existing timeline. Done when the note is written.
 
 **Step 5. Report.** Report as note-conventions.md "Reporting the Note" states. Done when the report carries the path and what changed.
 

@@ -28,7 +28,7 @@ Read [tracker.md](tracker.md) and run its Resolve the Tracker step before drafti
 
 With a roadmap, the request picks the branch. Which one applies is in what was asked, not in a state to be inferred — nothing on disk records the PRD the roadmap was derived from.
 
-Drift is surfaced, not detected. Before materializing from an existing roadmap, compare its frontmatter `updated` with the PRD's last commit:
+Drift is surfaced, not detected. Before materializing from an existing roadmap, compare its `Updated` line with the PRD's last commit:
 
 ```bash
 git log -1 --format=%ad --date=short -- docs/product/PRD.md

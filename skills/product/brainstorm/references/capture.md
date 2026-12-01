@@ -35,7 +35,7 @@ If the file already exists, compare the chosen direction against the existing `#
   - **Pivot** — keep Context/Constraints/Success Criteria as-is unless discovery surfaced changes, update Alternatives Considered and Decision, append a `— Pivot` entry to Revision History.
   - **Replace** — confirm with the user that the prior direction is being abandoned (not pivoted), then rewrite the file fresh; Revision History resets to a single `— Replaced` entry recording the abandoned direction and the reason, so the abandonment leaves a trace.
 
-Always bump `updated:` to today's date and increment `revisions:` on any change.
+Always bump `Updated` to today's date and increment `Revisions` on any change.
 
 ### Step 3: Report
 
@@ -46,14 +46,11 @@ Report the path, what the artifact holds in one to three sentences — what chan
 ALWAYS use this exact template structure:
 
 ````markdown
----
-name: {{project-name}}
-created: {{YYYY-MM-DD}}
-updated: {{YYYY-MM-DD}}
-revisions: 0
----
-
 # Brainstorm: {{Project or Direction Title}}
+
+- Created: {{YYYY-MM-DD}}
+- Updated: {{YYYY-MM-DD}}
+- Revisions: 0
 
 ## Context
 
