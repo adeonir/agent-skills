@@ -5,31 +5,15 @@ Adapt this template to the case:
 
 [Short explanation with the smallest visual that makes the key point clear.]
 
-## Changes
-
-- [Meaningful change in imperative mood.]
-
-## Evidence
-
-- `[Reproducible command or step]`
-  **Before:** [Observed output or failing test; state if not captured.]
-  **After:** [Observed output or passing test; state if not captured.]
-
 ## Merge risk
 
-**Door:** [one-way | two-way]
-
-[Optional explanation of reversibility.]
-
-**Blast Radius:** [One-word scope.]
-
-[Optional ramifications of merging.]
+[What cannot be rolled back, and what it affects.]
 
 Closes #N
 ```
 
 Keep Summary. Omit other sections and the closing reference when they do not apply.
 
-The `Closes #N` line is for a GitHub tracker only — it closes the issue on merge. On a Linear tracker the issue completes through the id in the branch name, so end the Summary instead with `Spec: [issue-id]` (URL when known) linking the issue whose acceptance criteria the reviewer verifies.
+The `Closes #N` line is for a GitHub tracker only — it closes the issue on merge.
 
-MUST NOT contain: invented execution results, session narrative, rejected alternatives, future tasks, release plans, roadmap references, or attribution lines.
+MUST NOT contain: session narrative, rejected alternatives, future tasks, release plans, roadmap references, test or check results, or attribution lines.
