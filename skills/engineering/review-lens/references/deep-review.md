@@ -47,8 +47,9 @@ Collect every finding from every agent and pass them to **one** Opus judge in a 
 ## Assemble
 
 1. Attach each judge score to its finding as a `- confidence: N` line. The merge script dedups across agents by `file:line` + similar title, keeps the highest severity, and sorts each section by severity.
-2. Merge into the `common.md` output template.
-3. For `## Files With No Findings`: from `CHANGED_FILES`, list files that received zero findings; exclude `*.json`, `*.yaml`, `*.lock`, `*.d.ts`, and pure type-declaration files.
+2. With a spec in hand, run the Check Findings Against the Spec section of `spec-review.md`.
+3. Merge into the `common.md` output template.
+4. For `## Files With No Findings`: from `CHANGED_FILES`, list files that received zero findings; exclude `*.json`, `*.yaml`, `*.lock`, `*.d.ts`, and pure type-declaration files.
 
 ## Re-Review
 

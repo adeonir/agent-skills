@@ -14,6 +14,8 @@ Dispatch every active agent in a single turn (one Task call each). Each receives
 
 Merge the walkthrough, the findings, and the spec gaps into the `common.md` output template. The merge script sorts each section by severity.
 
+With a spec in hand, run the Check Findings Against the Spec section of `spec-review.md` first.
+
 ## Re-Review
 
 Reload the prior findings (from `CODE_REVIEW.md` or chat) and run the fan-out constrained to the previously flagged `file:line` set plus newly changed lines; the spec agent re-checks the requirements behind prior spec gaps, line or not.
