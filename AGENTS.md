@@ -136,7 +136,7 @@ Before finalizing a new skill, verify the items the path-scoped rules in `.agent
 - [ ] Skill listed in repo `README.md` table
 - [ ] No links to untrusted or non-official domains
 
-`skills.sh` runs the published security audit (Gen Agent Trust Hub, Socket, Snyk) on every skill. The `skill-safety` rule already covers secrets, piped download-execute, and trust boundaries — the domain-trust check above is the one audit item that lives outside the rules.
+`skills.sh` runs the published security audit (Gen Agent Trust Hub, Socket, Snyk) on every skill. The `skill-safety` rule covers secrets, piped download-execute, and trust boundaries. Two audit items live outside the rules: the domain-trust check above, and Snyk's W011, which flags any skill that reads third-party content even when the trust boundary is in place. A W011 warning on such a skill is expected.
 
 ## Skill Source and Installation
 
