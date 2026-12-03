@@ -46,15 +46,15 @@ npx skills add adeonir/agent-skills/<skill-name>
 | ----- | ----------- |
 | **[app-flow](skills/product/app-flow)** | Plan, audit, and refine user flows for a website or mobile app, one flow per task |
 | **[brainstorm](skills/product/brainstorm)** | Structured idea exploration from a blank space or an existing plan, diverge to converge |
-| **[briefing](skills/product/briefing)** | Work brief for one work: background, objectives, audience, scope, constraints, and gaps in `brief-<work>.md` |
-| **[copywriting](skills/product/copywriting)** | Authors `copy.yaml` — write, extract, refresh, plus critique and audit |
+| **[briefing](skills/product/briefing)** | Work brief for one work: background, objectives, audience, scope, constraints, and gaps |
+| **[copywriting](skills/product/copywriting)** | Copy for brand, product, and UX surfaces — write, extract, refresh, plus critique and audit |
 | **[craft-ui](skills/product/craft-ui)** | Wireframe the arrangement, then mockup the visual direction, and deliver the chosen one |
-| **[design-md-builder](skills/product/design-md-builder)** | Visual identity — explore a direction, assess or evolve an existing one, and author `DESIGN.md` |
+| **[design-md-builder](skills/product/design-md-builder)** | Visual identity — explore a direction, assess or evolve an existing one, and author its tokens |
 | **[docs-writer](skills/product/docs-writer)** | Structured docs: PRD and Design Doc for a project or a feature, plus ADR |
-| **[domain-modeling](skills/product/domain-modeling)** | Canonical domain vocabulary kept in `GLOSSARY.md`: challenge, sharpen, and record terms as they resolve |
+| **[domain-modeling](skills/product/domain-modeling)** | Canonical domain vocabulary: challenge, sharpen, and record terms as they resolve |
 | **[epic-tracker](skills/product/epic-tracker)** | Epics, tasks, spikes, and bugs — tracked in Linear or GitHub |
-| **[research](skills/product/research)** | Sourced evidence on a product or code question: findings, implications, unknowns, and open questions in `.artifacts/research/` |
-| **[storytelling](skills/product/storytelling)** | Story and experience direction for a site: thesis, tension, arc, pacing, and the role of interaction and movement in `storytelling.md` |
+| **[research](skills/product/research)** | Sourced evidence on a product or code question: findings, implications, unknowns, and open questions |
+| **[storytelling](skills/product/storytelling)** | Story and experience direction for a site: thesis, tension, arc, pacing, and the role of interaction and movement |
 
 ### Productivity
 
@@ -160,11 +160,11 @@ docs/
 ├── product/        # briefing: brief-<work>.md · brainstorm: brainstorm-<work>.md · docs-writer: project PRD · copywriting: copy.yaml · app-flow: FLOWS.md
 └── tech/           # docs-writer: design-doc
 
+DESIGN.md           # design-md-builder: visual identity tokens
 GLOSSARY.md         # domain-modeling: canonical domain terms
+PRODUCT.md          # docs-writer: product positioning
 PROJECT.md          # spec-driven: committed project memory
 ```
-
-Skills write to `docs/` (committed, human-facing) and `.artifacts/` (gitignored agent workspace).
 
 ## License
 
