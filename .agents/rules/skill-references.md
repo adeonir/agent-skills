@@ -93,9 +93,9 @@ Run `python3 scripts/validate_fields.py fields.json`; done when it exits `0`, an
 
 **Impact: MEDIUM**
 
-In a skill with several jobs, a copyable template lives in `assets/`, named for the artifact it produces. The step that uses it says whether to fill it as written or adapt it.
+A copyable template lives in `assets/` when several jobs fill it, named for the artifact it produces. The step that uses it says whether to fill it as written or adapt it.
 
-A single-job skill keeps its rules and output format inline.
+A template one job fills stays inline in that job's procedure.
 
 **Incorrect:**
 
