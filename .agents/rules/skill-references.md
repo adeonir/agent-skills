@@ -22,7 +22,7 @@ For the wording, see [message-sourcing.md](../references/message-sourcing.md).
 
 ```markdown
 <!-- references/create-pull-request.md -->
-**Step 4. Load [message-sourcing.md](references/message-sourcing.md)** · the diction bar and the sourcing rule. Done when every line of the body comes from a hunk read in Step 3.
+4. **Load [message-sourcing.md](references/message-sourcing.md)** · the diction bar and the sourcing rule. Done when every line of the body comes from a hunk read in Step 3.
 ```
 
 ## Reference Header
@@ -66,7 +66,7 @@ After generating the spec, run the design phase.
 **Correct:**
 
 ```markdown
-**Step 2. Fill** the template at `assets/spec.md`; done when every placeholder carries a value.
+2. **Fill** the template at `assets/spec.md`; done when every placeholder carries a value.
 ```
 
 ## Scripts and Tool Calls
