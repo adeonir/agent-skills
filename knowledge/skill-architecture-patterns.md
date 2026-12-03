@@ -90,24 +90,30 @@ Open with the H1. A procedure reuses the words of the index branch that selects 
 
 ### Procedure
 
-```markdown
+````markdown
 # Commit
 
 Creates a conventional commit from the actual changes.
 
 ## Workflow
 
+Copy this checklist and tick it off:
+
+```text
 Progress:
 - [ ] Step 1: Stage the files
 - [ ] Step 2: Write the message from the diff
 - [ ] Step 3: Verify
-
-**Step 1. Stage.** Stage by name the files that belong to this change. Done when `git diff --cached` shows exactly the intended set; when an unrelated file slipped in, return to this step.
-
-**Step 2. Write the message.** Write from the staged diff, taking the words from the hunks. Done when every line traces back to a hunk.
 ```
 
-Declare the input, the action, and the completion condition in every step. Number each step as `Step N` in the checklist and `**Step N. Name.**` in the body. Give a check that can fail a line that says where to go back. End where the job ends.
+1. **Stage.** Stage by name the files that belong to this change. Done when `git diff --cached` shows exactly the intended set; when an unrelated file slipped in, return to this step.
+
+2. **Write the message.** Write from the staged diff, taking the words from the hunks. Done when every line traces back to a hunk.
+````
+
+Declare the input, the action, and the completion condition in every step. Number each step as `Step N` in the checklist and `N. **Name.**` in the body. Give a check that can fail a line that says where to go back. End where the job ends.
+
+Add the checklist when the run crosses turns or repeats a step.
 
 ### Material
 
@@ -142,7 +148,7 @@ Use prose for every other operation.
 State the exact command, the input, and what each exit code means, then anchor the step's completion condition to the exit code.
 
 ```markdown
-**Step 3. Validate.** Run `python3 scripts/validate_fields.py fields.json`. Done when it exits `0`; a non-zero exit lists the offending field and returns to Step 2.
+3. **Validate.** Run `python3 scripts/validate_fields.py fields.json`. Done when it exits `0`; a non-zero exit lists the offending field and returns to Step 2.
 ```
 
 Run a script by default. Read it when the algorithm itself is what the agent must adapt, and say so: "See `scripts/<name>.py` for the extraction algorithm".
@@ -151,11 +157,10 @@ Run a script by default. Read it when the algorithm itself is what the agent mus
 
 An asset is data a procedure reads or fills.
 
+- Keep a template in `assets/` only in a skill with several jobs. A single-job skill keeps its rules and output format inline.
 - Name it for the artifact it produces: `design.template.md`.
-- State its rigidity on the first line, above the template body: `Use this template as written:` for an exact structure, or `Adapt this template to the case:` for a default to adapt.
-- Have the step say whether it reads or fills the asset, and what to substitute.
+- Have the step say whether it reads or fills the asset, whether to fill it as written or adapt it, and what to substitute.
 - Keep the steps in the file that uses the asset.
-- Keep a short template that every run uses inline in the procedure. Move it to `assets/` when it is long or needed on some runs, and have the step that uses it name it by path.
 
 ## Host metadata
 
