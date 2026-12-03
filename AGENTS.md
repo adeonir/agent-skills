@@ -124,7 +124,7 @@ Skills write to `docs/` (committed, human-readable, audience-first) or `.artifac
 
 ## Terminology Disambiguation
 
-`register` / `surface` are shared design vocabulary across `craft-ui`, `design-md-builder`, and `copywriting`: **register** = posture (`brand` vs `product`, two values), **surface** = granular type named by context. Each skill carries its own `brand.md` + `product.md`; the terms must not diverge. `docs-writer` originates `register` upstream: its `PRODUCT.md` sets the product's posture (`brand` vs `product`), which the design skills read from that artifact — the definition must not diverge from theirs.
+`register` / `surface` are shared design vocabulary across `craft-ui`, `design-md-builder`, and `copywriting`: **register** = posture (`brand` vs `product`, two values), **surface** = granular type named by context. Each skill carries its own `brand.md` + `product.md`; the terms must not diverge. `write-docs` originates `register` upstream: its `PRODUCT.md` sets the product's posture (`brand` vs `product`), which the design skills read from that artifact — the definition must not diverge from theirs.
 
 ## New Skill Checklist
 

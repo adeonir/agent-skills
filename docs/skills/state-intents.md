@@ -1,4 +1,4 @@
-# Write Intents
+# State Intents
 
 Turn an input into concrete intents with the user.
 
@@ -26,9 +26,9 @@ flowchart TD
 ## Usage
 
 ```text
-/write-intents Customers call to ask for claim status; let them check it in the portal using their existing login.
-/write-intents Turn this incident into an intent and keep unknowns as open questions.
-/write-intents Cut this PRD into deliverables, one intent each, for review.
+/state-intents Customers call to ask for claim status; let them check it in the portal using their existing login.
+/state-intents Turn this incident into an intent and keep unknowns as open questions.
+/state-intents Cut this PRD into deliverables, one intent each, for review.
 ```
 
 ## Output

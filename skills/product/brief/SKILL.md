@@ -1,9 +1,9 @@
 ---
-name: briefing
+name: brief
 description: "Creates or updates a work brief from the available materials and the user's clarification, and audits an existing brief for what is still missing. Use when writing a brief, consolidating project context, checking what a brief lacks, or preparing work from the available materials. Not for listing requirements, choosing a solution, writing final copy, defining visual identity, planning delivery, or estimating work."
 ---
 
-# Briefing
+# Brief
 
 Create one self-contained brief for the work from the available materials and the user's clarification.
 

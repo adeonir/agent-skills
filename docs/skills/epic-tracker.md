@@ -74,7 +74,7 @@ Artifacts live in the tracker; the skill writes no local files for them. `docs/p
 
 ## Integration
 
-`plan-epics` names the `docs-writer` skill when `docs/product/PRD.md` is missing.
+`plan-epics` names the `write-docs` skill when `docs/product/PRD.md` is missing.
 
 ## FAQ
 

@@ -1,10 +1,10 @@
 ---
-name: notes
+name: take-notes
 description: "Obsidian note creation and updates for projects, interview challenges, achievements, transcriptions, and job applications. Use when recording a project overview, a technical challenge, a brag entry, a meeting or lecture transcription, or a company application. Not for session handoffs, end-of-session notes, or repository-wide project context."
 compatibility: Requires python3.
 ---
 
-# Notes
+# Take Notes
 
 Create and manage structured Obsidian notes — project, challenge, brag, transcription, and company.
 

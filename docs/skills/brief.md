@@ -1,4 +1,4 @@
-# Briefing
+# Brief
 
 Creates, updates, and audits a work brief that stands on its own.
 

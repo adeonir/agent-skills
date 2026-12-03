@@ -1,4 +1,4 @@
-# Docs Writer
+# Write Docs
 
 Generates structured product and technical documents through guided discovery.
 

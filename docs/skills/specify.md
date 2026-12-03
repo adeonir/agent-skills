@@ -1,4 +1,4 @@
-# Write Spec
+# Specify
 
 Turn agreed context into a specification of behavior, technical decisions, and tests, written for an implementing agent that reads only the spec.
 
@@ -26,9 +26,9 @@ flowchart TD
 ## Usage
 
 ```text
-/write-spec turn this conversation into a specification
-/write-spec specify the agreed change from the supplied materials
-/write-spec update the existing specification with these revised decisions
+/specify turn this conversation into a specification
+/specify specify the agreed change from the supplied materials
+/specify update the existing specification with these revised decisions
 ```
 
 ## Output

@@ -1,4 +1,4 @@
-# Notes
+# Take Notes
 
 Structured note creation for Obsidian.
 

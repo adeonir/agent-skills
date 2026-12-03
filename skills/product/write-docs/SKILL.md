@@ -1,9 +1,9 @@
 ---
-name: docs-writer
+name: write-docs
 description: "Product and technical document creation through guided discovery, including project PRDs, feature PRDs, feature design docs, positioning docs, Design Docs, and ADRs, plus archiving of feature folders. Use when defining requirements, feature proposals, strategy, trade-offs, or architecture decisions, or when archiving a feature. Not for audits, UI design, implementation, or meeting notes."
 ---
 
-# Docs Writer
+# Write Docs
 
 Write the product and technical documents a project carries, from requirements to decisions.
 

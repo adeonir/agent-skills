@@ -1,3 +1,3 @@
 interface:
-  display_name: "Briefing"
+  display_name: "Brief"
   short_description: "Write and audit a work brief"
