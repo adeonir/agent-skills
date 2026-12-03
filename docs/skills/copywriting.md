@@ -6,26 +6,31 @@ Authors and judges `copy.yaml` across conversion, brand, editorial, product, UX,
 
 ```mermaid
 flowchart TD
-    R[Request] --> DSC{Route by request, then discovery for context}
-    DSC -->|write from intent| B[copy.yaml]
-    DSC -->|extract from URL / brief / codebase / screenshot| B
-    DSC -->|reconcile from implementation| B
-    DSC -->|refresh same voice| B
-    DSC -->|revoice new voice| B
-    DSC -->|critique / audit on copy.yaml, a draft, or a URL| V[Verdict: score + P0-P3 findings]
-    V -.->|apply via refresh / revoice / write| B
+    R[Request] --> J{Job}
+    J -->|write or patch| W[Write]
+    J -->|judge| V[Evaluate]
+    W --> M{Mode}
+    M -->|from intent| B[copy.yaml]
+    M -->|from a source to structure| B
+    M -->|loose copy, same voice| B
+    M -->|new voice| B
+    M -->|drifted code| B
+    V --> C[Critique: slop verdict and score]
+    V --> A[Audit: defect report before handoff]
+    C -.->|apply through a Write mode| B
+    A -.->|apply through a Write mode| B
     B --> D[Design work consumes copy.yaml]
 ```
 
-| Operation | Output |
-| --------- | ------ |
-| **Write** | `docs/product/copy.yaml` with fresh or net-new copy authored from intent: headlines, body, CTAs |
-| **Extract** | `docs/product/copy.yaml` structured from existing content in a URL, brief, codebase, or screenshot, preserving tone |
-| **Refresh** | Patched `docs/product/copy.yaml` tightened in the same voice (clarity, specificity, proof, weak words cut), changes reported in chat |
-| **Revoice** | Patched `docs/product/copy.yaml` rewritten in a new voice that keeps the message, changes reported in chat |
-| **Reconcile** | Patched `docs/product/copy.yaml` synced from a drifted implementation where copy was edited in code, changes reported in chat |
-| **Critique** | Quality and slop verdict with a score across the seven sweeps on a draft, `copy.yaml`, or a URL; no write, and the fix runs through refresh |
-| **Audit** | Ship-readiness defect report with P0-P3 findings and a score on `copy.yaml` before handoff; no write |
+| Job | Mode | Output |
+| ----- | ----- | ------ |
+| **Write** | Compose | `docs/product/copy.yaml` with fresh copy authored from intent: headlines, body, CTAs |
+| **Write** | Extract | `docs/product/copy.yaml` structured from a URL, brief, codebase, or screenshot, preserving the source tone |
+| **Write** | Refresh | Patched `docs/product/copy.yaml` tightened in the same voice, changes reported in chat |
+| **Write** | Revoice | Patched `docs/product/copy.yaml` rewritten in a new voice that keeps the message, changes reported in chat |
+| **Write** | Reconcile | Patched `docs/product/copy.yaml` synced from a drifted implementation, changes reported in chat |
+| **Evaluate** | Critique | Slop verdict and a score across the seven sweeps on a draft, `copy.yaml`, or a URL; no write |
+| **Evaluate** | Audit | Ship-readiness defect report with P0-P3 findings and a score on `copy.yaml` before handoff; no write |
 
 ## Usage
 
@@ -61,10 +66,12 @@ is this copy ready to ship?
 ## Requirements
 
 - `WebFetch` for URL extraction (optional: screenshots and pasted content work without it).
-- `python3` for the bundled scripts: `slop_scan.py` (slop scan for critique and audit) and `validate_copy.py` (well-formedness and design-leakage scan for the authoring self-checks). Optional: the judgment and self-checks work without them.
+- `python3` for the bundled scripts: `slop_scan.py` (slop scan for the Evaluate job) and `validate_copy.py` (well-formedness and design-leakage scan for the Write job). Optional: the judgment and self-checks work without them.
 
 ## FAQ
 
 **Q: Does `copy.yaml` carry any design decisions?** A: No. It carries words only, never colors, fonts, or layout, so the same `copy.yaml` works with any visual styling.
 
 **Q: Are conversion patterns applied to every page?** A: No. `copy.yaml` records an intent (purpose, reader goal, function, and functional constraints) and a separate voice, and the function (conversion, brand/editorial, product/UX, or informational) selects the writing patterns. Conversion patterns apply only to a surface whose intent supports a decision, and a surface may override the root intent when its reader job differs.
+
+**Q: Does a verdict change the copy?** A: No. Evaluate only reports. Every finding names the Write mode that applies it — a weak line to Refresh, an off-register voice to Revoice, a missing part to Compose — and the edit runs as a separate Write.
