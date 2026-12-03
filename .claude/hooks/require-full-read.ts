@@ -9,8 +9,8 @@
  * it walks the session transcript for Read calls on the same file and denies the write when
  * those reads do not cover every line, or when the file changed on disk after they were
  * taken. A shell write is denied outright, through Bash and through the MCP tools that run
- * a shell of their own: no transcript records it, and the gate at the end of the turn
- * cannot see it at all.
+ * a shell of their own: no transcript records it. A shell path is read against the directory
+ * the shell runs in, the payload's `cwd` moved by every `cd` the command makes on the way.
  *
  * Writing means every tool that rewrites a file, native or MCP. Reading means Read alone:
  * it is the one call that returns the file whole and reports the bounds it returned.
@@ -199,11 +199,15 @@ function denyShellWrite(target: string): never {
   )
 }
 
-function isAuthored(candidate: string): boolean {
+/**
+ * Whether a path falls under an authored tree. `base` is the directory a relative path is
+ * read against: the project root for a tool input, the shell's directory for a command.
+ */
+function isAuthored(candidate: string, base?: string): boolean {
   const projectDir = process.env.CLAUDE_PROJECT_DIR
   if (!projectDir) return false
 
-  const relativePath = relative(projectDir, resolve(projectDir, candidate))
+  const relativePath = relative(projectDir, resolve(base ?? projectDir, candidate))
   if (!relativePath || relativePath.startsWith('..') || isAbsolute(relativePath)) return false
 
   const normalized = relativePath.split(sep).join('/')
@@ -236,6 +240,14 @@ function authoredPaths(input: ToolInput | undefined): string[] {
 function coerceInt(value: unknown, fallback: number): number {
   const parsed = typeof value === 'number' ? value : Number.parseInt(String(value ?? ''), 10)
   return Number.isFinite(parsed) ? Math.trunc(parsed) : fallback
+}
+
+function isFile(candidate: string): boolean {
+  try {
+    return statSync(candidate).isFile()
+  } catch {
+    return false
+  }
 }
 
 function sameFile(candidate: string, target: string): boolean {
@@ -488,8 +500,36 @@ function pathOf(operand: string): string {
   return separator === -1 ? operand : operand.slice(separator + 1)
 }
 
+/** One shell segment, cut into words, with the directory the shell runs it in. */
+interface ShellSegment {
+  tokens: string[]
+  base: string
+}
+
+/**
+ * The segments of a command, each with the directory it runs in. A `cd` moves every segment
+ * after it: `cd skills/x && sed -i '' y SKILL.md` writes `skills/x/SKILL.md`, and reading the
+ * operand against the starting directory would let that write through.
+ */
+function shellSegmentsWithBase(command: string, start: string): ShellSegment[] {
+  const home = process.env.HOME ?? start
+  const segments: ShellSegment[] = []
+  let base = start
+
+  for (const segment of shellSegments(command)) {
+    const tokens = shellWords(segment)
+    segments.push({ tokens, base })
+
+    if (binaryOf(tokens) !== 'cd') continue
+    const target = tokens.slice(tokens.indexOf('cd') + 1).find((token) => !token.startsWith('-'))
+    base = target ? resolve(base, target.replace(/^~(?=\/|$)/, home)) : home
+  }
+
+  return segments
+}
+
 /** The authored path a git segment would print, or null where it prints none. */
-function gitPrintedPath(operands: string[]): string | null {
+function gitPrintedPath(operands: string[], base: string): string | null {
   const subcommand = operands.find((token) => !token.startsWith('-'))
   if (!subcommand) return null
   if (operands.some((token) => GIT_SUMMARY_FLAGS.has(token))) return null
@@ -502,79 +542,77 @@ function gitPrintedPath(operands: string[]): string | null {
   return (
     operands
       .slice(operands.indexOf(subcommand) + 1)
-      .find((token) => !token.startsWith('-') && isAuthored(pathOf(token))) ?? null
+      .find((token) => !token.startsWith('-') && isAuthored(pathOf(token), base)) ?? null
   )
 }
 
 /** The authored path a shell segment would print, or null where it prints none. */
-function extractedPath(segment: string): string | null {
-  const tokens = shellWords(segment)
+function extractedPath({ tokens, base }: ShellSegment): string | null {
   const binary = binaryOf(tokens)
   if (!binary) return null
 
   const operands = tokens.slice(tokens.indexOf(binary) + 1)
-  if (binary === 'git') return gitPrintedPath(operands)
+  if (binary === 'git') return gitPrintedPath(operands, base)
   if (!EXTRACTING_BINARIES.has(binary)) return null
   if (operands.some(isNameOnlyFlag)) return null
 
-  return operands.find((token) => !token.startsWith('-') && isAuthored(token)) ?? null
+  return operands.find((token) => !token.startsWith('-') && isAuthored(token, base)) ?? null
 }
 
 /** The authored path a redirection in a segment would write, or null where it writes none. */
-function redirectedPath(tokens: string[]): string | null {
+function redirectedPath({ tokens, base }: ShellSegment): string | null {
   for (const [index, token] of tokens.entries()) {
     // `>`, `>>`, `2>` and `&>`, with the path attached to the operator or standing after it.
     const redirection = /^(?:\d*|&)>>?(.*)$/.exec(token)
     if (!redirection) continue
 
     const target = redirection[1] || tokens[index + 1]
-    if (target && isAuthored(target)) return target
+    if (target && isAuthored(target, base)) return target
   }
 
   return null
 }
 
 /** The authored path a segment would write through its binary, or null where it writes none. */
-function writtenOperand(binary: string, operands: string[]): string | null {
+function writtenOperand({ tokens, base }: ShellSegment): string | null {
+  const binary = binaryOf(tokens)
+  if (!binary) return null
+
+  const operands = tokens.slice(tokens.indexOf(binary) + 1)
   const paths = operands.filter((token) => !token.startsWith('-'))
+  const authored = (token: string): boolean => isAuthored(token, base)
 
   if (DESTINATION_BINARIES.has(binary)) {
     const destination = paths.at(-1)
-    return destination && isAuthored(destination) ? destination : null
+    return destination && authored(destination) ? destination : null
   }
 
-  if (WRITING_BINARIES.has(binary)) return paths.find(isAuthored) ?? null
+  if (WRITING_BINARIES.has(binary)) return paths.find(authored) ?? null
 
+  // An in-place editor also takes its program as an operand (`s/a/b/`), which reads as a path
+  // once the base sits inside an authored tree. Only an operand naming a file on disk is a target.
   if (IN_PLACE_BINARIES.has(binary) && operands.some(isInPlaceFlag)) {
-    return paths.find(isAuthored) ?? null
+    return paths.find((token) => authored(token) && isFile(resolve(base, token))) ?? null
   }
 
   return null
 }
 
-function guardShellWrite(command: unknown): void {
+function guardShellWrite(command: unknown, start: string): void {
   if (typeof command !== 'string' || !command) return
 
-  for (const segment of shellSegments(command)) {
-    const tokens = shellWords(segment)
-
-    const redirected = redirectedPath(tokens)
-    if (redirected) denyShellWrite(redirected)
-
-    const binary = binaryOf(tokens)
-    if (!binary) continue
-
-    const written = writtenOperand(binary, tokens.slice(tokens.indexOf(binary) + 1))
-    if (written) denyShellWrite(written)
+  for (const segment of shellSegmentsWithBase(command, start)) {
+    const written = redirectedPath(segment) ?? writtenOperand(segment)
+    if (written) denyShellWrite(resolve(segment.base, written))
   }
 }
 
-function noticeExtraction(command: unknown): void {
+function noticeExtraction(command: unknown, start: string): void {
   if (typeof command !== 'string' || !command) return
 
-  for (const segment of shellSegments(command)) {
+  for (const segment of shellSegmentsWithBase(command, start)) {
     const path = extractedPath(segment)
-    if (path) remind(path)
+    if (path) remind(resolve(segment.base, path))
   }
 }
 
@@ -667,7 +705,12 @@ function guardTarget(
 }
 
 function main(): void {
-  let payload: { tool_name?: unknown; tool_input?: ToolInput; transcript_path?: unknown }
+  let payload: {
+    tool_name?: unknown
+    tool_input?: ToolInput
+    transcript_path?: unknown
+    cwd?: unknown
+  }
   try {
     payload = JSON.parse(readFileSync(0, 'utf8'))
   } catch {
@@ -678,17 +721,22 @@ function main(): void {
   const bareName = bareToolName(toolName)
   const input = payload.tool_input
 
+  // The directory the shell starts in. A relative operand is read against it, never against
+  // the project root: a session that moved into a skill folder names its files bare.
+  const projectDir = process.env.CLAUDE_PROJECT_DIR ?? ''
+  const shellStart = typeof payload.cwd === 'string' && payload.cwd ? payload.cwd : projectDir
+
   if (toolName === 'Bash') {
     // Writing first: `sed -i` on an authored file also reads as an extraction, and a
     // reminder in place of the denial would let the write through.
-    guardShellWrite(input?.command)
-    noticeExtraction(input?.command)
+    guardShellWrite(input?.command, shellStart)
+    noticeExtraction(input?.command, shellStart)
     allow()
   }
 
   // An MCP shell reaches the same files Bash does, through a field of its own.
   if (MCP_SHELL_TOOLS.has(bareName)) {
-    guardShellWrite(input?.command ?? input?.code)
+    guardShellWrite(input?.command ?? input?.code, projectDir)
     allow()
   }
 
