@@ -6,8 +6,6 @@ Deterministic rules for document validation and rendered preview review.
 
 - Rule Contract
 - Content and Scope
-- Components
-- Components
 - Drift
 - Document Consistency
 
@@ -15,7 +13,7 @@ Deterministic rules for document validation and rendered preview review.
 
 Each rule declares its inspection surface. Categories describe the defect and never route execution.
 
-ALWAYS use this exact template structure:
+The shape every rule below follows:
 
 ````markdown
 ### [rule-id]
