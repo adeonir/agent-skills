@@ -22,7 +22,7 @@ skill-name/
     └── openai.yaml
 ```
 
-`references/` holds every supporting file. The distinction between a procedure and reference material is real and lives in the file's first two lines.
+`references/` holds every supporting file and is progressive disclosure: the agent reads a file only when a step or a route names it. A file under `references/` adds no job; the job count comes from the outcomes the skill produces. The distinction between a procedure and reference material is real and lives in the file's first two lines.
 
 The skill directory holds these five entries. The human-facing page lives in `docs/`, described under [Documentation](#documentation).
 
