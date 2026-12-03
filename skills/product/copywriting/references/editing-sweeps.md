@@ -1,6 +1,6 @@
 # Editing Sweeps
 
-Focused passes that tighten existing copy without changing its voice. They support the refresh operation.
+Focused passes that tighten existing copy without changing its voice: the edits of the Refresh mode, and the axes Evaluate scores.
 
 ## The Seven Sweeps
 
@@ -9,7 +9,7 @@ Run per `copy.yaml` part, one dimension at a time. Hold the confirmed intent thr
 1. **Clarity:** can the reader understand it at once? Kill confusing structures, unclear pronouns, jargon, sentences doing too much.
 2. **Voice consistency:** does it sound the same throughout? Smooth shifts between formal and casual; keep the established voice.
 3. **Reader value:** does each part serve the reader's goal? For persuasive copy, bridge features to benefits ("…which means…"); for product/UX copy, make the next step clear; for informational copy, connect facts to the reader's question; for brand/editorial copy, make the point of view earn attention.
-4. **Prove it:** are claims about capability, quality, or outcomes backed? Attach numbers, named proof, or soften the claim. Factual descriptions need accurate context. See proof hierarchy in `voice.md`.
+4. **Prove it:** are claims about capability, quality, or outcomes backed? Attach numbers, named proof, or soften the claim. Factual descriptions need accurate context.
 5. **Specificity:** concrete over vague. "Save time" → "Save 4 hours a week"; "many customers" → "2,847 teams". Cut what cannot be made specific.
 6. **Reader pull:** does the copy create the right reason to continue? Use emotional texture for conversion or brand/editorial copy, relevance for informational copy, and reduced friction for product/UX copy. Never manipulate.
 7. **Reader confidence:** can the reader continue with the right level of trust? For conversion copy, check objections and risk signals near the decision; for product/UX copy, check the next step and recovery path; for informational copy, check context and caveats.
@@ -18,7 +18,7 @@ After the final sweep, run back through all seven once more.
 
 ## Quick-Pass Checks
 
-For lighter edits when a full seven-sweep is overkill.
+Run after the seven sweeps.
 
 **Cut weak words:** very, really, extremely, just, actually, basically, in order to (→ to), that (often), things / stuff.
 
@@ -51,8 +51,6 @@ Swap pompous words for plain ones.
 
 Delete filler phrases outright: "a total of", "at this moment in time", "of course", "the fact of the matter is", "needless to say".
 
-For dead marketing adjectives (passionate, world-class, synergy, …) see the dead-words catalogue in `anti-patterns.md`.
-
 ## Common Problems
 
 - **Wall of features** → add "which means…" to bridge to benefits when the surface explains value; otherwise group the features by the reader's task or question.
@@ -60,4 +58,4 @@ For dead marketing adjectives (passionate, world-class, synergy, …) see the de
 - **Weak conversion opening** → lead with the reader's problem or outcome, not history. For informational copy, lead with the subject, context, or fact the intent requires.
 - **Buried next step** → make the next step obvious and early when the surface requires one.
 - **Generic claim** ("we help businesses grow") → specify who, how, how much.
-- **Hollow structure** ("it wasn't a detour, it was an evolution") → strip the false antithesis and say the real thing; thin out em-dashes used for drama. See dead structures in `anti-patterns.md`.
+- **Hollow structure** ("it wasn't a detour, it was an evolution") → strip the false antithesis and say the real thing; thin out em-dashes used for drama.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic floor for the copy.yaml self-check.
 
-Every mutating operation (write, extract, refresh, revoice, reconcile) ends by
+Every Write mode (Compose, Extract, Refresh, Revoice, Reconcile) ends by
 checking the same two things by eye: is the content tree well-formed, and is it
 free of design decisions? This scans for both so the check is reproducible
 instead of re-derived each run.
@@ -57,7 +57,7 @@ LEAKAGE = [
                 r"|^\s*icon(?:_name)?\s*:", re.I)),
 ]
 
-# Top-level keys the extract template establishes. Missing ones are flagged only
+# Top-level keys the copy.yaml format in references/write.md establishes. Missing ones are flagged only
 # when a YAML parser is available, since the check needs real structure.
 REQUIRED_TOP_KEYS = ("metadata", "project", "intent", "voice", "content")
 REQUIRED_INTENT_KEYS = ("purpose", "reader_goal", "function", "constraints")

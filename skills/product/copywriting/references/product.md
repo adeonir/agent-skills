@@ -4,7 +4,7 @@ When the words SERVE the task: app and dashboard UI, forms, settings, data table
 
 ## Posture
 
-| | Product |
+| | product |
 |---|---|
 | Question | "Can the reader act without re-reading?" |
 | Bar | Clarity: the right word, in plain language, at the right moment |
@@ -17,20 +17,18 @@ Not "does it have a voice": clarity is the point here. The test: can a user flue
 
 ## Clarity and tone
 
-- Specific, active, human: tell the reader what to do, not only what happened (`ux-writing.md`).
+- Specific, active, human: tell the reader what to do, not only what happened.
 - One term per concept, held across the surface (Delete, not Delete / Remove / Trash).
 - Concise and calm; verbs first, no hype.
-- Tone shifts with the moment (success, error, loading) on top of a constant voice (`voice.md`).
+- Tone shifts with the moment (success, error, loading) on top of a constant voice.
 
-## Product bans (on top of the dead language in `anti-patterns.md`)
+## Product bans (on top of the dead language)
 
 - Jargon or internal labels where plain user language belongs.
 - Bare error codes or "Something went wrong" with no next step.
 - Placeholder-only fields (the label vanishes the moment the reader types).
 - Cleverness or humor in an error; the reader is already stuck.
 
-## Register is not surface
+## Product surfaces
 
-**Surface** is the granular type the copy serves, and the register is the posture it sits under; see `discovery.md` for the definition. Surfaces under this register:
-
-**Product surfaces:** dashboard, settings, form / wizard, data-table, onboarding, empty-state, navigation, checkout / account, authenticated tools. Storefronts straddle: the checkout / account microcopy is Product, the catalog copy is Brand (see `brand.md`).
+Dashboard, settings, form / wizard, data-table, onboarding, empty-state, navigation, checkout / account, authenticated tools.

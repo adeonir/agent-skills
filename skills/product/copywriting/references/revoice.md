@@ -1,59 +1,24 @@
 # Revoice
 
-Rewrite existing copy in `copy.yaml` into a new voice while keeping the message. Brownfield: when the content is right but the tone should change (more playful, more formal, more premium), recast each line and patch the payload in place. The verbal analogue of a rebrand: same message, new voice.
+The Revoice mode of Write: existing copy recast into a new voice with the same message, patched in place.
 
-## Load first
+## Target voice
 
-Read [discovery.md](discovery.md) before starting — it settles the existing context, the confirmed intent and voice, and the register this operation must respect.
+Get the target from the user: a stated direction ("more playful", "luxury", "drier") or a sample to match. The surface's intent and register bound how far the voice can move. Set the voice axes, and confirm the target back in one line before recasting. When the target is unclear, ask for a descriptor or a sample.
 
-## Workflow
+## Rules
 
-### Step 1: Read Current Copy
+- Rewrite each line into the target voice, keeping the message, every claim, every proof, and every content path.
+- Hold the new voice consistently across every part.
+- Never add or drop a claim, and never introduce dead adjectives or marketing clichés.
+- Never change the surface function or introduce conversion, marketing, or task elements that were not present.
+- Update the `voice` block to the target voice with `status: confirmed` in the same patch.
+- When a claim cannot survive the new voice honestly, keep the claim and flag the tension.
 
-Parse `docs/product/copy.yaml`. Note the current intent and voice.
+## Checks
 
-### Step 2: Establish Target Voice
+Every original claim remains.
 
-Get the target from the user: a stated direction ("more playful", "luxury", "drier") or a sample to match. Hold the surface's **intent** and **register** (brand or product; [../references/brand.md](brand.md) / [../references/product.md](product.md)); they bound how far the voice can move. Then set the axes from [../references/voice.md](voice.md). Confirm it back in one line before recasting.
+## Report
 
-### Step 3: Recast Each Part
-
-Rewrite each line into the target voice, preserving the message, every claim, and the structure. Do not introduce dead adjectives (see [../references/anti-patterns.md](anti-patterns.md)) or drop proof (see [../references/voice.md](voice.md)).
-
-### Step 4: Patch copy.yaml
-
-Apply the rewrites in place. Preserve the content tree paths and every claim; only the voice changes. Update the `voice` block to the target voice with `status: confirmed` in the same patch. If discovery established missing or inferred metadata, add the confirmed root intent and voice in the same patch.
-
-### Step 5: Self-Check
-
-Before finishing, check that every original claim remains, the content tree is well-formed, and no design leaked into it. Run the validator for the last two:
-
-```bash
-python3 <this-skill>/scripts/validate_copy.py docs/product/copy.yaml
-```
-
-Resolve any real flag. Judge false positives, such as a product named "Grid".
-
-### Step 6: Report
-
-Report the path, what changed in one to three sentences, and any open item `copy.yaml` carries. Never paste the file. Then, per content path, show the original line → the revoiced line + a one-line note.
-
-## Guidelines
-
-**DO:**
-
-- Hold the new voice consistently across every part
-
-**DON'T:**
-
-- Add or drop claims
-- Change the surface function or introduce conversion, marketing, or task elements that were not present
-- Restructure the content tree
-- Reintroduce dead adjectives or marketing clichés (see `anti-patterns.md`)
-- Embed visual decisions in `copy.yaml`
-
-## Error Handling
-
-- `copy.yaml` missing: nothing to revoice; route to extract or write first
-- Target voice unclear: ask for a descriptor or a sample to match before recasting
-- A claim cannot survive the new voice honestly: keep the claim, flag the tension
+Per content path: the original line, the revoiced line, and a one-line note.

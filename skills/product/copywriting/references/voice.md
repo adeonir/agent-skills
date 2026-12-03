@@ -1,6 +1,6 @@
 # Voice and Proof
 
-Voice axes, register bias, and the proof hierarchy. The cross-referenced slop catalog of dead words, dead structures, and machine tells lives in `anti-patterns.md`.
+Voice axes, register bias, and the proof hierarchy.
 
 ## Voice Axes
 
@@ -13,12 +13,12 @@ Pick a point on each axis and hold it across the copy.
 
 ## Register sets the voice
 
-Register sets the voice, never the shape. The surface function decides what the copy must do (`surface-functions.md`). A brand register on an informational surface still explains: it does not open with the reader's outcome or close with an ask.
+Register sets the voice, never the shape. The surface function decides what the copy must do. A brand register on an informational surface still explains: it does not open with the reader's outcome or close with an ask.
 
-Register is the posture: **brand** (the words are the product) or **product** (the words serve the task). Set or confirm it, and read the matching file (`brand.md` / `product.md`) when establishing or changing it; it calibrates the axes above:
+The register calibrates the axes above:
 
-- **Brand:** distinctive and confident; bolder in headlines, scannable in body, and action-oriented in CTAs when the surface has one. A personal site leans first person, present tense ("I build", not "Builds").
-- **Product:** concise, calm, instructional; verbs first, no hype.
+- **brand:** distinctive and confident; bolder in headlines, scannable in body, and action-oriented in CTAs when the surface has one. A personal site leans first person, present tense ("I build", not "Builds").
+- **product:** concise, calm, instructional; verbs first, no hype.
 
 Read copy out loud. If it sounds like a brochure where it should instruct, or flat where it should sell, the register is wrong.
 
@@ -26,7 +26,7 @@ Read copy out loud. If it sounds like a brochure where it should instruct, or fl
 
 When the voice is undefined, pull a sample the author already wrote (a post, an email, a talk transcript). That cadence is the starting point. Confirm any stated voice back in one line ("confident but warm") and use it as a filter for every line. Honor cliché allergies; words the author refuses are a voice signal.
 
-Set the voice once and record it under `voice` in `copy.yaml`: the line, axis points, and refused words. Later sessions use that record instead of deriving a voice from the current copy. Voice must fit confirmed intent. Change it only through revoice, when the user asks.
+Set the voice once and record it under `voice` in `copy.yaml`: the line, axis points, and refused words. Later sessions use that record instead of deriving a voice from the current copy. Voice must fit confirmed intent. Change it only in the Revoice mode, when the user asks.
 
 ## Proof Hierarchy
 
@@ -50,7 +50,3 @@ Use this hierarchy for claims about capability, quality, or outcomes. A factual 
 | "Best-in-class design" | "Two projects won Site of the Day" |
 
 A testimonial that could apply to anyone is not proof. "Great to work with" → "The only team we trust to touch our payment code." Cut glowing, keep specific.
-
-## Dead language
-
-The dead words, hollow structures, and machine tells to strip are catalogued as rules with fail/pass examples in `anti-patterns.md`.

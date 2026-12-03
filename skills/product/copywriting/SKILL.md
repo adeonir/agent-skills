@@ -10,28 +10,7 @@ Own `copy.yaml`, the structured content payload that design consumes. The same p
 
 ## Triggers
 
-**Author** — produce or change copy:
+- **Write** — produce or change copy: new copy from intent ("write the headline", "we need a value proposition"), a source to structure ("pull the copy from this URL", "turn this brief into copy.yaml"), loose copy to tighten ("tighten this", "polish before handoff"), a voice change ("make it sound premium"), or drift from code ("sync copy from code") → [write.md](references/write.md) · the written or patched `copy.yaml`
+- **Evaluate** — a non-mutating verdict on existing copy: a slop verdict and score ("does this read as slop", "score the copy") or a defect report ("is this copy ready to ship", "defect report before handoff") → [evaluate.md](references/evaluate.md) · the verdict or the defect report
 
-- **Write** ("write the headline", "new copy from this brief", "we need a value proposition") → [write.md](references/write.md) · new copy from intent and source material
-- **Extract** ("structure this page", "pull the copy from this URL", "turn this brief into copy.yaml") → [extract.md](references/extract.md) · a source structured into `copy.yaml`
-- **Refresh** ("tighten this", "the copy reads weak", "polish before handoff") → [refresh.md](references/refresh.md) · the copy tightened in the same voice
-- **Revoice** ("make it playful", "make it sound premium", "drier, less salesy") → [revoice.md](references/revoice.md) · the voice changed
-- **Reconcile** ("sync copy from code", "the implementation drifted") → [reconcile.md](references/reconcile.md) · drifted values synced from code
-
-**Judge** — a non-mutating verdict on existing copy:
-
-- **Critique** ("does this read as slop", "score the copy", "verdict before more editing") → [critique.md](references/critique.md) · the slop verdict and its score
-- **Audit** ("is this copy ready to ship", "defect report before handoff") → [audit.md](references/audit.md) · the defect report for handoff
-
-Classify the request by what it wants done to the copy, and infer from source and intent rather than asking. "Before handoff" matches two operations: a judging request with no implementation source is **audit**, while a sync request naming code or a live URL as the source of truth is **reconcile**.
-
-## Workflow
-
-```mermaid
-flowchart TD
-    trigger --> D[discovery] --> operation --> out["verdict"]
-    operation --> C[critique] --> RF[refresh]
-    RF --> C
-```
-
-Every operation starts by loading discovery. A judging verdict is applied by running the matching authoring operation, never by patching from the judgment itself.
+Classify the request by what it wants done to the copy, and infer from source and intent rather than asking. "Before handoff" matches both jobs: a judging request with no implementation source is **Evaluate**, while a sync request naming code or a live URL as the source of truth is **Write**.

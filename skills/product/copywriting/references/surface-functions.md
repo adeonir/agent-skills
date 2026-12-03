@@ -17,10 +17,10 @@ Use the function to set the quality bar:
 
 | Function | Primary question | Common failure |
 |---|---|---|
-| Conversion | Does the copy support a confident decision? | Vague value, weak proof, unanswered objections, or an unclear ask |
-| Brand/editorial | Does the copy express a distinct point of view and earn attention? | Generic voice, borrowed language, or empty personality |
-| Product/UX | Can the reader act without re-reading? | Ambiguous labels, missing next steps, or poor recovery guidance |
-| Informational | Can the reader understand the subject and its limits? | Missing context, weak hierarchy, unsupported claims, or hidden caveats |
+| conversion | Does the copy support a confident decision? | Vague value, weak proof, unanswered objections, or an unclear ask |
+| brand/editorial | Does the copy express a distinct point of view and earn attention? | Generic voice, borrowed language, or empty personality |
+| product/UX | Can the reader act without re-reading? | Ambiguous labels, missing next steps, or poor recovery guidance |
+| informational | Can the reader understand the subject and its limits? | Missing context, weak hierarchy, unsupported claims, or hidden caveats |
 
 ## Mixed Surfaces
 

@@ -25,7 +25,7 @@ Jump-table — each links to its rule section below.
 
 ## Rule Template
 
-ALWAYS use this exact template structure:
+The shape every rule below follows:
 
 ````markdown
 ### {rule-id-kebab-case}
@@ -45,14 +45,12 @@ ALWAYS use this exact template structure:
 
 ## Two Kinds of Check
 
-A rule's Check is one of two kinds, and critique and audit treat them differently:
+A rule's Check is one of two kinds, and Evaluate treats them differently:
 
 - **Deterministic** — the Check reduces to a presence or a count: a listed word appears, a known opener matches, more than one em-dash in a paragraph. It has a definite answer — scan for it; it either fires or it does not.
 - **Perceptual** — the Check needs a holistic read: "performs insight", "could sit on any competitor's page", "reads as a template". Weigh it by eye; reasonable readers can disagree at the margin.
 
-Copy tells skew perceptual. Even a rule that looks deterministic is really about a shape, not a string: the same hollow frame reappears reworded and in any language, so a literal-string blocklist catches the example and never the family. Learn the shape. write avoids both kinds while drafting; critique and audit report both.
-
-The deterministic kind is mirrored in the lists of `scripts/slop_scan.py` — a deterministic rule added or changed here lands in the script's lists in the same change, so the scan and this catalog never diverge.
+Copy tells skew perceptual. Even a rule that looks deterministic is really about a shape, not a string: the same hollow frame reappears reworded and in any language, so a literal-string blocklist catches the example and never the family. Learn the shape. Write avoids both kinds while drafting; Evaluate reports both.
 
 ## Dead Words
 
@@ -212,7 +210,7 @@ For Series A teams whose first data hire hasn't started yet.
 **Category:** Proof and Claim Failures
 **Severity:** error
 **Check:** A superlative or ranking claim with nothing behind it — "the best", "#1", "industry-leading", "world-class" — stated as fact the reader is asked to take on trust.
-**Fix:** Replace the claim with the proof that would earn it — a number, a named client, an award still current. See the proof hierarchy in `voice.md`. If no proof exists, drop the claim rather than assert it.
+**Fix:** Replace the claim with the proof that would earn it — a number, a named client, an award still current. If no proof exists, drop the claim rather than assert it.
 **Example fail:**
 ```text
 The industry's #1 best-in-class analytics platform.
@@ -226,7 +224,7 @@ Analytics that 2,800 teams check before their Monday standup.
 **Category:** Proof and Claim Failures
 **Severity:** warning
 **Check:** Confidence pointed inward at the person or company ("we are world-class engineers") instead of outward at the work or outcome.
-**Fix:** Point the claim outward — to what was shipped, for whom, with what result. See outward vs inward in `voice.md`.
+**Fix:** Point the claim outward — to what was shipped, for whom, with what result.
 **Example fail:**
 ```text
 We are world-class engineers who care deeply about quality.

@@ -4,7 +4,7 @@ When the words ARE the product: marketing sites, landing and campaign pages, lau
 
 ## Posture
 
-| | Brand |
+| | brand |
 |---|---|
 | Question | "Would a reader feel something, or skim past?" |
 | Bar | Distinctiveness: a clear point of view, a voice that sounds like someone |
@@ -13,23 +13,21 @@ When the words ARE the product: marketing sites, landing and campaign pages, lau
 
 ## The brand slop test
 
-If the copy could sit on any competitor's page unchanged, it has no point of view. For an informational intent, apply this test to the surface as a whole, not every factual line. Stacked adjectives ("innovative", "seamless", "world-class") are the tell; replace them with the specific thing. (See dead words and structures in `anti-patterns.md`.)
+If the copy could sit on any competitor's page unchanged, it has no point of view. For an informational intent, apply this test to the surface as a whole, not every factual line. Stacked adjectives ("innovative", "seamless", "world-class") are the tell; replace them with the specific thing.
 
 ## Voice and proof
 
 - Lead with the reader's outcome or problem when the surface supports a decision, never with company history; an informational surface leads with the subject.
-- Support capability, quality, and outcome claims with proof. A factual description may stand on its context (proof hierarchy in `voice.md`).
+- Support capability, quality, and outcome claims with proof. A factual description may stand on its context.
 - Commit to a voice and hold it. Use an action-oriented CTA when the surface has an action to support.
 
-## Brand bans (on top of the dead language in `anti-patterns.md`)
+## Brand bans (on top of the dead language)
 
 - Adjective stacks standing in for proof ("powerful, intuitive, seamless").
 - Hedged claims that commit to nothing ("helps you do more").
 - Borrowed-frame openers ("In today's fast-paced world…").
 - A voice indistinguishable from the category's modal page.
 
-## Register is not surface
+## Brand surfaces
 
-**Surface** is the granular type the copy serves, and the register is the posture it sits under; see `discovery.md` for the definition. Surfaces under this register:
-
-**Brand surfaces:** landing, campaign, launch announcement, portfolio, personal site, long-form / editorial, about, the marketing shell of a storefront. Storefronts straddle: the catalog copy is Brand, the checkout / account microcopy is Product (see `product.md`).
+Landing, campaign, launch announcement, portfolio, personal site, long-form / editorial, about, the marketing shell of a storefront.

@@ -4,7 +4,7 @@ Headline formulas, content-part types, page shapes, and CTA patterns for writing
 
 ## Select by Surface Function
 
-Read `surface-functions.md` first. Apply only the patterns that fit the selected function, and use different patterns for different parts of a mixed surface.
+Apply only the patterns that fit the selected function, and use different patterns for different parts of a mixed surface.
 
 ## Conversion Headline Formulas
 
@@ -36,12 +36,12 @@ Pick by what the copy leads with. Always specific over generic.
 
 Use these when the intent is to explain, document, or express rather than persuade.
 
-**Informational**
+**informational**
 - `{subject}: {specific scope}`: "Checkout redesign: handling failed payments"
 - `{what happened} in {context}`: "A new permissions model for a growing team"
 - `{subject}` followed by a direct, contextual explanation: "I rebuilt the booking flow after support tickets exposed where it failed."
 
-**Brand/editorial**
+**brand/editorial**
 - A first-person observation anchored to the work: "I like interfaces that explain themselves before anyone opens the help center."
 - `{project or subject} + {point of view}`: "A portfolio that shows the decisions, not just the screenshots."
 
@@ -84,7 +84,7 @@ Use this for a conversion or task CTA. Do not invent a CTA for a surface whose f
 
 ## Conversion Part Writing Tips
 
-- **Hero**: keep the subheadline to ~20 words, deliberately tighter than the general 1-2 sentence subheadline. If the value proposition does not fit, the value prop is unclear, not the limit too tight: tighten the idea, not the word budget.
+- **Hero**: keep the subheadline to ~20 words. If the value proposition does not fit, the value prop is unclear, not the limit too tight: tighten the idea, not the word budget.
 - **Problem**: open with recognition ("If you're like most {role}…"), then the specific frustration and its cost.
 - **Benefits**: headline = the outcome; body = how, in 1-2 sentences; proof if there is one.
 - **How-it-works**: numbered, simple verb, outcome per step ("Connect your tools (2 minutes)").

@@ -1,6 +1,6 @@
 # UX Writing
 
-The clarity discipline for copy: diagnose what makes a line unclear, then rewrite it so the reader understands at once and knows what to do. The method and principles hold for every line; microcopy (errors, labels, states) is one area, where clarity is hardest. Craft, applied during write and refresh: alongside `voice.md` and `editing-sweeps.md`, not on top of them.
+The clarity discipline for copy: diagnose what makes a line unclear, then rewrite it so the reader understands at once and knows what to do. The method and principles hold for every line; microcopy (errors, labels, states) is one area, where clarity is hardest.
 
 ## The Method
 
@@ -38,7 +38,7 @@ One area of clarity: the interface text that carries a task, where vague copy hu
 
 ## Tone by Moment
 
-Voice is the constant personality (set in `voice.md`); **tone** shifts with the reader's state:
+Voice is the constant personality; **tone** shifts with the reader's state:
 
 | Moment | Tone |
 |--------|------|
@@ -46,8 +46,6 @@ Voice is the constant personality (set in `voice.md`); **tone** shifts with the 
 | Error | empathetic, helpful: "That didn't work. Here's what to try…" |
 | Loading | reassuring: "Saving your work…" |
 | Destructive confirm | serious, plain: "Delete this? This can't be undone." |
-
-Never use humor in an error: the reader is already stuck.
 
 ## Writing for Accessibility
 
@@ -88,4 +86,3 @@ Say it once. If the heading explains it, the intro is redundant; if the button i
 ## Guidelines
 
 - Author label, alt, and aria text as content; leave the requirement to the build.
-- Don't repeat `voice.md` or `editing-sweeps.md`: cross-link them for voice, proof, and prose tightening.
