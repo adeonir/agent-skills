@@ -4,7 +4,7 @@ When design IS the product: brand sites, landing and campaign pages, marketing s
 
 ## Posture
 
-| | Brand |
+| | brand |
 |---|---|
 | Question | "Would someone say AI made this?" |
 | Bar | Distinctiveness — a clear point of view |
@@ -33,8 +33,6 @@ What brand can author that product can't:
 - Monospace as lazy shorthand for "technical" when the brand isn't.
 - Serif reached for as a sophistication signal — the "creative", "premium", or "editorial" reflex — when the brand's voice doesn't call for it.
 
-## Register is not surface
+## Brand surfaces
 
-**Register** (brand vs product) is the posture — two values. **Surface** is the granular type the work actually is (landing, campaign, portfolio, about, the marketing shell of a storefront…). A surface sits under a register, but the register is not a finer surface list. Surfaces under this register:
-
-**Brand surfaces** — landing, campaign, portfolio, long-form / editorial, about, the marketing shell of a storefront. Storefronts straddle: the marketing / catalog shell is Brand, the checkout / account flow is Product (see `product.md`).
+Landing, campaign, portfolio, long-form / editorial, about, the marketing shell of a storefront.

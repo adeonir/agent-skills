@@ -33,7 +33,7 @@ When the request is ambiguous between refresh and rebrand, carry both into the i
 
 ## Settle surfaces and register
 
-Determine surfaces by context and take the dominant register from `PRODUCT.md` when present, resolving exceptions per surface. Preserve the `brand` and `product` register vocabulary: register is the posture, surface is the contextual UI type.
+Determine surfaces by context and take the dominant register from `PRODUCT.md` when present, resolving exceptions per surface. **Register** is the posture, either **brand** (the design is the product) or **product** (the design serves the task); it sets the tone and the bar the work is judged by. **Surface** is the granular type the work actually is, named by context. A surface sits under a register, but the register is not a finer surface list. A storefront straddles both: the marketing and catalog shell is brand, the checkout and account flow is product.
 
 Ask only what neither the artifacts nor the request settle: a load-bearing surface, a register exception, a source conflict, or the intended job.
 

@@ -4,7 +4,7 @@ When design SERVES the product: app UIs, admin dashboards, settings panels, data
 
 ## Posture
 
-| | Product |
+| | product |
 |---|---|
 | Question | "Would a fluent user pause at every subtly-off component?" |
 | Bar | Earned familiarity — trust and consistency |
@@ -31,8 +31,6 @@ What product should author:
 - Reinventing standard affordances for flavor (custom scrollbars, weird form controls).
 - Heavy or full-saturation accents on inactive states.
 
-## Register is not surface
+## Product surfaces
 
-**Register** (brand vs product) is the posture — two values. **Surface** is the granular type the work actually is (dashboard, settings, data-table, onboarding, empty-state…). A surface sits under a register, but the register is not a finer surface list. Surfaces under this register:
-
-**Product surfaces** — dashboard, settings, form / wizard, data-table, onboarding, empty-state, checkout / account, authenticated tools. Storefronts straddle: the checkout / account flow is Product, the marketing / catalog shell is Brand (see `brand.md`).
+Dashboard, settings, form / wizard, data-table, onboarding, empty-state, checkout / account, authenticated tools.
