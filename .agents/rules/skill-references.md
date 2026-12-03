@@ -93,7 +93,9 @@ Run `python3 scripts/validate_fields.py fields.json`; done when it exits `0`, an
 
 **Impact: MEDIUM**
 
-A copyable template lives in `assets/`, named for the artifact it produces, with its rigidity stated on the first line: `Use this template as written:` or `Adapt this template to the case:`. The step says whether it reads or fills the asset. The procedure stays in the reference.
+In a skill with several jobs, a copyable template lives in `assets/`, named for the artifact it produces. The step that uses it says whether to fill it as written or adapt it.
+
+A single-job skill keeps its rules and output format inline.
 
 **Incorrect:**
 
@@ -108,8 +110,6 @@ skill-name/assets/spec.md
 ```
 
 ```markdown
-Use this template as written:
-
 ## Summary
 {{...}}
 ```
