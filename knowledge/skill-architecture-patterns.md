@@ -26,7 +26,7 @@ skill-name/
 
 The skill directory holds these five entries. The human-facing page lives in `docs/`, described under [Documentation](#documentation).
 
-Scope the skill to one job: one request in, one outcome out. Add a mode, a phase, or a depth setting to that job when the outcome stays the same.
+Scope the skill to one job: one request in, one outcome out. Add a mode, a phase, or a depth setting to that job when the outcome stays the same. A mode is material: the procedure picks it in a step and loads its file.
 
 Make the skill a router when the requests it answers produce distinct end-to-end outcomes, or when its procedure would exceed the body limit. Route each job to one file under `references/`.
 
@@ -157,7 +157,7 @@ Run a script by default. Read it when the algorithm itself is what the agent mus
 
 An asset is data a procedure reads or fills.
 
-- Keep a template in `assets/` only in a skill with several jobs. A single-job skill keeps its rules and output format inline.
+- Keep a template in `assets/` only when several jobs fill it. A template one job fills stays inline in that job's procedure.
 - Name it for the artifact it produces: `design.template.md`.
 - Have the step say whether it reads or fills the asset, whether to fill it as written or adapt it, and what to substitute.
 - Keep the steps in the file that uses the asset.
