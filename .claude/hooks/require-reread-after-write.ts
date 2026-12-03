@@ -1,18 +1,22 @@
 #!/usr/bin/env node
 /**
- * Stop gate: refuse to end the turn while an authored file was written and not read again.
+ * Stop gate: refuse to end the turn while an authored change was not read again as a whole.
  *
- * Reads the hook payload on stdin, walks the transcript of the turn under way, and blocks
- * the stop when a file's last write is not followed by Reads covering every line of it.
- * A write is any tool that rewrites a file, native or MCP; a read is Read alone.
- * A patch is written against the passage it touches; what it contradicts two sections up
- * shows only on a reading of the whole file after the fact.
+ * Reads the hook payload on stdin, walks the transcript of the turn under way, and blocks the
+ * stop while a changed file is not covered by Reads taken after the change. A change inside a
+ * skill widens the read to every Markdown file of that skill: a skill is one text spread over
+ * files, and what a patch contradicts sits as often in a sibling file as in its own.
  *
- * Fails open on every error it cannot attribute to a missing re-read: a gate that traps
- * the turn is worse than the habit it corrects.
+ * A change is any tool that rewrites a file, native or MCP, plus any authored file git reports
+ * modified since the turn began, which catches a write that reached the disk by another way.
+ * A read is Read alone.
+ *
+ * Fails open on every error it cannot attribute to a missing re-read: a gate that traps the
+ * turn is worse than the habit it corrects.
  */
 
-import { readdirSync, readFileSync, realpathSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 
 // Read tool defaults: reads start at line 1 and return at most 2000 lines when the
@@ -27,6 +31,16 @@ const BINARY_SNIFF_BYTES = 8192
 // Authoring only: the repo-level docs, the rules under `.agents`, and the skills under
 // `skills`.
 const AUTHORED_DIRS = ['README.md', 'AGENTS.md', '.agents', 'skills']
+
+// `skills/<category>/<skill>`: the depth at which one skill's folder sits.
+const SKILL_DEPTH = 3
+
+// Folders inside a skill that hold no authored text.
+const SKIPPED_DIRS = new Set(['__pycache__', 'node_modules'])
+
+// 3000: git status on this repository answers in well under a second; past this the gate
+// gives up on the fallback rather than hold the stop.
+const GIT_TIMEOUT_MS = 3000
 
 const WRITE_TOOLS = new Set(['Edit', 'NotebookEdit', 'Write'])
 
@@ -64,10 +78,11 @@ interface ContentBlock {
   input?: unknown
 }
 
-/** Per file: whether this turn wrote it, and every read that came after the last write. */
-interface FileHistory {
-  written: boolean
-  readsAfter: LineRange[]
+/** What the turn under way did: when it began, when each file last changed, and every read. */
+interface TurnHistory {
+  startMs: number
+  writes: Map<string, number>
+  reads: Map<string, Array<{ atMs: number; range: LineRange }>>
 }
 
 function allow(): never {
@@ -79,17 +94,36 @@ function block(reason: string): never {
   process.exit(0)
 }
 
-function isAuthored(target: string): boolean {
+function projectRelative(target: string): string | null {
   const projectDir = process.env.CLAUDE_PROJECT_DIR
-  if (!projectDir) return false
+  if (!projectDir) return null
 
   // Resolved against the project, not the shell: an MCP tool names its target relative
   // to the repository root.
   const relativePath = relative(projectDir, resolve(projectDir, target))
-  if (!relativePath || relativePath.startsWith('..') || isAbsolute(relativePath)) return false
+  if (!relativePath || relativePath.startsWith('..') || isAbsolute(relativePath)) return null
 
-  const normalized = relativePath.split(sep).join('/')
-  return AUTHORED_DIRS.some((directory) => normalized.startsWith(`${directory}/`))
+  return relativePath.split(sep).join('/')
+}
+
+function isAuthored(target: string): boolean {
+  const normalized = projectRelative(target)
+  if (!normalized) return false
+
+  return AUTHORED_DIRS.some(
+    (directory) => normalized === directory || normalized.startsWith(`${directory}/`),
+  )
+}
+
+/** The folder of the skill a path sits in, or null outside `skills/<category>/<skill>/`. */
+function skillDir(target: string): string | null {
+  const normalized = projectRelative(target)
+  if (!normalized) return null
+
+  const parts = normalized.split('/')
+  if (parts[0] !== 'skills' || parts.length <= SKILL_DEPTH) return null
+
+  return resolve(process.env.CLAUDE_PROJECT_DIR ?? '', ...parts.slice(0, SKILL_DEPTH))
 }
 
 /** The tool name past its server prefix: `mcp__plugin_serena_serena__read_file` is `read_file`. */
@@ -168,16 +202,15 @@ function transcriptFiles(transcriptPath: string): string[] {
 }
 
 /**
- * The order is the order of the lines: a write clears the reads recorded before it, so what
- * survives is what was read after the last one. Two transcripts carry no order between them,
- * which is why the reads of a subagent count for the writes of the session that spawned it.
+ * Events are ordered by their timestamps, which is what lets a subagent's reads count for the
+ * writes of the session that spawned it, and a write git found count against the reads before it.
  *
  * A message the user typed clears the history whole. The gate answers for the turn under way,
  * and a file written and reviewed three turns ago is closed: carrying it forward would ask for
  * the whole session to be read again at every stop.
  */
-function collectHistory(transcriptPath: string): Map<string, FileHistory> | null {
-  const history = new Map<string, FileHistory>()
+function collectHistory(transcriptPath: string): TurnHistory | null {
+  const history: TurnHistory = { startMs: 0, writes: new Map(), reads: new Map() }
   let openedOne = false
 
   for (const file of transcriptFiles(transcriptPath)) {
@@ -192,16 +225,23 @@ function collectHistory(transcriptPath: string): Map<string, FileHistory> | null
     for (const line of transcript.split('\n')) {
       if (!line.includes('"tool_use"') && !line.includes('"user"')) continue
 
-      let entry: { message?: { role?: unknown; content?: unknown } }
+      let entry: { timestamp?: unknown; message?: { role?: unknown; content?: unknown } }
       try {
         entry = JSON.parse(line)
       } catch {
         continue
       }
 
+      const atMs = Date.parse(String(entry.timestamp ?? ''))
+      if (!Number.isFinite(atMs)) continue
+
       const content = entry.message?.content
       if (entry.message?.role === 'user' && isTyped(content)) {
-        history.clear()
+        if (atMs >= history.startMs) {
+          history.startMs = atMs
+          history.writes.clear()
+          history.reads.clear()
+        }
         continue
       }
 
@@ -223,29 +263,87 @@ function collectHistory(transcriptPath: string): Map<string, FileHistory> | null
         // One call rewrites many files: `replace_in_files` takes a list.
         for (const path of authoredPaths(input)) {
           const key = resolveKey(path)
-          const known = history.get(key) ?? { written: false, readsAfter: [] }
 
           if (writes) {
-            known.written = true
-            known.readsAfter = []
-            history.set(key, known)
+            history.writes.set(key, Math.max(history.writes.get(key) ?? 0, atMs))
             continue
           }
-
-          if (!known.written) continue
 
           const offset = Math.max(coerceInt(input?.offset, DEFAULT_OFFSET), 1)
           const limit = coerceInt(input?.limit, DEFAULT_LIMIT)
           if (limit < 1) continue
 
-          known.readsAfter.push([offset, offset + limit - 1])
-          history.set(key, known)
+          const reads = history.reads.get(key) ?? []
+          reads.push({ atMs, range: [offset, offset + limit - 1] })
+          history.reads.set(key, reads)
         }
       }
     }
   }
 
   return openedOne ? history : null
+}
+
+/**
+ * Authored files git reports changed, with their mtime. A write that went through the shell
+ * leaves no tool call in the transcript; it still leaves the file modified on disk.
+ */
+function gitChanges(): Array<{ key: string; mtimeMs: number }> {
+  const projectDir = process.env.CLAUDE_PROJECT_DIR
+  if (!projectDir) return []
+
+  let output: string
+  try {
+    output = execFileSync(
+      'git',
+      ['-C', projectDir, 'status', '--porcelain', '--untracked-files=all', '-z'],
+      { encoding: 'utf8', timeout: GIT_TIMEOUT_MS, stdio: ['ignore', 'pipe', 'ignore'] },
+    )
+  } catch {
+    return []
+  }
+
+  const changes: Array<{ key: string; mtimeMs: number }> = []
+  const entries = output.split('\0')
+
+  for (let index = 0; index < entries.length; index += 1) {
+    const entry = entries[index] ?? ''
+    if (entry.length < 4) continue
+
+    const status = entry.slice(0, 2)
+    const path = entry.slice(3)
+    // A rename or copy carries its source as the next entry.
+    if (status.includes('R') || status.includes('C')) index += 1
+    if (status.includes('D') || !isAuthored(path)) continue
+
+    const absolute = resolve(projectDir, path)
+    try {
+      changes.push({ key: resolveKey(absolute), mtimeMs: statSync(absolute).mtimeMs })
+    } catch {
+      // Gone between the status and the stat: nothing left to read.
+    }
+  }
+
+  return changes
+}
+
+/** Every Markdown file of a skill, the folder walked whole. */
+function skillFiles(directory: string): string[] {
+  const files: string[] = []
+
+  try {
+    for (const entry of readdirSync(directory, { withFileTypes: true })) {
+      if (entry.name.startsWith('.') || SKIPPED_DIRS.has(entry.name)) continue
+
+      const path = join(directory, entry.name)
+      if (entry.isDirectory()) files.push(...skillFiles(path))
+      else if (entry.name.endsWith('.md')) files.push(resolveKey(path))
+    }
+  } catch {
+    // Unreadable folder: nothing to require from it.
+  }
+
+  return files
 }
 
 /** Lowest line not covered by any range, or null when the file is fully covered. */
@@ -278,6 +376,32 @@ function needsReread(target: string, ranges: LineRange[]): boolean {
   return firstGap(ranges, total) !== null
 }
 
+/**
+ * Every file the turn must have read again, with the moment its reads must follow. A file in
+ * a skill must follow the last change anywhere in that skill; any other file, its own change.
+ */
+function requiredReads(history: TurnHistory): Map<string, number> {
+  const required = new Map<string, number>()
+  const lastInSkill = new Map<string, number>()
+
+  for (const [key, atMs] of history.writes) {
+    const skill = skillDir(key)
+    if (skill) lastInSkill.set(skill, Math.max(lastInSkill.get(skill) ?? 0, atMs))
+    else required.set(key, atMs)
+  }
+
+  for (const [skill, atMs] of lastInSkill) {
+    for (const key of skillFiles(skill)) required.set(key, Math.max(required.get(key) ?? 0, atMs))
+  }
+
+  // A file the skill walk skipped, such as a script, is still read after its own change.
+  for (const [key, atMs] of history.writes) {
+    if (!required.has(key)) required.set(key, atMs)
+  }
+
+  return required
+}
+
 function main(): void {
   let payload: { transcript_path?: unknown; stop_hook_active?: unknown }
   try {
@@ -296,17 +420,29 @@ function main(): void {
   // Transcript unreadable: cannot prove a missing re-read, so do not block on it.
   if (history === null) allow()
 
-  const pending = [...history.entries()]
-    .filter(([target, entry]) => entry.written && needsReread(target, entry.readsAfter))
-    .map(([target]) => target)
+  for (const { key, mtimeMs } of gitChanges()) {
+    if (mtimeMs <= history.startMs) continue
+    history.writes.set(key, Math.max(history.writes.get(key) ?? 0, mtimeMs))
+  }
+
+  const pending = [...requiredReads(history).entries()]
+    .filter(([key, sinceMs]) => {
+      const ranges = (history.reads.get(key) ?? [])
+        .filter((read) => read.atMs > sinceMs)
+        .map((read) => read.range)
+      return needsReread(key, ranges)
+    })
+    .map(([key]) => key)
 
   if (pending.length === 0) allow()
 
   block(
-    `Read what you just wrote before ending the turn: ${pending.join(', ')}. ` +
-      'A patch is written against the passage it touches, and what it contradicts elsewhere ' +
-      'in the file shows only on a reading of the whole file after the edit. ' +
-      'Call Read on each path with no offset/limit, fix what the reading turns up, then stop.',
+    `Read in full, after your last change, every file this change touches: ${pending.join(', ')}. ` +
+      'A file inside a skill counts the whole skill, because the skill is one text spread over ' +
+      'files. Then check the set as one text, not each patch against its own file: a term the ' +
+      'change retired that still appears; a rule now stated in more than one file; material ' +
+      'that links to another file; two instructions that contradict each other; a step that ' +
+      'lost the file it loaded. Fix what the check finds, then stop.',
   )
 }
 
