@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check a storytelling document against the mechanical rules of its template.
+"""Check a storytelling document against the mechanical rules of its Output format and Rules.
 
 Usage: python3 check_storytelling.py <path-to-storytelling.md>
 
@@ -30,7 +30,7 @@ METADATA_LIST = [
     re.compile(r"^- Updated: \d{4}-\d{2}-\d{2}$"),
 ]
 
-# A square-bracket slot left from the template; a markdown link [text](url) is not a slot.
+# A square-bracket placeholder left unfilled; a markdown link [text](url) is not one.
 SLOT = re.compile(r"\[[^\]\n]+\](?!\()")
 
 FORBIDDEN = [
@@ -102,13 +102,13 @@ def check(text):
         else:
             positions.append(found[0])
     if positions != sorted(positions):
-        errors.append("the sections are out of the template order")
+        errors.append("the sections are out of the Output format order")
 
     for i, line in enumerate(lines, 1):
         if "<!--" in line:
-            errors.append(f"line {i}: a template comment is left in the document")
+            errors.append(f"line {i}: an HTML comment is left in the document")
         for match in SLOT.finditer(line):
-            errors.append(f"line {i}: a template slot is left unfilled: {match.group(0)}")
+            errors.append(f"line {i}: a placeholder is left unfilled: {match.group(0)}")
         for pattern, label in FORBIDDEN:
             match = pattern.search(line)
             if match:
