@@ -4,99 +4,55 @@ Explore and lock a named visual direction without authoring tokens.
 
 ## Contents
 
-- Load first
-- Inputs
 - Workflow
-- Point of View
-- Reads As
-- Visual Rules
-- Signature
-- Fit and Failure
-- Touchstones
-- Constraints
+- Output format
 - Tiles
-- Tiles
-- Error Handling
-
-## Load first
-
-Read [discovery.md](discovery.md) before starting — it settles the available context, the field, the brownfield intent, and the surfaces and register this operation must respect. Load [brand.md](brand.md) or [product.md](product.md) for the register the surfaces carry.
-
-## Inputs
-
-From product documents, use purpose, audience, usage conditions, stated register, taste, anti-references, and hard constraints. Strip document IDs, feature names, milestones, and roadmap language from the moodboard.
-
-Load [aesthetics.md](aesthetics.md), the matching register file, [style-directions.md](style-directions.md), and [anti-slop.md](anti-slop.md). Keep the moodboard text-only: no token maps, color values, or rendered HTML. Image tiles are an optional companion to the moodboard, never its content.
+- Error handling
 
 ## Workflow
 
-1. Gather only missing inputs that change the choice: what the product is, who uses it under what conditions, the decision this direction must unblock, the desired first-second feeling, light/dark needs, hard constraints, anti-references, and visual work the user already likes. When the user cannot name the feeling, propose two or three candidate feelings tied to the product and let the user pick one.
-2. Shortlist three named catalog directions unless the user requests another count. Choose directions that fit the product, surfaces, and register; never present a random sample. Each direction differs from the others in organizing principle, never only in palette: a reader with no design background can tell them apart from the descriptions alone.
-3. Present each direction with its lineage, visual rules, fit, failure condition, explicit trade-off, one signature move, and a one-line `reads as` in plain language for a reader with no design background. Explain its Style Axes mapping without reducing the direction to the axes.
-4. Recommend one direction, with the reason tied to the audience, the usage conditions, and the surface it must serve. Present the recommendation as a claim the user can reject.
-5. Support exactly three convergence operations:
+1. **Load the context.** Read [discovery.md](discovery.md) · the available context, the field, and the register this job must respect. Read [brand.md](brand.md) or [product.md](product.md) · the posture for that register. Load [aesthetics.md](aesthetics.md), [style-directions.md](style-directions.md), and [anti-slop.md](anti-slop.md) · the catalog and the visual discipline.
+
+2. **Gather the inputs.** From product documents, use purpose, audience, usage conditions, stated register, taste, anti-references, and hard constraints. Strip document IDs, feature names, milestones, and roadmap language from the moodboard. Gather only the missing inputs that change the choice: what the product is, who uses it under what conditions, the decision this direction must unblock, the desired first-second feeling, light/dark needs, hard constraints, anti-references, and visual work the user already likes. When the user cannot name the feeling, propose two or three candidate feelings tied to the product and let the user pick one.
+
+3. **Shortlist three named catalog directions.** Unless the user requests another count. Choose directions that fit the product, surfaces, and register; never present a random sample. Each direction differs from the others in organizing principle, never only in palette: a reader with no design background can tell them apart from the descriptions alone.
+
+4. **Present each direction.** With its lineage, visual rules, fit, failure condition, explicit trade-off, one signature move, and a one-line `reads as` in plain language for a reader with no design background. Explain its Style Axes mapping without reducing the direction to the axes.
+
+5. **Recommend one direction.** With the reason tied to the audience, the usage conditions, and the surface it must serve. Present the recommendation as a claim the user can reject.
+
+6. **Choose the convergence mode.** The mode says how the lock happens, and the moodboard records it under `operation`:
+
    - **pick** — lock one direction.
    - **blend** — combine two directions while naming the dominant point of view and the trade-off that survives. Do not blend three directions.
    - **refine** — produce another focused round around one direction without changing its thesis silently.
-6. Pressure-test the leaning direction against purpose, constraints, register, anti-references, and the anti-slop checklist. A legitimate exception records its reason.
-7. Mark every brand constraint the user did not state as an assumption. Assumptions land in `## Constraints` of the moodboard, labeled as such.
-8. Continue until the user locks the direction.
-9. Write `docs/design/moodboard.md`. This record is additional context for design, not an intermediary gate. Direction ends without authoring tokens.
-10. **Report.** Report the path, what the moodboard holds in one to three sentences, and any open item it carries, such as an assumed constraint. Never paste the file.
 
-ALWAYS use this exact template structure:
+7. **Pressure-test the leaning direction.** Against purpose, constraints, register, anti-references, and the anti-slop checklist. A legitimate exception records its reason.
 
-```markdown
----
-direction: [locked name]
-operation: pick | blend | refine
-sources:
-  - [catalog direction]
----
+8. **Mark the assumptions.** Every brand constraint the user did not state is an assumption. Assumptions land in `## Constraints` of the moodboard, labeled as such.
 
-# Moodboard — [locked name]
+9. **Lock the direction.** Continue until the user locks it.
 
-## Point of View
+10. **Write the moodboard.** Write `docs/design/moodboard.md` in the format below. This record is additional context for design, not an intermediary gate. Direction ends without authoring tokens.
 
-[The visual thesis, dominant direction, and the sacrifice it accepts.]
+11. **Report.** Report the path, what the moodboard holds in one to three sentences, and any open item it carries, such as an assumed constraint. Never paste the file.
 
-## Reads As
+## Output format
 
-[One or two sentences in plain language for a reader with no design background.]
+Every moodboard opens with the frontmatter `direction` (the locked name), `operation` (pick, blend, or refine), and `sources` (the catalog directions it drew from), then the sections below, in this order, each written as `## <title>`:
 
-## Visual Rules
+1. **Point of View:** the visual thesis, the dominant direction, and the sacrifice it accepts.
+2. **Reads As:** one or two sentences in plain language for a reader with no design background.
+3. **Visual Rules:** one rule each for the structure, the texture and depth, the atmosphere, the color and contrast, the typography, the imagery, and the motion.
+4. **Signature:** one memorable identity move.
+5. **Fit and Failure:** what makes the direction fit, tied to purpose, conditions, surface, or register, and the condition that would invalidate it.
+6. **Touchstones:** the real references behind it.
+7. **Constraints:** the hard constraints, the assumptions the user did not state labeled `assumed:`, or None.
+8. **Tiles:** one prompt per tile, or None.
 
-- **Structure:** [rule]
-- **Texture and Depth:** [rule]
-- **Atmosphere:** [rule]
-- **Color and Contrast:** [rule]
-- **Typography:** [rule]
-- **Imagery:** [photography, illustration, or none, and its posture]
-- **Motion:** [feeling and pace, no values]
+Keep the moodboard text-only: no token maps, color values, or rendered HTML. Image tiles are an optional companion to the moodboard, never its content.
 
-## Signature
-
-[One memorable identity move.]
-
-## Fit and Failure
-
-- **Fits because:** [reason tied to purpose, conditions, surface, or register]
-- **Fails if:** [condition that would invalidate the direction]
-
-## Touchstones
-
-- [real reference]
-
-## Constraints
-
-- [hard constraint, or an assumption labeled `assumed:`, or None]
-
-## Tiles
-
-- [prompt for one tile, or None]
-```
-
-MUST NOT contain: tokens, color values, rendered HTML, product copy, feature names, requirement IDs, milestones, roadmap language, page arrangement, conversation narrative ("as discussed", "the user picked", "we agreed"), or the history of the lock (the shortlist, the rounds, the directions not taken).
+Keep out tokens, color values, rendered HTML, product copy, feature names, requirement IDs, milestones, roadmap language, page arrangement, conversation narrative ("as discussed", "the user picked", "we agreed"), and the history of the lock (the shortlist, the rounds, the directions not taken).
 
 ## Tiles
 
@@ -113,7 +69,7 @@ Without an image-generation tool, write the prompts into `## Tiles` and tell the
 
 A tile is evidence of the direction, never a target for design: token values derive from the catalog anchors and the color and typography references, not from a generated image.
 
-## Error Handling
+## Error handling
 
 - If the user supplies a concrete visual reference, stop direction and route to design.
 - If no choice survives pressure-testing, widen the shortlist across a different catalog lineage instead of producing small variations.
