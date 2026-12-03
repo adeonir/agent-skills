@@ -11,7 +11,7 @@ flowchart TD
     M --> W[Design]
     B[Visual reference] --> W
     C[Existing identity] --> I[Identity assessment]
-    I -->|confirmed intent| W
+    I -->|confirmed mode| W
     W --> R[DESIGN.md]
     R --> V[Official CLI and component contrast]
     V --> P[Document and styleguide preview]
@@ -19,15 +19,15 @@ flowchart TD
     R --> E[CLI export or diff]
 ```
 
-| Operation | Output |
+| Job | Output |
 |---|---|
-| Direction | Named-direction convergence, `docs/design/moodboard.md`, and optional image tiles per direction |
-| Identity assessment | Interactive findings with no report artifact or identity mutation |
-| Design | Root `DESIGN.md` using the official token groups, the eight spec sections, and the Imagery and Motion extensions |
-| Validate | `clean`, `passed with warnings`, `failed`, or `not audited` |
-| Preview | On-demand `/design` and `/styleguide` with comments and temporary tuning |
-| Export | Official Tailwind, DTCG, or CSS custom-property output |
-| Diff | Official token changes and validation regressions |
+| Direction | A locked visual direction and `docs/design/moodboard.md`, with no tokens authored |
+| Identity assessment | Findings on the existing `DESIGN.md`, the confirmed mode, and the proposed delta; no report artifact |
+| Design | Root `DESIGN.md` written or updated, then gated by the official CLI |
+| Preview | The rendered document and styleguide views, plus the deltas the user stated or accepted |
+| Validate | `clean`, `passed with warnings`, `failed`, or `not audited`, with every remaining finding named |
+| Export | Tailwind, DTCG, or CSS custom-property output from the validated tokens |
+| Diff | The token diff, the finding counts before and after, and the regression flag |
 
 ## Usage
 
@@ -71,7 +71,7 @@ The frontmatter contains only `colors`, `typography`, `rounded`, `spacing`, and 
 
 **Q: What is the `DESIGN.md` format?** A: The official [design.md](https://github.com/google-labs-code/design.md) format combines machine-readable design tokens (YAML front matter) with human-readable design rationale (markdown prose). The skill conforms to it and adds how to reach the values, how to check them, and how to keep them coherent over time.
 
-**Q: Do CLI warnings block?** A: No. Warnings produce `passed with warnings` and prevent the `clean` label. Errors block completion and downstream operations.
+**Q: Do CLI warnings block?** A: No. Warnings produce `passed with warnings` and prevent the `clean` label. Errors block completion and the jobs that read the file.
 
 **Q: Does preview write DESIGN.md?** A: Not from the page. Send records one feedback batch. The agent writes a delta the user stated directly; it presents a delta it proposed and writes it only after the user accepts it.
 
