@@ -26,14 +26,16 @@ Three boundary zones to keep clean — the PRD owns the other side of each:
 
 Apply [discovery.md](discovery.md) `## Reading Project Files` before reading a PRD or upstream direction. PRODUCT uses one Positioning topic. When writing PRODUCT with a new PRD, use the Users and Market & Differentiation answers instead of asking the same questions again. When writing PRODUCT alone, use confirmed PRD facts as input.
 
-Check `docs/product/brainstorm.md` for an earlier direction. PRODUCT does not depend on this file. If it is absent, run discovery. If it exists, confirm its claims instead of repeating its questions.
+Apply [discovery.md](discovery.md) `## Finding Upstream Files` to find the brainstorm for an earlier direction and the brief for the work. PRODUCT does not depend on either file. When neither is found, run discovery. When either is found, confirm its claims instead of repeating its questions.
 
 | Earlier section | Supplies | Behavior |
 |---|---|---|
-| Context | Product Purpose — identity, not metrics | confirm |
-| Alternatives Considered + Decision | Anti-references — differentiation and rejected styles | confirm |
+| Brief: Audience | Users — the relationship, not the job to be done | confirm |
+| Brief: References | Anti-references and Design Principles — what recurs across works, never the raw list | confirm |
+| Brainstorm: Context | Product Purpose — identity, not metrics | confirm |
+| Brainstorm: Alternatives Considered + Decision | Anti-references — differentiation and rejected styles | confirm |
 
-Use the rejected directions and the reason for rejecting the strongest option to write Anti-references. Ask about register, brand personality, design principles, and audience relationship when the upstream document does not contain them. Do not copy the list of rejected options or Revision History. Write positioning prose, not requirements.
+Use the rejected directions and the reason for rejecting the strongest option to write Anti-references. Ask about register, brand personality, design principles, and audience relationship when the upstream files do not contain them. Do not copy the list of rejected options or Revision History. Write positioning prose, not requirements.
 
 ### Topic: Positioning
 

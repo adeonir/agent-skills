@@ -46,7 +46,7 @@ npx skills add adeonir/agent-skills/<skill-name>
 | ----- | ----------- |
 | **[app-flow](skills/product/app-flow)** | Plan, audit, and refine user flows for a website or mobile app, one flow per task |
 | **[brainstorm](skills/product/brainstorm)** | Structured idea exploration from a blank space or an existing plan, diverge to converge |
-| **[briefing](skills/product/briefing)** | Work brief: background, objectives, audience, budget, timing, constraints, and gaps in `briefing.md` |
+| **[briefing](skills/product/briefing)** | Work brief for one work: background, objectives, audience, scope, constraints, and gaps in `brief-<work>.md` |
 | **[copywriting](skills/product/copywriting)** | Authors `copy.yaml` — write, extract, refresh, plus critique and audit |
 | **[craft-ui](skills/product/craft-ui)** | Wireframe the arrangement, then mockup the visual direction, and deliver the chosen one |
 | **[design-md-builder](skills/product/design-md-builder)** | Visual identity — explore a direction, assess or evolve an existing one, and author `DESIGN.md` |
@@ -157,7 +157,7 @@ docs/
 ├── adr/            # docs-writer: append-only decision log
 ├── design/         # design-md-builder: locked direction (moodboard.md) · craft-ui: chosen mockup · storytelling: storytelling.md
 ├── intents/        # write-intents: <id>-<slug>.md per intent
-├── product/        # briefing: briefing.md · brainstorm: brainstorm.md · docs-writer: project PRD · copywriting: copy.yaml · app-flow: FLOWS.md
+├── product/        # briefing: brief-<work>.md · brainstorm: brainstorm-<work>.md · docs-writer: project PRD · copywriting: copy.yaml · app-flow: FLOWS.md
 └── tech/           # docs-writer: design-doc
 
 GLOSSARY.md         # domain-modeling: canonical domain terms

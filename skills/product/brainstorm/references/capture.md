@@ -1,6 +1,6 @@
 # Capture -- Save the Direction
 
-Persist the chosen direction as a structured artifact. Single project-level file. Pivot or validate existing entries rather than spawning new files.
+Persist the chosen direction as a structured artifact, one file per work. Pivot or validate the work's existing file rather than spawning a new one.
 
 ## Contents
 
@@ -26,7 +26,7 @@ If issues found: fix inline before saving. Don't deliver a flawed artifact.
 
 ### Step 2: Detect Existing File
 
-Save the artifact to `docs/product/brainstorm.md` (single project-level file).
+A work is the idea or question the session explored, such as a feature, a website, or a campaign, never the whole product. Name it in a short kebab-case slug and save the artifact to `docs/product/brainstorm-<work>.md`. A later brief for the same work reuses the slug.
 
 If the file already exists, compare the chosen direction against the existing `## Decision`:
 

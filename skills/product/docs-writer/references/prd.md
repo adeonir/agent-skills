@@ -25,7 +25,7 @@ check disk
 └ PRD present → update requested parts (reconcile.md)
 ```
 
-Check whether `docs/product/PRD.md` exists; see [discovery.md](discovery.md) `## Discovery or Update by Document State`. If absent, run the three phases below and use any confirmed earlier direction as input. If present, update only the requested parts by following [reconcile.md](reconcile.md). Handle PRODUCT independently based on whether it exists.
+Check whether `docs/product/PRD.md` exists; see [discovery.md](discovery.md) `## Discovery or Update by Document State`. If absent, run the three phases below and use any confirmed brief or brainstorm as input. If present, update only the requested parts by following [reconcile.md](reconcile.md). Handle PRODUCT independently based on whether it exists.
 
 ### Phase 1: Discovery
 
@@ -33,11 +33,26 @@ Load [discovery.md](discovery.md) for the shared interview method and critical r
 
 Run these three phases when no PRD exists. Never assume context.
 
-#### Read an Earlier Direction
+#### Read the Upstream Files
 
-Apply [discovery.md](discovery.md) `## Reading Project Files`, then check `docs/product/brainstorm.md` before interviewing. If absent, run full discovery. If present, confirm its claims and ask only for missing PRD information.
+Apply [discovery.md](discovery.md) `## Finding Upstream Files` before interviewing. When neither a brief nor a brainstorm is found, run full discovery. When either is found, confirm its claims and ask only for missing PRD information.
 
-| Upstream section | Supplies | Behavior |
+The brief supplies the work as agreed, in one or two sentences per section; the PRD deepens it with evidence and requirements:
+
+| Brief section | Supplies | Behavior |
+|---|---|---|
+| Background + Problem | Topic 1 — problem, current state | confirm; ask follow-ups for evidence |
+| Objectives + Success Measures | Expected Outcome | confirm |
+| Audience | Topic 2 — user profiles | confirm; ask follow-ups for use cases |
+| Scope | Topic 4 — the deliverables to turn into requirements; Out of Scope | confirm; ask for priority and order |
+| Constraints | Assumptions & Risks | confirm; ask about each `unconfirmed` line |
+| Gaps | Open Questions | carry |
+
+Leave Budget, Timing, Approver, and Assets out of the PRD; they are conditions of the work, not requirements.
+
+The brainstorm supplies the chosen direction:
+
+| Brainstorm section | Supplies | Behavior |
 |---|---|---|
 | Context | Topic 1 — problem, motivation, current state | confirm; ask follow-ups only for evidence gaps |
 | Constraints | Assumptions & Risks | confirm |
@@ -47,11 +62,11 @@ Apply [discovery.md](discovery.md) `## Reading Project Files`, then check `docs/
 | Key Assumption | Assumptions | carry |
 | Open Questions | Open Questions | carry |
 
-Present each supplied topic as an interpretation for the user to confirm or correct. Do not repeat its opening questions. Run discovery for information the upstream document does not contain: audience, the requirements with their priority and order, what waits for a later release, and the non-functional requirements.
+Present each supplied topic as an interpretation for the user to confirm or correct. Do not repeat its opening questions. Run discovery for information the upstream files do not contain, such as the audience when no brief supplies it, the requirements with their priority and order, what waits for a later release, and the non-functional requirements.
 
 Do not copy rejected alternatives, Revision History, or the direction's name into the PRD. Carry only the confirmed problem, constraints, and criteria, expressed as product requirements.
 
-The earlier direction supplies product intent. Codebase inspection supplies facts about current behavior. Each source is optional and independent.
+The upstream files supply product intent. Codebase inspection supplies facts about current behavior. Each source is optional and independent.
 
 #### Topic 1: Problem
 
@@ -189,7 +204,7 @@ The sections of the template:
 | Assumptions & Risks | What is assumed and what could invalidate the project, with mitigations | Validation phase |
 | Open Questions | Unresolved questions as a checklist | Validation phase |
 | References | Links to related documents that exist | All phases |
-| Sources | Links to the files the user supplied as input | All phases |
+| Sources | Links to the files the user supplied as input, and the brief and brainstorm used | All phases |
 
 Topic 3 (Market & Differentiation) supplies PRODUCT, not the PRD.
 
