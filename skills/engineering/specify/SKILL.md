@@ -30,11 +30,11 @@ Progress:
 
 3. **Settle the open decisions.** Ask the user about each open decision that changes user-visible behavior, scope, or risk, about each contradiction between sources, and about the chosen test boundaries, one question per decision, with the recommended option first and its reason. Decide every other open detail yourself, edge cases included. Done when every open decision is answered, decided by you, or recorded as unanswered in Further notes, and the user has confirmed the test boundaries.
 
-4. **Draft the spec.** Write a title that names the intended outcome, not a list of its parts, and fill every section in Spec format, in the glossary's terms when the project has a glossary. Check the draft against the context and code evidence: split each requested behavior and constraint into its clauses and name, for each clause, the acceptance line or decision that carries it at its stated strength, keeping that mapping out of the spec. Check that each section follows its rule, and that no Further notes line holds a decision, a fallback, or a test condition; move each one to the section that owns it. For each acceptance line, name the test input and the expected result. If a check fails, correct the draft and repeat it. Done when the draft passes every check.
+4. **Draft the spec.** Write a title that names the intended outcome, not a list of its parts, and fill every section in Output format, in the glossary's terms when the project has a glossary. Check the draft against the context and code evidence: split each requested behavior and constraint into its clauses and name, for each clause, the acceptance line or decision that carries it at its stated strength, keeping that mapping out of the spec. Check that each section follows its rule, and that no Further notes line holds a decision, a fallback, or a test condition; move each one to the section that owns it. For each acceptance line, name the test input and the expected result. If a check fails, correct the draft and repeat it. Done when the draft passes every check.
 
 5. **Save the draft.** Save only a draft that passed the Step 4 checks. Use the project's configured issue tracker. When creating a spec, create an issue from the draft and apply the `spec` label, creating the label when it does not exist. When updating an existing spec issue, keep the edits the user made in it. Verify that the saved spec matches the draft, and return the issue link. Done when the draft has one verified issue and its link is returned.
 
-## Spec format
+## Output format
 
 Every spec has all eight sections, each written as `## <title>` in this order. A section with nothing to say reads `None.`
 
