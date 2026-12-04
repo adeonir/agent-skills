@@ -27,10 +27,10 @@ MECHANICS_TOKEN_RE = re.compile(r"\b(mcp|cli)\b")  # naming the transport is mec
 def parse_frontmatter(text):
     """Return (name, description) from SKILL.md frontmatter, or (None, None)."""
     if not text.startswith("---"):
-        return None, None, None
+        return None, None
     end = text.find("\n---", 3)
     if end == -1:
-        return None, None, None
+        return None, None
     lines = text[3:end].splitlines()
 
     name = None

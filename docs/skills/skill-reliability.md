@@ -1,12 +1,13 @@
 # Skill Reliability
 
-Score a skill's end-to-end reliability and propose verifiable fixes.
+Score a skill's trigger precision and workflow reliability, audit its prose, and propose verifiable fixes.
 
 ## What It Does
 
 ```mermaid
 flowchart LR
-    A[Locate + read] --> B[Trigger reliability]
+    A[Locate + read] --> P[Prose audit]
+    P --> B[Trigger reliability]
     B --> C[Map steps]
     C --> D[Assess compound risk]
     D --> E[Top variance]
@@ -16,10 +17,11 @@ flowchart LR
 
 | Phase | Output |
 |-------|--------|
+| Prose audit | Instructions that are no-ops, ambiguous, duplicated, over-specified, or missing a done condition, each with a rewrite |
 | Trigger reliability | Verdict (Clean / Leaky / Narrow) plus a description fix |
 | Map steps | Per-workflow step inventory with nature and baseline |
 | Assess compound risk | End-to-end product and tier per workflow and full chain |
-| Top variance points | The three highest-variance steps, each with failure mode, suggestion, and expected gain |
+| Top variance points | Up to three decisions ranked by risk, each with failure mode, suggestion, and expected gain |
 | Verification plan | How to confirm each proposed fix worked |
 | Apply | Writes a confirmed description rewrite to the target; implements workflow fixes on request |
 
@@ -28,13 +30,12 @@ flowchart LR
 ```text
 /skill-reliability git-helpers
 analyze the reliability of spec-driven
-which skill should I harden first?
 check whether epic-tracker fires on the right requests
 ```
 
 ## Output
 
-A reliability analysis printed in the chat: the trigger verdict, per-workflow step tables with baselines, the compound product and tier, the top variance points with levers, and a verification plan.
+A reliability analysis printed in the chat: the trigger verdict, the prose findings with their rewrites, per-workflow step tables with baselines, the compound product and tier, the top variance points with levers, a verification plan, and a summary that opens with the P(useful) line.
 
 ## Requirements
 

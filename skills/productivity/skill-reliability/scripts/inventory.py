@@ -25,6 +25,7 @@ TITLE_MAX_CHARS = 60
 STEP_HEADING = re.compile(r"^#{2,4}\s+(?:Step|Phase)\s+(\d+)\s*[:.\-)]?\s*(.*)$", re.IGNORECASE)
 NUM_HEADING = re.compile(r"^#{2,4}\s+(\d+)\s*[:.)]\s+(.*)$")
 # A bold step paragraph: "**Step 3. Stage the files.** Read `git status` ...".
+# The numbered form "3. **Stage the files.** ..." is a list item, matched by LIST_STEP below.
 BOLD_STEP = re.compile(r"^\*\*(?:Step|Phase)\s+(\d+)\s*[:.\-)]?\s*(.*?)\.?\*\*", re.IGNORECASE)
 # When a file has no step headings, numbered list items under a procedural
 # section (## Workflow, ## Steps, ## Create gates …) are the steps instead.
@@ -66,7 +67,7 @@ def steps_in(path):
 
     'Step N'/'Phase N' headings and bold '**Step N. Name.**' paragraphs are
     self-signaling and count anywhere. A bare
-    '### N.' heading or a numbered list item counts only inside a procedural
+    '### N.' heading or a numbered list item ('N. **Name.**') counts only inside a procedural
     section (## Workflow, ## Create gates …) — outside one, numbered headings
     are catalog entries (heuristics, personas), not steps.
     """
