@@ -16,6 +16,7 @@ flowchart TD
     G -->|Yes| CA[Capture]
     G -->|Hole found| DV
     G -->|Hole in motivation or constraints| DS
+    G -->|Hole in motivation or constraints| DR
 ```
 
 | Phase | Output |
