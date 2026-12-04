@@ -51,7 +51,7 @@ A rubber-stamp streak — the user answering only "yes, agreed" turn after turn 
 
 ## Entry Differences
 
-**Greenfield entry:** When the user genuinely doesn't know, mark as TBD and move on. Not all unknowns block advancement.
+**Greenfield entry:** When the user genuinely doesn't know, mark as TBD and move on. Not all unknowns block advancement; flag a TBD on a high-weight topic explicitly before advancing.
 
 **Plan entry:** Push once more before accepting any TBD on Topics 1 and 2. "You said you're not sure — what's your best guess, even if uncertain?" Only mark TBD after a genuine second attempt. This second push is guaranteed on plan entry regardless of the `deep` argument. Topic 3 (success criteria) follows greenfield rules — genuine uncertainty there is acceptable.
 
@@ -81,7 +81,7 @@ Depending on the answer, explore dependent branches:
 - Current state understood (what exists, what does not)
 - Timing rationale clear or explicitly unknown
 
-**TBD weight:** High. A TBD on motivation means diverge has no anchor. Plan entry: push once more before accepting. Greenfield entry: flag the gap explicitly before advancing.
+**TBD weight:** High. A TBD on motivation means diverge has no anchor.
 
 ### Topic 2: Constraints and Boundaries
 
@@ -105,7 +105,7 @@ Depending on the answer, explore dependent branches:
 - Soft constraints identified (preferences that can flex)
 - Key stakeholders named or explicitly noted as absent
 
-**TBD weight:** High. Constraint TBDs mean diverge generates infeasible alternatives. Plan entry: push once more before accepting. Greenfield entry: flag explicitly — note which alternatives may be affected.
+**TBD weight:** High. Constraint TBDs mean diverge generates infeasible alternatives; when flagging one, note which alternatives may be affected.
 
 ### Topic 3: Success Criteria
 
@@ -119,8 +119,6 @@ Depending on the answer, explore dependent branches:
 - Multiple criteria: Which one wins when they conflict?
 
 **Deepen when:**
-- "I will know it when I see it" → ask for one concrete signal
-- Multiple competing criteria → ask which one wins when they conflict
 - No measurable outcome → "If we revisit in 3 months, how do we judge this?"
 - Only positive criteria → ask what failure looks like too
 
