@@ -11,12 +11,20 @@
  * modified since the turn began, which catches a write that reached the disk by another way.
  * A read is Read alone.
  *
+ * Once the reads are in, a changed skill passes two more gates. The mechanical one checks
+ * what code can settle: a link to a file that does not exist, material that links to another
+ * file, and a term the uncommitted diff removed that still appears. The evidence one requires
+ * the last reply to carry a consistency check that cites the lines it compared, because a
+ * re-read proves only that the text was seen, not that it was compared.
+ *
  * Fails open on every error it cannot attribute to a missing re-read: a gate that traps the
- * turn is worse than the habit it corrects.
+ * turn is worse than the habit it corrects. It blocks at most MAX_BLOCKS times per turn.
  */
 
 import { execFileSync } from 'node:child_process'
-import { readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { existsSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 
 // Read tool defaults: reads start at line 1 and return at most 2000 lines when the
@@ -41,6 +49,26 @@ const SKIPPED_DIRS = new Set(['__pycache__', 'node_modules'])
 // 3000: git status on this repository answers in well under a second; past this the gate
 // gives up on the fallback rather than hold the stop.
 const GIT_TIMEOUT_MS = 3000
+
+// 3: one block per gate (reads, mechanical checks, evidence). Past it the stop goes through,
+// so a gate the turn cannot satisfy never traps it.
+const MAX_BLOCKS = 3
+
+// The section the last reply must carry after a skill changed, and the checks it must cover.
+// Each check line cites at least one `file.md:line` it compared, even when it found nothing.
+const EVIDENCE_HEADING = 'Consistency check'
+const EVIDENCE_CHECKS = ['Duplicated rule', 'Contradiction', 'Undefined term', 'Unfillable form']
+const CITATION = /\S+\.md:\d+/
+
+// A Markdown link target, and an index entry in a router SKILL.md:
+// `- **<branch>** — <condition> → [file](references/file.md) · <payload>`.
+const LINK = /\]\(([^)\s]+)\)/g
+const INDEX_ENTRY = /^- \*\*[^*]+\*\* — .*\]\((references\/[^)\s]+\.md)\)/
+
+// A term is a code span or a bold label, matched with its delimiters so a plain word that
+// shares its text does not count; 3 keeps out fragments such as `N` or `--`.
+const TERM = /`([^`\n]+)`|\*\*([^*\n]+)\*\*/g
+const MIN_TERM_CHARS = 3
 
 const WRITE_TOOLS = new Set(['Edit', 'NotebookEdit', 'Write'])
 
@@ -78,11 +106,15 @@ interface ContentBlock {
   input?: unknown
 }
 
-/** What the turn under way did: when it began, when each file last changed, and every read. */
+/**
+ * What the turn under way did: when it began, when each file last changed, every read, and the
+ * last text the assistant wrote.
+ */
 interface TurnHistory {
   startMs: number
   writes: Map<string, number>
   reads: Map<string, Array<{ atMs: number; range: LineRange }>>
+  lastReply: { atMs: number; text: string } | null
 }
 
 function allow(): never {
@@ -210,7 +242,7 @@ function transcriptFiles(transcriptPath: string): string[] {
  * the whole session to be read again at every stop.
  */
 function collectHistory(transcriptPath: string): TurnHistory | null {
-  const history: TurnHistory = { startMs: 0, writes: new Map(), reads: new Map() }
+  const history: TurnHistory = { startMs: 0, writes: new Map(), reads: new Map(), lastReply: null }
   let openedOne = false
 
   for (const file of transcriptFiles(transcriptPath)) {
@@ -223,9 +255,16 @@ function collectHistory(transcriptPath: string): TurnHistory | null {
     openedOne = true
 
     for (const line of transcript.split('\n')) {
-      if (!line.includes('"tool_use"') && !line.includes('"user"')) continue
+      if (!line.includes('"tool_use"') && !line.includes('"user"') && !line.includes('"assistant"')) {
+        continue
+      }
 
-      let entry: { timestamp?: unknown; message?: { role?: unknown; content?: unknown } }
+      let entry: {
+        type?: unknown
+        isMeta?: unknown
+        timestamp?: unknown
+        message?: { role?: unknown; content?: unknown }
+      }
       try {
         entry = JSON.parse(line)
       } catch {
@@ -236,16 +275,32 @@ function collectHistory(transcriptPath: string): TurnHistory | null {
       if (!Number.isFinite(atMs)) continue
 
       const content = entry.message?.content
-      if (entry.message?.role === 'user' && isTyped(content)) {
+      // Stop hook feedback and system reminders also arrive as user text: the first carries
+      // `isMeta`, the second a top-level type other than `user`. Neither starts a turn.
+      const typed =
+        entry.type === 'user' &&
+        entry.isMeta !== true &&
+        entry.message?.role === 'user' &&
+        isTyped(content)
+      if (typed) {
         if (atMs >= history.startMs) {
           history.startMs = atMs
           history.writes.clear()
           history.reads.clear()
+          history.lastReply = null
         }
         continue
       }
 
       if (!Array.isArray(content)) continue
+
+      if (entry.message?.role === 'assistant') {
+        const text = (content as Array<ContentBlock & { text?: unknown }>)
+          .filter((entry) => entry?.type === 'text' && typeof entry.text === 'string')
+          .map((entry) => entry.text as string)
+          .join('\n')
+        if (text && atMs >= (history.lastReply?.atMs ?? 0)) history.lastReply = { atMs, text }
+      }
 
       for (const rawBlock of content as ContentBlock[]) {
         if (rawBlock?.type !== 'tool_use') continue
@@ -402,16 +457,156 @@ function requiredReads(history: TurnHistory): Map<string, number> {
   return required
 }
 
+/** Each skill the turn changed, with the moment of its last change. */
+function changedSkills(history: TurnHistory): Map<string, number> {
+  const skills = new Map<string, number>()
+  for (const [key, atMs] of history.writes) {
+    const skill = skillDir(key)
+    if (skill) skills.set(skill, Math.max(skills.get(skill) ?? 0, atMs))
+  }
+  return skills
+}
+
+/** Lines of a Markdown file outside fenced code, with code spans blanked, numbered from 1. */
+function proseLines(file: string): Array<{ number: number; text: string }> {
+  let content: string
+  try {
+    content = readFileSync(file, 'utf8')
+  } catch {
+    return []
+  }
+
+  const lines: Array<{ number: number; text: string }> = []
+  let fenced = false
+  content.split('\n').forEach((text, index) => {
+    if (/^\s*(```|~~~)/.test(text)) {
+      fenced = !fenced
+      return
+    }
+    if (!fenced) lines.push({ number: index + 1, text: text.replace(/`[^`\n]*`/g, '') })
+  })
+  return lines
+}
+
+function localTargets(text: string): string[] {
+  return [...text.matchAll(LINK)]
+    .map((match) => (match[1] ?? '').split('#')[0] ?? '')
+    .filter((target) => target && !/^[a-z][a-z0-9+.-]*:/i.test(target))
+}
+
+/**
+ * What code can settle about a changed skill: a link to a missing file, material that links to
+ * another file, and a term the diff removed that still appears and the reply does not name.
+ */
+function mechanicalFindings(skill: string, reply: string): string[] {
+  const findings: string[] = []
+  const files = skillFiles(skill)
+  const label = (file: string) => projectRelative(file) ?? file
+
+  const procedures = new Set<string>()
+  for (const { text } of proseLines(join(skill, 'SKILL.md'))) {
+    const match = INDEX_ENTRY.exec(text)
+    if (match?.[1]) procedures.add(resolveKey(join(skill, match[1])))
+  }
+
+  for (const file of files) {
+    const material =
+      dirname(file) === resolveKey(join(skill, 'references')) && !procedures.has(file)
+
+    for (const { number, text } of proseLines(file)) {
+      for (const target of localTargets(text)) {
+        if (!existsSync(resolve(skill, target)) && !existsSync(resolve(dirname(file), target))) {
+          findings.push(`${label(file)}:${number} links to ${target}, which does not exist`)
+        } else if (material && target.endsWith('.md')) {
+          findings.push(`${label(file)}:${number} is material and links to ${target}`)
+        }
+      }
+    }
+  }
+
+  for (const term of retiredTerms(skill)) {
+    if (reply.includes(term)) continue
+    for (const file of files) {
+      let content: string
+      try {
+        content = readFileSync(file, 'utf8')
+      } catch {
+        continue
+      }
+      content.split('\n').forEach((text, index) => {
+        if (text.includes(term)) {
+          findings.push(`${label(file)}:${index + 1} still uses "${term}", which the diff removed elsewhere`)
+        }
+      })
+    }
+  }
+
+  return findings
+}
+
+/** Terms, delimiters included, on lines the uncommitted diff of a skill removed and in no line it added. */
+function retiredTerms(skill: string): string[] {
+  const projectDir = process.env.CLAUDE_PROJECT_DIR
+  const relativeSkill = projectRelative(skill)
+  if (!projectDir || !relativeSkill) return []
+
+  let diff: string
+  try {
+    diff = execFileSync('git', ['-C', projectDir, 'diff', '-U0', 'HEAD', '--', relativeSkill], {
+      encoding: 'utf8',
+      timeout: GIT_TIMEOUT_MS,
+      stdio: ['ignore', 'pipe', 'ignore'],
+    })
+  } catch {
+    return []
+  }
+
+  const removed = new Set<string>()
+  const added: string[] = []
+  for (const line of diff.split('\n')) {
+    if (line.startsWith('---') || line.startsWith('+++')) continue
+    if (line.startsWith('+')) added.push(line)
+    if (!line.startsWith('-')) continue
+    for (const match of line.matchAll(TERM)) {
+      if ((match[1] ?? match[2] ?? '').trim().length >= MIN_TERM_CHARS) removed.add(match[0])
+    }
+  }
+
+  // Checked against the added text whole: a term moved inside a larger code span still counts.
+  return [...removed].filter((term) => !added.some((line) => line.includes(term)))
+}
+
+/** The checks the reply leaves without a cited line, or every check when the section is missing. */
+function missingEvidence(reply: string): string[] {
+  const start = reply.indexOf(EVIDENCE_HEADING)
+  if (start === -1) return EVIDENCE_CHECKS
+
+  const lines = reply.slice(start).split('\n')
+  return EVIDENCE_CHECKS.filter(
+    (check) =>
+      !lines.some((line) => line.toLowerCase().includes(check.toLowerCase()) && CITATION.test(line)),
+  )
+}
+
+/** How many times this turn was already blocked, kept in a file per transcript. */
+function blockState(transcript: string): { path: string; count: number; startMs: number } {
+  const digest = createHash('sha1').update(transcript).digest('hex').slice(0, 16)
+  const path = join(tmpdir(), `reread-gate-${digest}.json`)
+  try {
+    const saved = JSON.parse(readFileSync(path, 'utf8'))
+    return { path, count: coerceInt(saved.count, 0), startMs: coerceInt(saved.startMs, 0) }
+  } catch {
+    return { path, count: 0, startMs: 0 }
+  }
+}
+
 function main(): void {
-  let payload: { transcript_path?: unknown; stop_hook_active?: unknown }
+  let payload: { transcript_path?: unknown; stop_hook_active?: unknown; last_assistant_message?: unknown }
   try {
     payload = JSON.parse(readFileSync(0, 'utf8'))
   } catch {
     allow()
   }
-
-  // Already blocked once and the turn came back here: let it end rather than trap it.
-  if (payload.stop_hook_active === true) allow()
 
   const transcript = payload.transcript_path
   if (typeof transcript !== 'string' || !transcript) allow()
@@ -419,6 +614,21 @@ function main(): void {
   const history = collectHistory(transcript)
   // Transcript unreadable: cannot prove a missing re-read, so do not block on it.
   if (history === null) allow()
+
+  // Blocks counted per turn: a new typed message starts the count again.
+  const state = blockState(transcript)
+  const blocked = state.startMs === history.startMs ? state.count : 0
+  if (blocked >= MAX_BLOCKS) allow()
+
+  const stop = (reason: string): never => {
+    try {
+      writeFileSync(state.path, JSON.stringify({ startMs: history.startMs, count: blocked + 1 }))
+    } catch {
+      // No count kept: fall back to letting a stop that was already blocked go through.
+      if (payload.stop_hook_active === true) allow()
+    }
+    block(reason)
+  }
 
   for (const { key, mtimeMs } of gitChanges()) {
     if (mtimeMs <= history.startMs) continue
@@ -434,16 +644,48 @@ function main(): void {
     })
     .map(([key]) => key)
 
-  if (pending.length === 0) allow()
+  if (pending.length > 0) {
+    stop(
+      `Read in full, after your last change, every file this change touches: ${pending.join(', ')}. ` +
+        'A file inside a skill counts the whole skill, because the skill is one text spread over ' +
+        'files. Then check the set as one text, not each patch against its own file: a term the ' +
+        'change retired that still appears; a rule now stated in more than one file; material ' +
+        'that links to another file; two instructions that contradict each other; a step that ' +
+        'lost the file it loaded; a term a step uses that no file defines; a form in Output ' +
+        'format that no step can fill. Fix what the check finds. Then end the reply with a ' +
+        `\`${EVIDENCE_HEADING}\` section, one line per check (${EVIDENCE_CHECKS.join(', ')}), ` +
+        'each citing as `file.md:line` the lines it compared, also when it found nothing.',
+    )
+  }
 
-  block(
-    `Read in full, after your last change, every file this change touches: ${pending.join(', ')}. ` +
-      'A file inside a skill counts the whole skill, because the skill is one text spread over ' +
-      'files. Then check the set as one text, not each patch against its own file: a term the ' +
-      'change retired that still appears; a rule now stated in more than one file; material ' +
-      'that links to another file; two instructions that contradict each other; a step that ' +
-      'lost the file it loaded. Fix what the check finds, then stop.',
-  )
+  const skills = changedSkills(history)
+  if (skills.size === 0) allow()
+
+  const payloadReply =
+    typeof payload.last_assistant_message === 'string' ? payload.last_assistant_message : ''
+  const lastChangeMs = Math.max(...skills.values())
+  const reply =
+    payloadReply ||
+    (history.lastReply && history.lastReply.atMs > lastChangeMs ? history.lastReply.text : '')
+
+  const findings = [...skills.keys()].flatMap((skill) => mechanicalFindings(skill, reply))
+  if (findings.length > 0) {
+    stop(
+      `Fix what the mechanical check found: ${findings.join('; ')}. A term kept on purpose ` +
+        `passes once the \`${EVIDENCE_HEADING}\` section names it.`,
+    )
+  }
+
+  const missing = missingEvidence(reply)
+  if (missing.length > 0) {
+    stop(
+      `End the reply with a \`${EVIDENCE_HEADING}\` section that covers ${missing.join(', ')}: ` +
+        'one line per check, each citing as `file.md:line` the lines it compared across the ' +
+        'skill, also when it found nothing. A re-read proves the text was seen, not compared.',
+    )
+  }
+
+  allow()
 }
 
 main()

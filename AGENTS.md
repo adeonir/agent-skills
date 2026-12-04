@@ -59,7 +59,7 @@ Competence the model already has is not the skill's to supply. A skill carries p
 
 ### Walk the Consumption Path
 
-Judge a structure by the path the consuming agent takes through it. Before shipping, trace one real request end to end: what it reads, in what order, what it writes, and where it would fall back on habit because nothing told it otherwise. Then write the output that request would produce — a vocabulary with no value for the real case, a field shaped for a different product, a step whose input arrives two steps late surface only there. Reading for contradictions and walking a request find disjoint defects; run both, and switch when a pass starts finding what the previous pass introduced.
+Judge a structure by the path the consuming agent takes through it. Before shipping, trace one real request end to end: what it reads, in what order, what it writes, and where it would fall back on habit because nothing told it otherwise. Then write the output that request would produce — a vocabulary with no value for the real case, a field shaped for a different product, a step whose input arrives two steps late surface only there. Reading for contradictions and walking a request find disjoint defects; run both, and switch when a pass starts finding what the previous pass introduced. Call a skill consistent only after both passes ran over the whole skill; a pass over the patch just applied checks the patch, not the skill.
 
 ### One Term Per Concept
 
