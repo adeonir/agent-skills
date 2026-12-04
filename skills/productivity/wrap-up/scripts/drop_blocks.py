@@ -7,12 +7,13 @@ A topic is the text of a `## <topic>` heading. Each named block is removed from
 its heading to the next heading; every other byte of the file stays as it was.
 When no block remains, the file is emptied. Exit 0 when the blocks were removed,
 1 when a topic names no block (nothing is written), 2 when the file cannot be
-read or written.
+read or written. Every message for a non-zero exit goes to stderr.
 """
 
 import re
 import sys
 
+# A `## <topic>` heading; group 1 is the topic text.
 HEADING = re.compile(r"^## +(.+?)\s*$")
 
 
@@ -32,14 +33,14 @@ def split_blocks(text):
 
 def main():
     if len(sys.argv) < 3:
-        print("usage: drop_blocks.py <path> <topic> [<topic> ...]")
+        print("usage: drop_blocks.py <path> <topic> [<topic> ...]", file=sys.stderr)
         return 2
     path, topics = sys.argv[1], sys.argv[2:]
     try:
         with open(path, encoding="utf-8", newline="") as handle:
             text = handle.read()
     except (OSError, UnicodeDecodeError) as error:
-        print(f"cannot read {path}: {getattr(error, 'strerror', None) or error}. Leave the handoff as it is and report it.")
+        print(f"cannot read {path}: {getattr(error, 'strerror', None) or error}. Leave the handoff as it is and report it.", file=sys.stderr)
         return 2
 
     preamble, blocks = split_blocks(text)
@@ -48,7 +49,7 @@ def main():
     if missing:
         listed = ", ".join(f"`{topic}`" for topic in missing)
         present = ", ".join(f"`{topic}`" for topic in known) or "none"
-        print(f"no block named {listed}; blocks in the file: {present}. Pass each heading exactly as written. Nothing was written.")
+        print(f"no block named {listed}; blocks in the file: {present}. Pass each heading exactly as written. Nothing was written.", file=sys.stderr)
         return 1
 
     kept = [(topic, lines) for topic, lines in blocks if topic not in topics]
@@ -57,7 +58,7 @@ def main():
         with open(path, "w", encoding="utf-8", newline="") as handle:
             handle.write(result)
     except OSError as error:
-        print(f"cannot write {path}: {error.strerror}. Leave the handoff as it is and report it.")
+        print(f"cannot write {path}: {error.strerror}. Leave the handoff as it is and report it.", file=sys.stderr)
         return 2
 
     dropped = ", ".join(f"`{topic}`" for topic in topics)

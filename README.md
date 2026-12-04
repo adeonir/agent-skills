@@ -69,7 +69,7 @@ npx skills add adeonir/agent-skills/<skill-name>
 | **[skill-feedback](skills/productivity/skill-feedback)** | Report a skill's defects from the session where it ran, ready for the session that edits it |
 | **[skill-reliability](skills/productivity/skill-reliability)** | Score a skill's trigger precision and workflow risk, then propose verifiable fixes |
 | **[take-notes](skills/productivity/take-notes)** | Obsidian notes for projects, meetings, challenges, and brag docs |
-| **[wrap-up](skills/productivity/wrap-up)** | End-of-session context persistence to Obsidian |
+| **[wrap-up](skills/productivity/wrap-up)** | Session and daily notes in Obsidian at the end of a work session |
 
 ## How They Connect
 

@@ -2,13 +2,13 @@
 """Look up, add, or update the project entry for the current repo in the registry.
 
 Usage:
-  python3 registry.py lookup
-  python3 registry.py add --name <name> --path <obsidian-path> --tags <a,b>
-  python3 registry.py update --from <old-root> [--name <name>] [--path <obsidian-path>] [--tags <a,b>] [--replace]
+  python3 registry.py --registry <path> lookup
+  python3 registry.py --registry <path> add --name <name> --path <obsidian-path> --tags <a,b>
+  python3 registry.py --registry <path> update --from <old-root> [--name <name>] [--path <obsidian-path>] [--tags <a,b>] [--replace]
 
-The registry is ~/.config/wrap-up/projects.yml. The repo root is the main
-worktree from `git worktree list --porcelain`, or the current directory
-outside a git repo.
+The registry is the YAML file at --registry; the script reads and writes no
+other file. The repo root is the main worktree from `git worktree list
+--porcelain`, or the current directory outside a git repo.
 
 lookup prints the entry as JSON and exits 0; exits 1 when the registry or
 the entry is missing, with a message naming which and listing entries whose
@@ -22,6 +22,8 @@ update moves the --from entry to the current repo root, keeps every field not
 passed, and exits 0. Exits 2 when the --from entry is missing, when the current
 root already has another entry and --replace is absent, or when the write does
 not read back.
+
+The entry JSON goes to stdout; every message for a non-zero exit goes to stderr.
 """
 
 import argparse
@@ -31,10 +33,14 @@ import re
 import subprocess
 import sys
 
-REGISTRY = os.path.expanduser("~/.config/wrap-up/projects.yml")
+# Set from --registry in main; every read and write targets this file.
+REGISTRY = None
 
+# A `key: value` line, with the key plain or double-quoted (a repo root may need quotes).
 KEY_LINE = re.compile(r"^(\s*)(?:\"((?:[^\"\\]|\\.)*)\"|([^\s\"#][^:]*?))\s*:\s*(.*)$")
+# A `- item` line; the schema allows list items only under `tags`.
 ITEM_LINE = re.compile(r"^(\s*)-\s+(.*)$")
+# A value safe to write unquoted in YAML; anything else is written as a JSON string.
 PLAIN_SCALAR = re.compile(r"^[A-Za-z0-9_./~ +-]+$")
 
 
@@ -162,17 +168,17 @@ def cmd_lookup():
     root = repo_root()
     text = read_registry()
     if text is None:
-        print(f"no registry at {REGISTRY}. Run `registry.py add` to create it with this repo's entry.")
+        print(f"no registry at {REGISTRY}. Run `registry.py add` to create it with this repo's entry.", file=sys.stderr)
         return 1
     projects = parse(text)
     entry = projects.get(root)
     if entry is None:
-        print(f"no entry for {root} in {REGISTRY}. Ask for the entry, then run `registry.py add`.")
+        print(f"no entry for {root} in {REGISTRY}. Ask for the entry, then run `registry.py add`.", file=sys.stderr)
         stale = [key for key in projects if not os.path.isdir(key)]
         if stale:
-            print("entries whose root no longer exists; when this repo is one of them, run `registry.py update --from <old-root>` instead:")
+            print("entries whose root no longer exists; when this repo is one of them, run `registry.py update --from <old-root>` instead:", file=sys.stderr)
             for key in stale:
-                print(f"  {key} (name: {projects[key]['name']}, path: {projects[key]['obsidian_path']}, tags: {','.join(projects[key]['tags'])})")
+                print(f"  {key} (name: {projects[key]['name']}, path: {projects[key]['obsidian_path']}, tags: {','.join(projects[key]['tags'])})", file=sys.stderr)
         return 1
     print(json.dumps({"root": root, **entry}))
     return 0
@@ -209,16 +215,16 @@ def cmd_update(args):
     projects = parse(text) if text is not None else {}
     old = projects.get(args.from_root)
     if old is None:
-        print(f"no entry for {args.from_root} in {REGISTRY}. Nothing changed.")
+        print(f"no entry for {args.from_root} in {REGISTRY}. Nothing changed.", file=sys.stderr)
         return 2
     if root != args.from_root and root in projects and not args.replace:
-        print(f"{root} already has an entry: {json.dumps(projects[root])}. Nothing changed. Run again with --replace to overwrite it.")
+        print(f"{root} already has an entry: {json.dumps(projects[root])}. Nothing changed. Run again with --replace to overwrite it.", file=sys.stderr)
         return 2
     name = args.name if args.name is not None else old["name"]
     path = args.path if args.path is not None else old["obsidian_path"]
     tags = old["tags"] if args.tags is None else [tag.strip() for tag in args.tags.split(",") if tag.strip()]
     if not name or not path:
-        print(f"the entry for {args.from_root} has no name or path. Nothing changed. Pass --name and --path.")
+        print(f"the entry for {args.from_root} has no name or path. Nothing changed. Pass --name and --path.", file=sys.stderr)
         return 2
     text = remove_entry(text, args.from_root)
     if root != args.from_root:
@@ -234,7 +240,9 @@ def cmd_update(args):
 
 
 def main():
+    global REGISTRY
     parser = argparse.ArgumentParser(description="Look up, add, or update this repo's registry entry.")
+    parser.add_argument("--registry", required=True, help="path to the registry YAML file")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("lookup")
     add = sub.add_parser("add")
@@ -248,12 +256,13 @@ def main():
     update.add_argument("--tags")
     update.add_argument("--replace", action="store_true")
     args = parser.parse_args()
+    REGISTRY = os.path.expanduser(args.registry)
     try:
         if args.command == "lookup":
             return cmd_lookup()
         return cmd_add(args) if args.command == "add" else cmd_update(args)
     except RegistryError as error:
-        print(f"registry error: {error}. Fix {REGISTRY} by hand, then run the command again.")
+        print(f"registry error: {error}. Fix {REGISTRY} by hand, then run the command again.", file=sys.stderr)
         return 2
 
 

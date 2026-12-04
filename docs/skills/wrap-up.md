@@ -1,6 +1,6 @@
 # Wrap Up
 
-End-of-session documentation to Obsidian.
+Session and daily notes in Obsidian at the end of a work session.
 
 ## What It Does
 
@@ -10,17 +10,20 @@ flowchart LR
     B --> C[Obsidian Session Note]
     C --> D[Obsidian Daily Note]
     D --> E[Remove Session Blocks Automatically]
-    E --> F[Offer Archive of Past Months]
+    E --> F[Report]
+    F --> G{Archive past months?}
+    G -->|Yes| H[Move into Daily/YYYY-MM/]
 ```
 
 | Step | Output |
 |------|--------|
 | Resolve Project | Obsidian path and base tags, used internally |
 | Load Handoff | Handoff blocks this session worked on, read from the filesystem, used internally |
-| Obsidian Session | Session note in Obsidian with the work details |
+| Obsidian Session | Session note in Obsidian with the work details; skipped when the project's Obsidian path is `--` |
 | Obsidian Daily | Daily note in Obsidian with the day summary |
 | Cleanup | This session's blocks removed from the handoff file, automatically; the file is emptied when no block remains |
-| Archive offer | Past-month daily notes moved into `Daily/YYYY-MM/` in Obsidian, on yes |
+| Report | Note paths, what they record, and every open item |
+| Archive | Past-month daily notes moved into `Daily/YYYY-MM/` in Obsidian, on yes |
 
 ## Usage
 
@@ -39,9 +42,12 @@ The skill runs only from the slash command; the model never starts it on its own
 
 | Dependency | Status | Without it |
 |------------|--------|------------|
-| Obsidian CLI (`obsidian`) | default | Obsidian MCP server when the CLI binary is missing or you decline to open the app, then a plain file write into the vault |
+| Obsidian CLI (`obsidian`), with the app open | default | Obsidian MCP server, when the CLI binary is missing or you decline to open the app |
+| Obsidian MCP server | fallback | The run stops when neither channel is available |
 
+- The MCP server also writes a note whose text holds a backslash or runs past about 4 KB, which the CLI cannot carry
 - Python 3, standard library only, for the bundled scripts
+- Git, to resolve the repository root
 - An Obsidian vault. On first run in a repo the skill creates the registry at `~/.config/wrap-up/projects.yml` when absent and asks for the project entry.
 
 ## FAQ

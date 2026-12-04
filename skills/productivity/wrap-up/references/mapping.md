@@ -1,14 +1,14 @@
-# Project Resolution via the Registry
+# Registry
 
-Resolve the project entry and the base tags from the registry at `~/.config/wrap-up/projects.yml`.
+The registry schema and the note paths an entry resolves to.
 
 ## Vault
 
 Every note path is relative to the Obsidian vault root, whatever channel writes it. The registry lives outside the vault and holds no vault path.
 
-## Config Registry
+## Schema
 
-`~/.config/wrap-up/projects.yml`, one registry per machine, shared across every repo. Schema:
+`~/.config/wrap-up/projects.yml` holds one registry per machine, shared across every repo:
 
 ```yaml
 projects:
@@ -21,19 +21,9 @@ projects:
       - base-tag-2
 ```
 
-Fields:
-
 - `name`: Title Case project name, used in headers and wikilinks
-- `obsidian.path`: Obsidian folder (Title Case, mirrors filesystem). `--` to skip Obsidian session
-- `tags`: base tags applied to every note — session and daily. Downstream refs append context tags per note.
-
-## Project Lookup
-
-Run `python3 <this-skill>/scripts/registry.py lookup`, resolving `<this-skill>` to the directory the `SKILL.md` was read from; if the host does not expose that directory, stop and report an environment problem. The script resolves the repo root to the main worktree, so a linked worktree finds the same entry.
-
-- Exit 0: use the entry it prints as JSON (`root`, `name`, `obsidian_path`, `tags`)
-- Exit 1: the registry or the entry is missing, and the message lists any entries whose root no longer exists — load [bootstrap.md](bootstrap.md), then continue here
-- Exit 2: the registry cannot be parsed — report the script's message and stop; never edit the registry by hand
+- `obsidian.path`: the project's Obsidian folder, in Title Case, mirroring the filesystem; `--` skips the session note
+- `tags`: base tags applied to every note, session and daily; each note appends its own context tags
 
 ## Resolved Paths
 
@@ -48,5 +38,5 @@ Given this entry:
     - acme
 ```
 
-- **Obsidian session**: `Work/Acme/Sessions/YYYY-MM-DD — Description.md`
-- **Obsidian daily**: `Daily/YYYY-MM-DD.md` (always the same)
+- **Session note**: `Work/Acme/Sessions/YYYY-MM-DD — Description.md`
+- **Daily note**: `Daily/YYYY-MM-DD.md`, for every project
