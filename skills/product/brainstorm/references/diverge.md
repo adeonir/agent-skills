@@ -38,7 +38,7 @@ Before advancing to converge, the pool holds:
 | At least 4 distinct alternatives | Ensures the space is explored, not just the obvious |
 | At least 1 non-obvious option | From constraint removal, inversion, or analogy |
 | At least 1 uncomfortable option | Challenges assumptions about what is acceptable |
-| A status quo or incremental option | Provides a baseline for comparison; on plan entry, the existing plan |
+| A status quo or incremental option | Provides a baseline for comparison |
 
 With fewer than 4 alternatives, apply unused techniques before advancing.
 
