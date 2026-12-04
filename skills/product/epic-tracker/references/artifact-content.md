@@ -4,7 +4,7 @@ What may enter an artifact's body, and what the inputs that produced it never co
 
 ## The template holds either way
 
-Create and edit both conform the artifact to its canonical template: the structure and the MUST-NOT boundaries hold on an edit exactly as on a create, never a free-form write.
+Create and edit both conform the artifact to its canonical template: the Output format and its Rules hold on an edit exactly as on a create, never a free-form write.
 
 ## Declare, don't narrate
 
@@ -14,7 +14,7 @@ A resolved decision enters as fact (`Reset links expire in 15 minutes`), never a
 
 ## Translate, don't replicate
 
-Upstream sources — a project PRD, feature PRD, feature design doc, design doc, ADR, parent epic, pasted log or advisory — stay read-only. Extract only what maps to this artifact, then say it in the artifact's own language: strip section numbers, reference and ticket codes, code identifiers, and document or sibling-artifact names. The artifact carries the facts, not the source's tokens. Where a stripped token still has to survive, the drafting instruction names the field that holds it.
+Upstream sources — a project PRD, feature PRD, feature design doc, design doc, ADR, parent epic, pasted log or advisory — stay read-only. Extract only what maps to this artifact, then say it in the artifact's own language: strip section numbers, reference and ticket codes, code identifiers, and document or sibling-artifact names. The artifact carries the facts, not the source's tokens. Where a stripped token still has to survive, the mode file names the field that holds it.
 
 ## Anchor to where the work lands
 

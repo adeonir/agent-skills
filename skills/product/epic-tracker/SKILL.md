@@ -10,26 +10,11 @@ Manage the delivery lifecycle in Linear or GitHub: plan epics, track tasks and s
 
 ## Triggers
 
-- **Feature source** — a feature design doc or PRD should become issues ("create from this feature design doc", "track this feature") → [create-from-feature.md](references/create-from-feature.md) · the issues sized from the feature
-- **Plan epics** — turn a PRD into a roadmap ("create roadmap", "decompose the PRD", "create the epics from the roadmap") → [plan-epics.md](references/plan-epics.md) · the roadmap and its epics
-- **Break down an epic** — one epic should become child issues ("break this epic into tasks", "decompose this epic") → [break-down-epic.md](references/break-down-epic.md) · the epic's children
-- **Create epic** — one new epic ("create epic", "new epic") → [create-epic.md](references/create-epic.md) · the epic issue
-- **Create task** — one new task ("create task", "add task", "create story") → [create-task.md](references/create-task.md) · the task issue
-- **Create spike** — one new spike ("create spike", "add spike") → [create-spike.md](references/create-spike.md) · the spike issue
-- **Report bug** — one new bug ("report bug", "bug report") → [report-bug.md](references/report-bug.md) · the bug issue
-- **Edit** — an existing artifact's body should change ("edit task", "update spike", "edit bug") → [edit-artifact.md](references/edit-artifact.md) · the corrected body
-- **Status, reparent, or dependencies** — move, close, or link existing issues ("mark done", "what's in progress", "reparent this task", "block this on X") → [sync-state.md](references/sync-state.md) · the moved, closed, or linked issue
+- **Create From Feature** — a feature design doc or PRD should become issues ("create from this feature design doc", "track this feature") → [create-from-feature.md](references/create-from-feature.md) · the issue sized from the feature
+- **Plan Epics** — turn a PRD into a roadmap ("create roadmap", "decompose the PRD", "create the epics from the roadmap") → [plan-epics.md](references/plan-epics.md) · the roadmap and its epics
+- **Break Down Epic** — one epic should become child issues ("break this epic into tasks", "decompose this epic") → [break-down-epic.md](references/break-down-epic.md) · the epic's children
+- **Create** — one new epic, task, spike, or bug ("create epic", "add task", "create spike", "report bug") → [create.md](references/create.md) · the issue, drafted and validated
+- **Edit Artifact** — an existing artifact's body should change ("edit task", "update spike", "edit bug") → [edit-artifact.md](references/edit-artifact.md) · the corrected body
+- **Sync State** — move, close, or link existing issues, or read what is in progress ("mark done", "what's in progress", "reparent this task", "block this on X") → [sync-state.md](references/sync-state.md) · the moved, closed, or linked issue
 
-## Workflow
-
-```mermaid
-flowchart TD
-    PE[plan-epics] -->|each epic| CE[create-epic]
-    FE[create-from-feature] -->|sized| CR[create instruction]
-    BD[break-down-epic] -->|each child| CR
-    UR[user request] --> CR
-    CE --> out[the tracker]
-    CR --> out
-    EA[edit-artifact] --> out
-    SS[sync-state] --> out
-```
+Classify the request by its starting point. A feature document is **Create From Feature**, the project PRD or its roadmap is **Plan Epics**, and an existing epic to decompose is **Break Down Epic**; a single artifact described in the request is **Create**.

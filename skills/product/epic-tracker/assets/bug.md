@@ -1,89 +1,24 @@
-Use this template as written:
+## Output format
 
-````markdown
-## Summary
+The bug body is the tracker description. It opens at `## Summary`, with no title heading, because the tracker renders the title above the description. Then come the sections below, each written as `## <title>` in this order. An optional section is removed when it has nothing to record, and its heading carries no `(optional)` mark.
 
-{{What is broken and who it affects. One to three sentences.}}
+1. **Summary:** what is broken and who it affects, in one to three sentences.
+2. **Steps to Reproduce:** a numbered list of specific actions, ending at the action where the bug shows, then the line `**Reproducible:**` followed by `always`, `intermittently`, or `once`, as the defect behaved while live: whether it still occurs, whether it reproduces on the mainline, and, when it is not `always`, what is known about when it happened.
+3. **Expected Behavior:** what should happen.
+4. **Actual Behavior:** what happens instead.
+5. **Signals (optional):** forensic data from the pasted logs, dashboards, and error reports, as the lines `- **Links:**` (mainline deployment URL, error tracker issue, observability dashboard, repo URL), `- **Identifiers:**` (request id, trace id, deployment id, mainline commit hash, user id), `- **First observed:**` (a timestamp), and `- **Error excerpt:**` followed by an indented `text` code block holding the stack trace or error message verbatim. A line with nothing to say is dropped.
+6. **Environment (optional):** what identifies the run the fix ships to, as `- <Field>: <value>` lines: browser and OS for a client defect; deploy, version, commit, runtime, and region for a server defect. Removed when nothing about the running system bears on the defect, and never skipped for a client-side defect. A branch, pull request head, or preview deployment identifies the session, not the run; when that is the only evidence, the section states that the mainline is unverified.
+7. **Regression (optional):** the lines `- **Introduced in:**` and `- **Last known good:**`, each a release, commit, or deployment. Kept only when the bug is known to be a regression.
+8. **Workaround (optional):** the known mitigation.
+9. **Acceptance Criteria:** a checklist, each line `- [ ] ` followed by one verifiable condition under the condition contract. The first condition states that the steps above produce the expected behavior. A condition that a check fails before the fix and passes after it is present only when the project can run one.
+10. **References (optional):** a list of durable pointers to what the tracker does not model, chosen for what matters to this bug: a design doc, a related issue, material the fix starts from.
 
-MUST NOT contain: conversation narrative ("as discussed", "the user reported that"), decision history, `§x.x` section numbers, document or reference codes, sibling-artifact names, a fix suggestion, or code identifiers and fix mechanism. Source links and ticket ids travel in Signals, with the verbatim errors and stack traces; `ADR-NNN` belongs to the fix and enters the bug nowhere.
+## Rules
 
-## Steps to Reproduce
-
-1. {{First action}}
-2. {{Next action}}
-3. {{Action where the bug shows}}
-
-**Reproducible:** {{always | intermittently | once, as it behaved while live — whether it still occurs, whether it reproduces on the mainline, and, when it is not always, what is known about when it happened}}
-
-## Expected Behavior
-
-{{What should happen.}}
-
-## Actual Behavior
-
-{{What happens instead.}}
-
-## Signals
-
-{Forensic data from logs/dashboards/error reports. Populate from pasted context. Remove this section if no signals are available.}
-
-- **Links:** {{mainline deployment URL, error tracker issue, observability dashboard, repo URL}}
-- **Identifiers:** {{request id, trace id, deployment id, mainline commit hash, user id}}
-- **First observed:** {{timestamp}}
-- **Error excerpt:**
-
-  ```text
-  {{stack trace or error message verbatim}}
-  ```
-
-## Environment
-
-{Remove this section when nothing about the running system bears on the
-defect. Name what identifies the run the fix ships to: browser and OS for a
-client defect; deploy, version, commit, runtime, and region for a server
-defect. A branch, pull request head, or preview deployment identifies the
-session, not the run; when that is the only evidence, state that the
-mainline is unverified. Drop a line with nothing to say.}
-
-- {{Field: value}}
-
-## Regression
-
-{Remove this section if the bug is not known to be a regression.}
-
-- **Introduced in:** {{release, commit, or deployment where the bug first appeared}}
-- **Last known good:** {{release, commit, or deployment where it worked}}
-
-## Workaround
-
-{Remove this section when no mitigation is known.}
-
-{{The known mitigation.}}
-
-## Acceptance Criteria
-
-- [ ] {{The steps above produce the expected behavior.}}
-- [ ] {{A check that fails before the fix and passes after it covers the case. Omit when the project has no way to run one.}}
-
-{Each line is one verifiable condition. See `ac-validation.md` for the contract.}
-
-MUST NOT contain: a fix mechanism, or a condition no outcome of the fix can show.
-
-## References
-
-{Durable pointers to what the tracker does not model, chosen for what
-matters to this bug. The parent epic and every dependency are tracker
-relations, not lines here. Remove the section when there is nothing to
-point at; a line saying "None" states nothing and rots the same as a
-stale link.
-
-A doc link (a file in a repo, like a Design Doc) is an absolute URL or a
-repo-relative path. A relative path resolves only when the tracker and the
-file share a host; across hosts, use an absolute URL.}
-
-- {{A pointer relevant to this bug: a design doc, a related issue, material the fix starts from.}}
-
-MUST NOT contain: the parent epic or a dependency (tracker relations).
-````
-
-This is the tracker description; the dispatch inputs (title, epic id, severity, `blocked_by`, `priority`, `estimate`) travel as metadata alongside it. The body opens at `## Summary` — the tracker renders the title above the description, so no title heading belongs in the body.
+- Write every section as standing fact: no conversation narrative ("as discussed", "the user reported that"), no decision history, no `§x.x` section numbers. A fact extracted from a paste enters as a standing statement, never as the report of it.
+- Summary carries no document or reference code, sibling-artifact name, fix suggestion, code identifier, fix mechanism, or severity, which travels as metadata.
+- Source links, ticket ids, and the verbatim errors and stack traces travel in Signals, never in Summary.
+- `ADR-NNN` belongs to the fix, not to the defect, and enters the bug nowhere.
+- An acceptance criterion never carries a fix mechanism, and never states a condition no outcome of the fix can show.
+- References never carries the parent epic or a dependency, which are tracker relations, and never a line saying "None", which rots the same as a stale link.
+- A link to a file in a repository is an absolute URL or a repo-relative path. A relative path resolves only when the tracker and the file share a host; across hosts, use an absolute URL.

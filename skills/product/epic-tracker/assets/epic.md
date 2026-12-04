@@ -1,73 +1,22 @@
-Use this template as written:
+## Output format
 
-````markdown
-## Outcome
+The epic body is the tracker description. It opens at `## Outcome`, with no title heading, because the tracker renders the title above the description. Then come the sections below, each written as `## <title>` in this order. An optional section is removed when it has nothing to record, and its heading carries no `(optional)` mark.
 
-{{The result this epic delivers. One to three sentences.}}
+1. **Outcome:** the result this epic delivers, in one to three sentences.
+2. **Why:** the problem or opportunity that makes the result worth delivering.
+3. **Scope:** two labelled lists, `**In:**` and `**Out:**`. In names what is included by what users get, never by technology: "Secure password storage", not "bcrypt hashing". Out names what is explicitly excluded, in this epic's own terms: "Multi-factor authentication", not "MFA epic".
+4. **Success Criteria (optional):** a list of observable conditions that say the epic delivered, checked after it ships: "Password reset stops appearing among the top support contact reasons", not "the reset requirement is satisfied". They answer whether the outcome landed; Requirements answers what had to hold. Each traces to the PRD's expected outcome, PRODUCT's positioning, or what the user stated, and one that feels real with no source is asked about, never asserted. They gate nothing: an epic closes when its children close. Finding no criterion is a result, not a gap to fill.
+5. **Requirements (optional):** a list, one requirement statement this epic owns per line, such as `- A reset link expires 15 minutes after it is issued.`, written as the requirement statements rule states. The list is the contract the children's conditions demonstrate, so every line must be coverable by a child inside this epic. Removed when the epic derives from a feature source with no enumerated requirements, or from no PRD.
+6. **Open Questions (optional):** a list of decisions that can change the scope or how the epic is broken down.
+7. **References (optional):** a list of durable pointers to what the tracker does not model, chosen for what matters to this epic: a PRD, a design doc, an ADR, a UI design. They travel in the description, so a fresh session recovers context from the tracker alone.
 
-MUST NOT contain: conversation narrative ("as discussed", "we agreed", "the user confirmed"), decision history, scenario narratives, `§x.x` section numbers, document references, sibling epic names, roadmap language, a list of children, or implementation details. Requirement statements belong in `## Requirements`, never the Outcome; `ADR-NNN` belongs in References.
+## Rules
 
-## Why
-
-{{The problem or opportunity that makes this result worth delivering.}}
-
-## Scope
-
-**In:**
-
-- {{What's included, described by what users get}}
-
-**Out:**
-
-- {{What's explicitly excluded — stated in this epic's own terms, never naming the sibling that owns it. Example: "Multi-factor authentication" not "MFA epic"}}
-
-## Success Criteria
-
-{Remove this section when nothing sources one — the PRD's expected outcome, PRODUCT
-positioning, or what the user stated. Finding no criterion is a result,
-not a gap to fill.}
-
-- {{Observable condition that says the epic delivered, checked after it ships. Example: "Password reset stops appearing among the top support contact reasons" not "the reset requirement is satisfied"}}
-
-MUST NOT contain: a restatement of a requirement (`## Requirements` owns what must hold), a metric with no source in the PRD, PRODUCT, or what the user stated, a date or deadline, or a condition phrased as a gate — a criterion is observed after the epic ships and closes nothing, since the epic closes when its children do.
-
-## Requirements
-
-{Remove this section when the epic derives from a feature PRD or feature design doc with no enumerated requirements, or from no PRD.}
-
-- {{One PRD requirement this epic owns, as the statement of what it demands. The children's conditions demonstrate these. Every requirement here must be coverable by a child inside this epic.}}
-
-Example:
-
-```markdown
-- A signed-in user must be able to reset their password without contacting support.
-- A reset link expires 15 minutes after it is issued.
-```
-
-MUST NOT contain: a statement that reads looser or stricter than the PRD's — the modal, the actor, the object, and every bound (timing, count, threshold) carry over unchanged. No `§x.x` section numbers, priority labels, sibling names, roadmap refs, or `ADR-NNN` (a decision dependency → References).
-
-## Open Questions
-
-{Remove this section if nothing is undecided.}
-
-- {{A decision that can change the scope or how the epic is broken down.}}
-
-## References
-
-{Durable pointers to what the tracker does not model, chosen for what
-matters to this epic. Remove the section when there is nothing to point at;
-a line saying "None" states nothing and rots the same as a stale link.
-
-A project document link (a file in a repo, like a Design Doc) is an absolute URL or a
-repo-relative path. A relative path resolves only when the tracker and the
-file share a host — a GitHub tracker linking a file in the same GitHub repo;
-across hosts (a Linear tracker pointing at a GitHub repo), use an absolute
-URL. A feature source never enters this section; the epic body carries the
-translated facts it needs.}
-
-- {{A pointer relevant to this epic: a PRD, a design doc, an ADR, a UI design.}}
-
-MUST NOT contain: a child list, a dependency list, roadmap references, or sibling epic names.
-````
-
-This is the tracker description; the dispatch inputs (title, `blocked_by`, `priority`, `milestone`) travel as metadata alongside it. The body opens at `## Outcome` — the tracker renders the title above the description, so no title heading belongs in the body.
+- Write every section as standing fact: no conversation narrative ("as discussed", "we agreed", "the user confirmed"), no decision history, no `§x.x` section numbers.
+- No section carries implementation detail or technical design.
+- Outcome carries no scenario narrative, document reference, sibling epic name, roadmap language, or list of children. A requirement statement belongs in Requirements, and `ADR-NNN` in References.
+- Out never names the sibling that owns the excluded work.
+- A success criterion is never a restatement of a requirement, a metric with no source, a date, or a condition phrased as a gate.
+- A requirement line carries no section number, priority label, sibling name, roadmap reference, or `ADR-NNN`.
+- References never carries a child list or a dependency list, which the tracker's child panel and relations hold, nor a roadmap reference, a sibling epic name, or a feature source, and never a line saying "None", which rots the same as a stale link.
+- A link to a file in a repository is an absolute URL or a repo-relative path. A relative path resolves only when the tracker and the file share a host, such as a GitHub tracker linking a file in the same GitHub repository; across hosts, such as a Linear tracker pointing at a GitHub repository, use an absolute URL.
