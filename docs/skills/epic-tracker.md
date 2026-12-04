@@ -36,7 +36,7 @@ flowchart TD
 | Discover | Through `create`, or a planning, breakdown, or sizing run, the mode of the artifact's type: an epic reads the feature source or the project PRD, PRODUCT, and roadmap entry; a task, spike, or bug settles its parent; a bug also parses pasted signals |
 | Draft | Epic, task, spike, or bug body composed to its canonical template under its mode's rules, plus dispatch inputs; the acceptance criteria of a task or bug and the exit criteria of a spike are validated before anything reaches the tracker |
 | Edit | An existing artifact, through `edit-artifact`: the body or metadata conformed to the same template and validated when a condition changed |
-| Sync | Tracker artifact and URL, created and updated through configured tracker access; the tracker is the single source of truth for state |
+| Sync | Tracker artifact and URL, created and updated in the tracker that `tracker.*` names; the tracker is the single source of truth for state |
 
 ## Usage
 
@@ -59,11 +59,12 @@ block this task on ENG-42
 
 ## Output
 
-Artifacts live in the tracker; the skill writes no local files for them. `docs/product/ROADMAP.md` is written only when you ask for a roadmap. Tracker configuration and instruction-block maintenance are outside this skill.
+Artifacts live in the tracker; the skill writes no local files for them. `docs/product/ROADMAP.md` is written only when you ask for a roadmap. Tracker configuration is outside this skill; tracker-config owns it.
 
 ## Requirements
 
-- **Required:** a configured tracker destination and access capable of the requested operations. Without those prerequisites, no tracker artifact can be created.
+- **Required:** the tracker settings under `tracker.*` in the repository's local git config, written by tracker-config. Without them, no tracker artifact can be created.
+- **Required:** Linear MCP for Linear; for GitHub, GitHub MCP or the authenticated `gh` CLI.
 - **Required:** `python3` for the bundled condition and requirement checks. Standard library only.
 
 ## Integration

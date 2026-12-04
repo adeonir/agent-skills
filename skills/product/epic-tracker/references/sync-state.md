@@ -18,7 +18,7 @@ Progress:
 - [ ] Step 4: Report
 ```
 
-1. **Resolve the tracker.** Read [tracker.md](tracker.md) · the trust boundary, the parent-epic resolution, the dependency and milestone rules, and the generic operations, and run its Resolve the Tracker section without changing the configuration. Done when the destination is resolved; when the required tracker access is not configured, report the prerequisite without configuring it.
+1. **Resolve the tracker.** Read [tracker.md](tracker.md) · the trust boundary, the parent-epic resolution, the dependency and milestone rules, and the generic operations, and run its Resolve the Tracker section without changing the configuration. Done when the destination is resolved, or the missing prerequisite is reported.
 
 2. **Name the operation.** Take it from the request: a list, a status change, a reparent, or a dependency change. Done when one operation is named.
 

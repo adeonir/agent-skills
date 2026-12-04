@@ -28,9 +28,9 @@ Trackers reflow the markdown they store: Linear in particular collapses list ite
 
 ## Resolve the Tracker
 
-Read the repository's configured destination from `git config --local --get-regexp '^tracker\.'` and its instruction-file tracker summary before the first tracker operation. Consume these settings without writing keys or maintaining the instruction block. If the configuration is missing, inconsistent, or inaccessible, report the prerequisite and retain any draft; do not bootstrap or choose a tracker or channel.
+Read the tracker from `git config --local --get-regexp '^tracker\.'` before the first tracker operation: `kind` names it, and `team` and `project`, or `repository`, give the destination. Consume these settings without writing them. When they are missing, report that the tracker needs configuring with tracker-config, retain any draft, and stop; never choose a tracker.
 
-Use the configured tracker access to execute the generic operations below, inspecting available tool contracts before calling them and using fully qualified MCP tool names when applicable. Do not define service-specific mappings or implement channel selection and fallback here. If a required operation is unavailable, report that limitation.
+Reach GitHub through GitHub MCP, or the `gh` CLI when GitHub MCP is not available, and Linear through its MCP. Execute the generic operations below through that channel, inspecting each tool's contract before calling it and using fully qualified MCP tool names. If a required operation is unavailable, report that limitation.
 
 ## Explicit Override
 
@@ -55,7 +55,7 @@ The artifact body — including `## References` and, on a bug, `## Signals` — 
 2. Resolve the tracker (see Resolve the Tracker), unless this run already did.
 3. Check for a duplicate: `list_artifacts` filtered to the artifact's type — and to the parent epic when the draft carries an `epic_id` — and compare the draft's title against the listing. On a match (exact or near-identical), surface the existing artifact and ask whether to edit that one or create a distinct artifact; proceed only on confirmation. A run that already listed the children reuses that listing instead of calling again.
 4. When the artifact carries an `epic_id`, resolve its milestone first — `fetch_artifact` on the parent epic (or reuse the epic already read this run) — and pass the milestone it carries as the child's `milestone` input, so the child groups under the same milestone as the epic. A standalone task, spike, or bug (no `epic_id`) passes none.
-5. Execute the matching generic create operation with the prepared body and structured fields, using the configured tracker access.
+5. Execute the matching generic create operation with the prepared body and structured fields.
 6. On success: when the artifact declares `blocked_by`, call `set_dependencies` (see Dependencies). When the create carves this artifact out of one that already exists, that artifact's dependency on the new one is written onto it, not here (see Dependencies).
 7. On failure, retain the draft and report the error and any issue already created. After an unknown write outcome, read tracker state before retrying; never create a duplicate to repair an incomplete relation.
 
@@ -113,7 +113,7 @@ The skill does not own the scale. A value that is not a number — a t-shirt siz
 
 ## Operations Summary
 
-Use these generic operations for delivery work through the configured tracker access:
+Use these generic operations for delivery work:
 
 | Operation | Inputs | Output |
 | --------- | ------ | ------ |
