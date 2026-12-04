@@ -157,9 +157,10 @@ Run a script by default. Read it when the algorithm itself is what the agent mus
 
 An asset is data a procedure reads or fills.
 
-- Keep a template in `assets/` only when several jobs fill it. A template one job fills stays inline in that job's procedure.
+- Keep a template in `assets/` only when several jobs fill it. A template one job fills stays inline in that job's procedure, under `## Output format`.
+- Write the template in prose, wherever it lives: one opening sentence with the title, the fixed lines, and the rule for an empty or optional section, then a numbered list of the sections in order, each as `**<Section>:**` followed by what it carries, with every literal form in code. Put what the output must not carry under `## Rules`. Use no `{{slots}}`, no `{notes}`, and no rigidity line.
 - Name it for the artifact it produces: `design.template.md`.
-- Have the step say whether it reads or fills the asset, whether to fill it as written or adapt it, and what to substitute.
+- Have the step say whether it reads or fills the asset, and whether to fill it as written or adapt it.
 - Keep the steps in the file that uses the asset.
 
 ## Host metadata
