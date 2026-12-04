@@ -66,7 +66,7 @@ After generating the spec, run the design phase.
 **Correct:**
 
 ```markdown
-2. **Fill** the template at `assets/spec.md`; done when every placeholder carries a value.
+2. **Fill** the template at `assets/spec.md`; done when every section it lists is written, or removed as its rule allows.
 ```
 
 ## Scripts and Tool Calls
@@ -93,15 +93,27 @@ Run `python3 scripts/validate_fields.py fields.json`; done when it exits `0`, an
 
 **Impact: MEDIUM**
 
-A copyable template lives in `assets/` when several jobs fill it, named for the artifact it produces. The step that uses it says whether to fill it as written or adapt it.
+A template one job fills stays inline in that job's procedure, under `## Output format`.
 
-A template one job fills stays inline in that job's procedure.
+A template lives in `assets/` when several jobs fill it, named for the artifact it produces. The step that uses it says whether to fill it as written or adapt it.
+
+Wherever it lives, write the template in prose: one opening sentence with the title, the fixed lines, and the rule for an empty or optional section, then a numbered list of the sections in order, each as `**<Section>:**` followed by what it carries, with every literal form in code. What the output must not carry goes under `## Rules`. No `{{slots}}`, no `{notes}`, no rigidity line.
 
 **Incorrect:**
 
 ```text
 skill-name/templates/spec.md
 ```
+
+````markdown
+Use this template as written:
+
+```markdown
+## Summary
+{{one-paragraph summary}}
+{MUST NOT name a sibling task}
+```
+````
 
 **Correct:**
 
@@ -110,6 +122,8 @@ skill-name/assets/spec.md
 ```
 
 ```markdown
-## Summary
-{{...}}
+Every spec opens with the title `# <Feature>`, then the sections below, each written as `## <title>` in this order. A section with nothing to record reads `None.`
+
+1. **Summary:** what the feature delivers and why, in one or two sentences.
+2. **Out of scope:** what the feature leaves out, in its own terms.
 ```
