@@ -1,85 +1,64 @@
-# Converge -- Evaluate and Decide
+# Converge
 
-Narrow the field. Evaluate trade-offs systematically. Pick a direction with eyes open.
+The screening, the evaluation, the trade-off method, and the challenge that narrow the alternatives to one direction.
 
-## Core Principle
+Every alternative gets a fair hearing before elimination. Trade-offs are explicit, not hidden. The user decides; the agent informs.
 
-Every alternative gets a fair hearing before elimination. Trade-offs are explicit, not hidden. The user decides, the agent informs.
+## Contents
 
-## Workflow
+- Open TBDs
+- Screen
+- Evaluate against criteria
+- Trade-offs
+- Hybrids
+- Recommend
+- User decision
+- Challenge
+- Error handling
 
-### Pre-screen: Surface TBDs
+## Open TBDs
 
-Before screening, check for open TBDs carried from discovery:
+Before screening, check the open TBDs carried from discovery:
 
-- **Constraint TBDs:** Resolve or explicitly accept the ambiguity before screening. Alternatives cannot be properly eliminated against unknown constraints. Ask the user to clarify or acknowledge the risk.
-- **Criteria TBDs:** Note as evaluation gaps in the comparison table — they will produce incomplete scores, which is acceptable.
-- **Motivation TBDs:** If present, consider looping back to discovery.
+- **Constraint TBDs:** resolve them, or have the user explicitly accept the ambiguity, before screening. Alternatives cannot be properly eliminated against unknown constraints.
+- **Criteria TBDs:** note them as evaluation gaps in the comparison table; they produce incomplete scores, which is acceptable.
+- **Motivation TBDs:** when present, consider looping back to discovery.
 
-### Step 1: Screen
+## Screen
 
-Quick pass: eliminate alternatives that violate hard constraints identified in discovery. State why each eliminated option fails (one sentence).
+Eliminate the alternatives that violate a hard constraint identified in discovery, stating in one sentence why each fails. Also eliminate the ones that violate YAGNI: solutions that add complexity for hypothetical future needs, solve problems that do not exist yet, or over-engineer beyond the stated success criteria. The rest proceed to evaluation.
 
-Also eliminate alternatives that violate YAGNI -- solutions that add complexity for hypothetical future needs, solve problems that don't exist yet, or over-engineer beyond the stated success criteria.
+## Evaluate Against Criteria
 
-Remaining alternatives proceed to evaluation.
+Use the success criteria from discovery as the evaluation dimensions. Build a table with one row per surviving alternative and one column per criterion, each cell `strong`, `adequate`, or `weak`. On plan entry, the baseline plan is evaluated in the same columns as every challenger, with no incumbency bonus.
 
-### Step 2: Evaluate Against Criteria
+## Trade-offs
 
-Use the success criteria from discovery as evaluation dimensions. For each surviving alternative, assess against each criterion. On plan entry, the baseline plan is evaluated in the same columns as every challenger -- no special treatment, no incumbency bonus.
+For each surviving alternative, state four lines under its name in bold: `Gain:` what you get, `Give up:` what you lose, `Risk:` what could go wrong, and `Assumption:` what must hold. Surface tensions explicitly: "Alternative A is best for speed but worst for flexibility."
 
-| Alternative | {Criterion 1} | {Criterion 2} | {Criterion 3} |
-|-------------|---------------|---------------|---------------|
-| {Name A} | strong | adequate | weak |
-| {Name B} | adequate | strong | strong |
-| {Name C} | weak | adequate | strong |
+## Hybrids
 
-### Step 3: Trade-off Analysis
+Check whether strengths from several alternatives combine. Propose a hybrid only when it resolves a genuine trade-off, never parts joined without purpose.
 
-For each surviving alternative:
+## Recommend
 
-```markdown
-**{Name}**
-- Gain: {what you get}
-- Give up: {what you lose}
-- Risk: {what could go wrong}
-- Assumption: {what must hold}
-```
+Present a recommendation with its rationale, stated as a recommendation, not a decision. When no alternative clearly wins, present the top two with the key deciding factor between them.
 
-Surface tensions explicitly: "Alternative A is best for speed but worst for flexibility."
+## User Decision
 
-### Step 4: Identify Hybrids
+The user picks the direction or asks to loop back. A picked direction goes to the challenge. A loop back returns to discovery with the refined understanding; state what new information is needed before restarting.
 
-Check if strengths from multiple alternatives can be combined. Only propose hybrids if they resolve a genuine trade-off -- not frankensteining parts together without purpose.
+## Challenge
 
-### Step 5: Recommend
+Attack the chosen direction before capture. The challenge always runs; the `deep` argument sets its width.
 
-Present a recommendation with rationale. Make it clear this is a recommendation, not a decision.
+- **Standard:** attack the key assumption, the one thing that must hold for the direction to work. State the strongest realistic scenario where it breaks and let the direction answer.
+- **Deep:** attack every assumption and dependency, demand evidence per claim, state an explicit failure criterion ("what result would prove this direction wrong?"), and invert the decision ("argue the strongest rejected alternative over the chosen one").
 
-If no clear winner: present the top 2 with the key deciding factor between them.
-
-### Step 6: User Decision
-
-User picks the direction or asks to loop back.
-
-- If picked: the direction proceeds to the challenge (Step 7)
-- If loop back: return to discovery with refined understanding, articulate what new information is needed before restarting
-
-### Step 7: Challenge the Direction
-
-Attack the chosen direction before capture. This step always runs; the `deep` argument sets its width.
-
-**Standard challenge:** attack the key assumption -- the one thing that must hold for the direction to work. State the strongest realistic scenario where it breaks and let the direction answer.
-
-**Deep challenge (`/brainstorm deep`):** widen the attack -- every assumption and dependency, evidence demanded per claim, an explicit failure criterion ("what result would prove this direction wrong?"), and the decision inverted ("argue the strongest rejected alternative over the chosen one").
-
-Outcome:
-
-- Survives: see [capture.md](capture.md) for review checklist, save format, and pivot, validation, and replace handling
-- Hole found: name the hole explicitly, then loop back -- to diverge if new alternatives could close it, to discovery if the hole is in motivation or constraints
+The direction either survives and goes to capture, or the challenge finds a hole: name the hole, then loop back — to diverge when new alternatives could close it, to discovery when the hole is in the motivation or the constraints.
 
 ## Error Handling
 
-- All alternatives eliminated by constraints: loop back to discovery -- constraints may be too tight, or the problem needs reframing
-- User cannot decide between top 2: identify the one question that would break the tie, suggest answering it before deciding
-- User wants to combine everything: warn about complexity, ask which trade-off they are trying to avoid
+- Every alternative eliminated by constraints: loop back to discovery; the constraints may be too tight, or the problem needs reframing.
+- The user cannot decide between the top two: name the one question that would break the tie, and suggest answering it before deciding.
+- The user wants to combine everything: warn about the complexity, and ask which trade-off they are trying to avoid.

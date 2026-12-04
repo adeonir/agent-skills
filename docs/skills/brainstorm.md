@@ -1,6 +1,6 @@
 # Brainstorm
 
-Structured idea exploration from vague to direction, or from an existing idea or plan.
+Structured idea exploration from a blank space or an existing plan, diverge to converge.
 
 ## What It Does
 
@@ -15,6 +15,7 @@ flowchart TD
     C --> G{Challenge - survives?}
     G -->|Yes| CA[Capture]
     G -->|Hole found| DV
+    G -->|Hole in motivation or constraints| DS
 ```
 
 | Phase | Output |
@@ -23,8 +24,8 @@ flowchart TD
 | Discover | Understanding of the space: context, constraints, and success criteria, mapped through a decision tree |
 | Diverge | 4-8 named alternatives from structured techniques; on plan entry the plan enters as the baseline |
 | Converge | Chosen direction, after evaluating trade-offs, comparing, and recommending |
-| Challenge | Survived direction, or a loop back to diverge; the attack covers the key assumption by default, every assumption with `/brainstorm deep` |
-| Capture | Structured artifact at `docs/product/brainstorm.md` |
+| Challenge | Survived direction, or a loop back to diverge or discovery; the attack covers the key assumption by default, every assumption with `/brainstorm deep` |
+| Capture | Structured artifact at `docs/product/brainstorm-<work>.md` |
 
 ## Usage
 
@@ -45,10 +46,10 @@ second opinion on the new API design
 ## Output
 
 ```text
-docs/product/brainstorm.md
+docs/product/brainstorm-<work>.md
 ```
 
-Single project-level file. Re-runs never create new artifacts: an unchanged direction appends a `— Validated` entry to `## Revision History`, a changed direction pivots the file, and a replace resets it while keeping a `— Replaced` entry as the trace of the abandoned direction.
+One file per work, named by a short slug for the idea or question explored, such as a feature or a campaign. Re-runs on the same work never create new artifacts: an unchanged direction appends a `— Validated` entry to `## Revision History`, a changed direction pivots the file, and a replace resets it while keeping a `— Replaced` entry as the trace of the abandoned direction.
 
 ## FAQ
 
@@ -56,7 +57,7 @@ Single project-level file. Re-runs never create new artifacts: an unchanged dire
 
 **Q: How many alternatives does it generate?** A: At least 4, aiming for 6-8. The skill pushes past obvious options using structured techniques like inversion and constraint removal.
 
-**Q: Can I skip diverge if I already have a direction?** A: If you have a direction and want to formalize it, write the doc directly. If you want to weigh it against alternatives before committing, run brainstorming — plan entry treats the plan as the baseline alternative, then challenges it in diverge.
+**Q: Can I skip diverge if I already have a direction?** A: If you have a direction and want to formalize it, write the doc directly. If you want to weigh it against alternatives before committing, run brainstorming — plan entry treats the plan as the baseline alternative, attacks it in diverge, and challenges the chosen direction in converge.
 
 **Q: What does `/brainstorm deep` do?** A: Widens the challenge phase — every assumption and dependency instead of only the key assumption, with evidence demands and an explicit failure criterion. It does not change the entry.
 

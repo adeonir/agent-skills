@@ -1,35 +1,30 @@
-# Discovery -- Understand the Problem Space
+# Discovery
+
+The first turn, the interview, the three topics, and the quality gate that map the problem space before diverge.
 
 ## Contents
 
-- Entry Detection
-- Workflow
+- First Turn
+- Interview
+- Entry Differences
+- Topics
+- Quality Gate
 
-## Entry Detection
+## First Turn
 
-Classify entry state from the user's input.
+Do not announce the entry as a label or headline. Lead directly with a proposed interpretation that reflects the detected entry; the user can redirect at any point.
 
-**Greenfield entry** — no concrete idea or plan yet. Exploratory framing, open questions, requests to map a space from scratch.
+On greenfield, open with your read of the situation and invite correction. On plan entry, open by acknowledging the committed direction, then probe the core assumption behind it. Acknowledge the entry once at most, then focus on the substance.
 
-**Plan entry** — an idea or plan already exists at any maturity. Requests to refine, pivot, or reconsider committed thinking.
+The proposed interpretation with its redirect invite is the complete first turn. Do not add a second question after it. End on the invite ("Is that right?" / "Is that a fair read?") and wait for the response.
 
-The `deep` argument does not select the entry — it widens the challenge phase; see [converge.md](converge.md).
+## Interview
 
-Do not announce the entry as a label or headline. Lead directly with a proposed interpretation that reflects the detected entry. User can redirect at any point.
+Never assume context silently. Always interview before generating alternatives.
 
-Greenfield entry: open with your read of the situation, invite correction. Plan entry: open by acknowledging the committed direction, then probe the core assumption behind it. Do not repeat the entry name as a label throughout the response — acknowledge the mode once if at all, then focus on the substance.
+The interview is adaptive, not scripted. Walk the decision tree: each answer reveals which branch to explore next. Resolve dependencies between decisions before advancing — don't ask B until A is settled if B depends on A.
 
-The proposed interpretation with its redirect invite is the complete first turn. Do not add a second question after the interpretation. End on the invite ("Is that right?" / "Is that a fair read?") and wait for the response.
-
-## Workflow
-
-Never assume context silently. Always interview before generating alternatives. Brainstorming discovery maps the space of possibilities before any direction exists — different from skills that refine an already-chosen idea.
-
-Interview is adaptive, not scripted. Walk the decision tree: each answer reveals which branch to explore next. Resolve dependencies between decisions before advancing — don't ask B until A is settled if B depends on A.
-
-### Interview Approach
-
-**Proposed interpretation:** Don't ask cold open-ended questions. Propose your read of the situation, let the user confirm or redirect. This unsticks vague thinking faster than neutral questioning.
+**Proposed interpretation:** Propose your read of the situation, let the user confirm or redirect. This unsticks vague thinking faster than neutral questioning.
 
 Example: "It sounds like the core problem is X — is that right, or is it more like Y?"
 
@@ -37,7 +32,7 @@ Example: "It sounds like the core problem is X — is that right, or is it more 
 
 Example: Instead of "What does the current onboarding flow look like?" → explore the codebase, then: "I found the current flow in `src/onboarding/` — it has 3 steps with drop-off tracking on step 2. Does that match your understanding?"
 
-Extract the current-state answer, not the code: file paths, symbols, and implementation detail inform your understanding but do not cross into the brainstorm artifact, which stays at the problem-and-direction level.
+Extract the current-state answer, not the code.
 
 **Always carry a recommendation:** Never ask a cold, open-ended question. Every turn states your read — either an interpretation with its redirect invite ("It sounds like X — is that right?") or a question paired with your recommended answer ("Gate on role or on plan? I'd gate on role, because the plan can change mid-session — agree?"). A question without a POV pushes the work the interview exists to do back onto the user.
 
@@ -54,15 +49,15 @@ A rubber-stamp streak — the user answering only "yes, agreed" turn after turn 
 
 **Summarize before advancing:** Before moving to the next topic, summarize what was learned and confirm with the user.
 
-### Entry Differences
+## Entry Differences
 
 **Greenfield entry:** When the user genuinely doesn't know, mark as TBD and move on. Not all unknowns block advancement.
 
 **Plan entry:** Push once more before accepting any TBD on Topics 1 and 2. "You said you're not sure — what's your best guess, even if uncertain?" Only mark TBD after a genuine second attempt. This second push is guaranteed on plan entry regardless of the `deep` argument. Topic 3 (success criteria) follows greenfield rules — genuine uncertainty there is acceptable.
 
-### Topics
+## Topics
 
-#### Topic 1: Context and Motivation
+### Topic 1: Context and Motivation
 
 Walk the decision tree for this topic: start with what triggered this brainstorm, then resolve dependent branches (current state, timing) in the order they emerge.
 
@@ -88,7 +83,7 @@ Depending on the answer, explore dependent branches:
 
 **TBD weight:** High. A TBD on motivation means diverge has no anchor. Plan entry: push once more before accepting. Greenfield entry: flag the gap explicitly before advancing.
 
-#### Topic 2: Constraints and Boundaries
+### Topic 2: Constraints and Boundaries
 
 Walk the decision tree for this topic: start with what is off the table, then resolve dependent branches (what must be preserved, who has veto power) based on answers.
 
@@ -112,7 +107,7 @@ Depending on the answer, explore dependent branches:
 
 **TBD weight:** High. Constraint TBDs mean diverge generates infeasible alternatives. Plan entry: push once more before accepting. Greenfield entry: flag explicitly — note which alternatives may be affected.
 
-#### Topic 3: Success Criteria
+### Topic 3: Success Criteria
 
 Walk the decision tree for this topic: start with what success looks like, then resolve dependent branches (how to evaluate, what failure looks like).
 
@@ -136,7 +131,7 @@ Depending on the answer, explore dependent branches:
 
 **TBD weight:** Low. Genuine uncertainty on success criteria is acceptable — diverge often clarifies what "good" looks like. Mark TBD, carry forward to converge for evaluation.
 
-### Quality Gate
+## Quality Gate
 
 Before advancing to diverge, confirm:
 
