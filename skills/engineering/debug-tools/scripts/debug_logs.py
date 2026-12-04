@@ -2,13 +2,13 @@
 """Find and remove [DEBUG] log statements, each with its full line span.
 
 Usage:
-  python3 debug_logs.py find [<root>]
-  python3 debug_logs.py remove [<root>]
+  python3 debug_logs.py find <root>
+  python3 debug_logs.py remove <root>
 
-Walks <root> (default: the current directory) for source files and finds every
-candidate that carries the exact [DEBUG] prefix. A statement spans from the
-line where its brackets open to the line where they close, so a call a
-formatter split across lines is found and removed whole. Brackets inside
+Walks <root> for source files and finds every candidate that carries the
+exact [DEBUG] prefix. A statement spans from the line where its brackets open
+to the line where they close, so a call a formatter split across lines is
+found and removed whole. Brackets inside
 strings and comments are ignored. Dependency, build, and VCS directories are
 skipped: generated output is rebuilt, never edited.
 
@@ -26,13 +26,18 @@ import os
 import re
 import sys
 
+# Scanned wider than LOG_CALLS, so a [DEBUG] marker in a language with no removable
+# call form is still reported as held back instead of passing unseen.
 EXTENSIONS = {
     ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".vue", ".svelte",
     ".py", ".go", ".rs", ".rb", ".java", ".kt", ".kts", ".scala", ".swift",
     ".cs", ".php", ".c", ".cc", ".cpp", ".h", ".hpp", ".dart", ".ex", ".exs", ".lua",
 }
+# Languages whose line comment starts with "#" and that have no /* */ block comment.
 HASH_COMMENT = {".py", ".rb", ".ex", ".exs"}
+# Languages whose line comment starts with "--".
 DASH_COMMENT = {".lua"}
+# Dependency, build, cache, and VCS directories: generated output is rebuilt, never edited.
 SKIP_DIRS = {
     ".git", ".hg", ".svn", "node_modules", "vendor", "dist", "build", "out",
     "target", ".next", ".nuxt", ".svelte-kit", "__pycache__", ".venv", "venv",
@@ -41,6 +46,7 @@ SKIP_DIRS = {
 MAX_SPAN = 50  # 50: a log call longer than this is not a log call; hold it back for a person
 PREFIX = "[DEBUG]"
 NEAR_MISS = re.compile(r"\[\s*debug\s*\]", re.IGNORECASE)
+# The call forms SKILL.md Step 3 tells the agent to inject; only these are removed automatically.
 LOG_CALLS = {
     **dict.fromkeys((".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".vue", ".svelte"), r"console\.(?:log|debug|info|warn|error|trace)"),
     ".py": r"print",
@@ -252,10 +258,10 @@ def remove(found):
 
 
 def main(argv):
-    if not argv or argv[0] not in ("find", "remove") or len(argv) > 2:
+    if len(argv) != 2 or argv[0] not in ("find", "remove"):
         print(__doc__.strip().split("\n\n")[1], file=sys.stderr)
         return 2
-    root = argv[1] if len(argv) == 2 else "."
+    root = argv[1]
     if not os.path.isdir(root):
         print(f"not a directory: {root}", file=sys.stderr)
         return 2
