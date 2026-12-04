@@ -1,6 +1,6 @@
 # Git Helpers
 
-Git workflow skill for conventional commits, pull request creation, and pull request merging.
+Conventional commits, pull request creation, and pull request merging.
 
 ## What It Does
 
@@ -12,9 +12,11 @@ flowchart LR
 
 | Operation | Output |
 |-----------|--------|
-| Commit | Conventional commit message based on staged diff |
-| Create PR | Opened pull request with a visual summary, proportional changes, before-and-after evidence, and merge risk via GitHub MCP or `gh` CLI |
+| Commit | Conventional commit message based on the staged diff, subject-only unless one sentence earns a body |
+| Create PR | Opened pull request with a Summary and its smallest useful visual, plus Merge risk and a closing reference when they apply, via GitHub MCP or `gh` CLI |
 | Merge PR | Merged pull request via GitHub MCP or `gh` CLI, followed by cleanup with Git that deletes the merged branch locally and on the remote |
+
+Each operation runs on its own; chain them when you need more than one.
 
 ## Usage
 
@@ -45,7 +47,7 @@ The repository instruction file carries one `## Merge method` section.
 
 **Q: What base branch is used for pull requests?** A: The repo's default branch, with `main` as fallback. Name another base upfront to override it: "create PR against develop".
 
-**Q: Are all PR body sections required?** A: Summary is always present. Changes, Evidence, and Merge risk are proportional to the change.
+**Q: Are all PR body sections required?** A: Summary is always present. Merge risk appears only when the change cannot be rolled back cheaply, and `Closes #N` only when the tracker is GitHub.
 
 **Q: Can I use this without `gh` CLI?** A: Yes. The skill uses GitHub MCP, and `gh` only when GitHub MCP is not available.
 

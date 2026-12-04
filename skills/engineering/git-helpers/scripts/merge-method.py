@@ -1,17 +1,30 @@
 #!/usr/bin/env python3
-"""Record the repository's pull request merge rule in its instruction file."""
+"""Record the repository's pull request merge rule in its instruction file.
+
+Usage:
+  python3 merge-method.py squash | merge | rebase
+
+Run inside the repository. Writes one `## Merge method` section, holding one
+sentence, to AGENTS.md, CLAUDE.md, or .claude/CLAUDE.md, following a CLAUDE.md
+that imports AGENTS.md; a second run with the same method changes nothing.
+Prints the file it maintains.
+
+Exit 0 when the section holds the rule, 1 when the argument is invalid, the
+file resolves outside the repository, or the existing section is ambiguous;
+errors go to stderr and leave the file untouched.
+"""
 
 import subprocess
 import sys
 from pathlib import Path
 import re
 
-RULES = {
+RULES = {  # the one sentence the section holds for each merge method
     "squash": "Pull requests merge as a single squashed commit.",
     "merge": "Pull requests merge with a merge commit, preserving branch commits.",
     "rebase": "Pull requests merge by rebasing branch commits onto the base.",
 }
-HEADING = "Merge method"
+HEADING = "Merge method"  # the H2 title of the section this script owns
 
 
 def git(*args, allowed=(0,)):
