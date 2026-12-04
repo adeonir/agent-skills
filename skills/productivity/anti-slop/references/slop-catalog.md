@@ -27,7 +27,7 @@ Change every match, a single one as well as a cluster. A ban wins over the voice
 
 **Binary contrasts.** "This is not X. It's Y." / "The question isn't X, it's Y." / "It's not just X but Y." / "stops being X and starts being Y" / "doesn't mean X, but actually Y" / "is about X but not Y" / "Stop X. Start Y." / "Y rather than X". The ban applies when nobody in the draft or among its readers holds X. State Y directly and drop the negation. "The question isn't the model. It's the eval." becomes "The eval matters more than the model."
 
-**Stacked hedges.** "Could potentially," "might arguably," "in some cases it may." Keep at most one qualifier, and only when the uncertainty is real. "It could potentially be argued that the policy might affect outcomes" becomes "The policy may affect outcomes."
+**Stacked hedges.** "Could potentially," "might arguably," "in some cases it may." Keep at most one qualifier, such as "may", and only when the uncertainty is real. "It could potentially be argued that the policy might affect outcomes" becomes "The policy may affect outcomes."
 
 **Decorative formatting.** Decorative emoji in headings or body text, bold sprinkled mid-sentence for emphasis, bold on every proper noun or acronym, and headings in Title Case. Write headings in sentence case and keep the capitals of proper nouns.
 
@@ -35,7 +35,7 @@ Change every match, a single one as well as a cluster. A ban wins over the voice
 
 **Fake-profound kickers.** Cut the final "deep" line when it turns the point into a cute metaphor, aphorism, or mic-drop sentence. Do not rewrite it into a better metaphor. Do not preserve the rhythm. Delete it, then end on the clearest concrete sentence already in the draft. If the ending needs more closure, add a plain takeaway or next action.
 
-**Summary-recap endings.** "In conclusion," "Ultimately," "Overall," or a final paragraph that restates the piece. The same applies to the fixed close "Despite its…, X faces several challenges" followed by a generic outlook. The preceding text already gave the summary. End on the last concrete point, takeaway, or next action instead.
+**Summary-recap endings.** "In conclusion," "Ultimately," "Overall," or a final paragraph that restates the piece. The same applies to the fixed close "Despite its…, X faces several challenges" followed by a generic outlook. The preceding text already gave the summary. End on the last concrete point, a specific plan or fact, a takeaway, or a next action instead.
 
 ## Word and Phrase Cues
 
@@ -45,13 +45,13 @@ Cut a word or phrase only when it is empty, inflated, part of a pattern cluster,
 
 **Often-empty adverbs:** just, literally, honestly, simply, actually, truly, fundamentally, importantly, crucially, inherently, inevitably. Cut them when they add nothing. Keep them when they carry emphasis, uncertainty, contrast, or the writer's natural spoken rhythm.
 
-**Often-empty phrases:** it's worth noting, it's important to note, at the end of the day, when it comes to, at its core, in today's world, in the age of, in the world of, the reality is, the truth is, in terms of, with regard to, in order to, going forward, in this article, let's dive in. Cut them when they delay the point. Keep an occasional phrase when it is part of the writer's recognizable voice and the sentence still earns its place.
+**Often-empty phrases:** it's worth noting, it's important to note, at the end of the day, when it comes to, at its core, in today's world, in the age of, in the world of, the reality is, the truth is, in terms of, with regard to, in order to, going forward, in this article, let's dive in. Cut them when they delay the point; "in order to" becomes "to". Keep an occasional phrase when it is part of the writer's recognizable voice and the sentence still earns its place.
 
 **Lazy extremes:** every, always, never, everyone, everybody, nobody. They claim an authority the draft has not earned. Keep one when the draft can support it; otherwise name the specific case it stands for.
 
 **Business jargon:** navigate becomes handle or address; unpack becomes explain or examine; lean into becomes accept or embrace; landscape becomes situation or field; double down becomes commit or increase; deep dive becomes analysis; take a step back becomes reconsider; moving forward becomes next; circle back becomes return to or revisit; on the same page becomes aligned or agreed.
 
-**Stiff synonyms:** authored becomes wrote; relocated becomes moved; attempted becomes tried. Use the plain verb unless the formal one carries a real distinction.
+**Stiff synonyms:** authored becomes wrote; relocated becomes moved; attempted becomes tried; utilize and leverage become use. Use the plain verb unless the formal one carries a real distinction.
 
 **Abstract metaphor nouns:** substrate, wedge, vector, locus, vantage, nexus, primitive as a noun, bedrock, scaffolding as a metaphor, surface as a metaphor, paradigm, modality, gold-plating, ratchet as a metaphor, evacuate, endgame, north star, and flywheel. Replace them with the concrete mechanism, object, or action when they carry mood instead of meaning.
 
@@ -63,13 +63,15 @@ Change a match only when the context supports it.
 
 **Colon reveals.** A noun phrase, a colon, then a lowercase dramatic reveal: "The detail that makes it work: a separate agent grades it." "The best part: it learns." Rewrite as a plain sentence ("A separate agent does the grading, which is what makes it work"). The same applies to a colon that joins two clauses mid-sentence in place of a period, a comma, or "because": "We moved the job to a queue: the API timed out" becomes "We moved the job to a queue because the API timed out." Use colons for lists, labels, examples, and quotes, never for fake drama or as a connector. Prefer sentence case after a colon unless grammar, a proper noun, a title, or code requires otherwise.
 
-**Superficial analysis.** Cut trailing `-ing` clauses that pretend to explain meaning: "highlighting," "underscoring," "reflecting," "showcasing." "The launch adds file search, highlighting the team's commitment to better workflows" becomes "The launch adds file search, so users can find old drafts without leaving the editor."
+**Superficial analysis.** Cut trailing `-ing` clauses that pretend to explain meaning: "highlighting," "underscoring," "reflecting," "showcasing," "ensuring." "The launch adds file search, highlighting the team's commitment to better workflows" becomes "The launch adds file search, so users can find old drafts without leaving the editor."
 
 **Importance puffery.** "Stands as a testament," "marks a pivotal moment," "plays a vital role," "solidifies its position," "underscores its significance," and lists of coverage that signal importance without a fact: "featured in," "independent coverage," "trade publications," "active social media presence." State the fact and let the reader judge whether it matters. "The launch marks a pivotal moment for the company" becomes "The launch is the company's first paid product."
 
+**Portable sentence.** A sentence that could move unchanged to another person, company, country, or product is filler. Cut it, or replace it with a fact, example, mechanism, consequence, or judgment specific to this subject.
+
 **Interpretive metadiscourse.** Cut lines that step outside the subject to tell the reader what to notice, how much weight to give it, or how to interpret the prose: "That last part matters more than it sounds," "The key point is," "As you can see," "This distinction matters," and redundant "In other words." The same cut applies to lines that narrate the piece's own architecture: "The rest of this essay explains," "In this section, we'll," "As we'll see," "But that's another post," and lines about how the text was assembled: "compiled from," "anything unconfirmed is flagged rather than guessed." Keep a source credit the reader can follow. If the point is clear, delete the aside. Otherwise, replace it with support or facts already in the content.
 
-**Fake-strong verbs.** Prefer "is" and "has" when they are clearer. "The app serves as a centralized hub for sponsor management" becomes "The app tracks sponsors, drafts, due dates, and approvals in one place."
+**Fake-strong verbs.** Prefer "is" and "has" to "serves as," "stands as," "boasts," and "features" as a verb when they are clearer. "The app serves as a centralized hub for sponsor management" becomes "The app tracks sponsors, drafts, due dates, and approvals in one place."
 
 **Feeling instead of mechanism.** Phrases such as "creates a sense of," "offers a powerful way to," "helps unlock," and "feels like" name an impression instead of an action or result. Replace them with behavior, mechanism, number, or consequence when the source supports it. Keep a real subjective judgment in personal or editorial prose.
 
