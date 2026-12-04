@@ -1,6 +1,6 @@
 # Flow Model
 
-Vocabulary, wireflow notation, and structure rules for app flows. Loaded before flows are drafted, audited, or rewritten.
+The vocabulary, the wireflow notation, and the structure rules for app flows.
 
 ## Vocabulary
 
@@ -12,6 +12,7 @@ Vocabulary, wireflow notation, and structure rules for app flows. Loaded before 
 | Exit | Success screen or a return into a known screen. |
 | Dead end | A screen or state whose only outcome is none of the above. |
 | Connection | A named point where one flow hooks into another: the terminal node that hands off, and which flow receives it. |
+| Dead-end register | A flow's list of the states off its happy path, each with its exit, across five categories: error, cancel, timeout, empty state, denied. A category that does not apply is marked `n/a`. |
 
 ### Flow types
 
@@ -50,10 +51,10 @@ flowchart LR
 1. Happy path first — branch after it exists; otherwise error paths swallow the main path. In the diagram source, declare the happy path first as one sequence, then alternate paths, then errors and returns.
 2. One entry — either the trigger that starts the flow (notification, deep link) or the entry carried by the connect map.
 3. Every screen exits to success or to a known screen — no unrecovered dead end.
-4. Flows connect through named hand-offs — the terminal node of one names the flow that receives it (signup → onboarding, browse → product). A flow that ends elsewhere with no named receiver is a gap, not a shortcut.
+4. Flows connect through named hand-offs — the terminal node of one names the flow that receives it (signup → onboarding, browse → product). A flow that ends anywhere but its success exit with no named receiver is a gap, not a shortcut.
 5. Detail by priority — the 1–2 flows of highest value get full branch coverage; the rest get drafted happy-path only, and stay consistent with the same rules.
 6. Fix readability in the source — when a rendered diagram reads poorly, drop labels the notation does not require, merge repeated conditions into a diamond, and reorder declarations; never rely on placing labels by hand.
 
 ## Well-formed flow
 
-A draft is done when it has: a name, a goal ("complete checkout from the product screen"), an entry, wireflow labeled per the notation rules, dead ends enumerated across the register's categories (error, cancel, timeout, empty state, denied — each with its exit, or marked `n/a`), the business rules the flow enforces (or none), and the connections it starts from or hands to. Every step counts as exactly one screen.
+A draft is done when it has: a name, a goal ("complete checkout from the product screen"), an entry, wireflow labeled per the notation rules, a dead-end register covering every category when the flow is a priority flow, the business rules the flow enforces (or none), and the connections it starts from or hands to. Every step counts as exactly one screen.

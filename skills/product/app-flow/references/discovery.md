@@ -1,6 +1,6 @@
-# Discovery — Intake and Interview
+# Discovery
 
-Classify what the user brought and settle what flows need before drafting, auditing, or rewriting. Shared intake for all three jobs.
+The intake classes and the interview that settle what the flow work needs before drafting, auditing, or rewriting.
 
 ## Entry Detection
 

@@ -1,24 +1,24 @@
 # App Flow
 
-Plan, audit, and refine the user flows of a website, a mobile app, or any other product surface — one flow per task, kept in a committed artifact.
+Plan, audit, and refine app flows.
 
 ## What It Does
 
 ```mermaid
 flowchart TD
     IN["prose | product doc | codebase"]:::plain --> D[discovery]
-    D --> NEW[new · plan flows for a new product]
+    D --> PLAN[plan · map the flows of a product]
     D --> AUD[audit · findings, no edit]
-    D --> REF[refine · restructure one flow]
-    NEW --> FLOWS[docs/product/FLOWS.md]
+    D --> REF[refine · change one flow]
+    PLAN --> FLOWS[docs/product/FLOWS.md]
     REF --> FLOWS
     AUD --> REP[ranked findings report]
     classDef plain fill:transparent,stroke:transparent
 ```
 
-| Mode | Output |
-|------|--------|
-| New | `docs/product/FLOWS.md` — one wireflow per task, dead-end register, rules, connect map, priority order |
+| Job | Output |
+|-----|--------|
+| Plan | `docs/product/FLOWS.md` — one wireflow per task, dead-end register, rules, connect map, priority order |
 | Audit | Ranked findings in chat: dead ends, merged flows, broken hand-offs, notation defects — no file edited |
 | Refine | The named flow rewritten and written back, with before/after wireflows and a screen count |
 

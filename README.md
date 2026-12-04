@@ -44,7 +44,7 @@ npx skills add adeonir/agent-skills/<skill-name>
 
 | Skill | Description |
 | ----- | ----------- |
-| **[app-flow](skills/product/app-flow)** | Plan, audit, and refine user flows for a website or mobile app, one flow per task |
+| **[app-flow](skills/product/app-flow)** | Plan, audit, and refine app flows for a website, a mobile app, or another product surface, one flow per task |
 | **[brainstorm](skills/product/brainstorm)** | Structured idea exploration from a blank space or an existing plan, diverge to converge |
 | **[brief](skills/product/brief)** | Work brief for one work: background, objectives, audience, scope, constraints, and gaps |
 | **[copywriting](skills/product/copywriting)** | Copy for brand, product, and UX surfaces — write, extract, refresh, revoice, sync, plus critique and audit |
@@ -91,7 +91,6 @@ flowchart TD
     DW_P -.->|identity input| SB[design-md-builder]
     SB -.->|visual identity| CU[craft-ui]
     DW_P -.->|product requirements| AF[app-flow]
-    AF -.->|flow map| CU
     DW_P -.->|content input| CW[copywriting]
     CU -.->|mockup| CW
 
