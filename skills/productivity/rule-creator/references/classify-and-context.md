@@ -1,41 +1,41 @@
 # Classify and Context
 
-Gates that run before rendering a new rule. Classification decides whether the input deserves a rule at all, the context check whether the rule makes sense where it will land, and the destination decision picks the level, the home, and the scope.
+The gates a candidate rule passes before it is rendered: the classifier, the context check, and the destination decision.
 
 ## Contents
 
-- Classifier: decision table, refusal script
+- Classifier: decision table, refusal
 - Context check: resolving a memory file, checks in order
-- Destination decision: level, home, scope, glob shape
+- Destination decision: home, level, scope, glob shape
 
 ## Classifier
 
-The input must be **declarative** (a standing constraint Claude should follow). Anything else routes elsewhere.
+The input must be **declarative**: a standing constraint the agent follows. Anything else belongs elsewhere.
 
 ### Decision table
 
 | Pattern in the input | Verdict |
 |----------------------|---------|
-| Numbered steps, "first X then Y", explicit ordering, conditional branches | Procedural → recommend authoring a skill, exit |
-| Lifecycle trigger ("before commit", "on save", "after edit", "pre-push") | Hook territory → recommend a hook, exit |
-| Time-bound task ("today", "for this PR", "this one time") | One-off → refuse, suggest doing the work directly |
+| Numbered steps, "first X then Y", explicit ordering, conditional branches | Procedural → recommend authoring a skill |
+| Lifecycle trigger ("before commit", "on save", "after edit", "pre-push") | Hook territory → recommend a hook |
+| Time-bound task ("today", "for this PR", "this one time") | One-off → suggest doing the work directly |
 | Declarative convention ("always use X", "never Y", "X must Z", "prefer A over B") | Rule → proceed |
 
 When the input is ambiguous, ask one targeted question:
 
 > "Is this a standing convention or a one-off task?"
 
-### Refusal script
+### Refusal
 
-When the classifier rejects, output the verdict plainly and stop:
+When the classifier rejects, state the verdict and where the input belongs, then stop:
 
-> "This reads as a multi-step workflow. Rules describe standing constraints, not procedures. Recommend authoring a skill for this instead. Continue there?"
+> "This reads as a multi-step workflow. Rules describe standing constraints, not procedures; this belongs in a skill."
 
-Do not write a partial rule file when refusing, and do not invoke the recommended skill or hook workflow automatically — the user confirms and re-invokes.
+Write no partial rule file, and never start the skill or hook work yourself; the user decides and asks for it.
 
 ## Context check
 
-Rules live at two levels in two homes, and a rule in any of the four directories may already cover the input. Validate against all four, whichever directory the new rule targets.
+Rules live at two levels in two homes, and a rule in any of the four directories may already cover the input. Check against all four, whichever directory the new rule targets.
 
 | Level | Agents home | Claude home | Reaches |
 |-------|-------------|-------------|---------|
@@ -46,15 +46,15 @@ Project rules load after user rules and take priority. Claude Code loads only th
 
 ### Resolving a memory file
 
-A `CLAUDE.md` at either level may hold its content behind `@path` imports — a one-line `CLAUDE.md` importing `AGENTS.md` carries every line of that file. Resolve imports before reading or measuring: run `python3 <this-skill>/scripts/resolve_memory.py <memory-file>`, which follows each `@path` up to four hops, skips any `@path` inside a code span or fenced block, and maps each section to the file that holds it.
+A `CLAUDE.md` at either level may hold its content behind `@path` imports: a one-line `CLAUDE.md` importing `AGENTS.md` carries every line of that file. Resolve imports before reading: run `python3 <this-skill>/scripts/resolve_memory.py <memory-file>`, which follows each `@path` up to four hops, skips any `@path` inside a code span or fenced block, and maps each section to the file that holds it.
 
 ### Checks in order
 
-1. **Stack mismatch.** Project level only. Read `package.json`, `pyproject.toml`, `Cargo.toml`, `go.mod`, or equivalent to identify the stack; if the rule names a stack the project does not use, flag and ask whether to proceed. Skip at user level — a rule spanning every project is not bound to the current one's stack.
-2. **Duplicate topic.** Run `python3 <this-skill>/scripts/rules_index.py`; it lists all four rules directories recursively. Topic identity is the path relative to the rules directory, so `frontend/testing.md` and `backend/testing.md` are distinct topics. If a file matches the intended topic, read it: already covered → tell the user and exit; adjacent topic → propose appending an H2 section instead of a new file.
-3. **Contradiction.** Read the memory files at both levels with imports resolved — `AGENTS.md` / `CLAUDE.md` and `.claude/CLAUDE.md` in the project, `~/.claude/CLAUDE.md` at user level — plus the rules in the other directories. If the rule contradicts an instruction there, flag both passages and ask which wins. When the conflict crosses levels, name the winner: project.
+1. **Stack mismatch.** Project level only. Read `package.json`, `pyproject.toml`, `Cargo.toml`, `go.mod`, or the equivalent to identify the stack; when the rule names a stack the project does not use, flag it and ask whether to proceed. Skip at user level, because a rule spanning every project is not bound to the current one's stack.
+2. **Duplicate topic.** Match the intended topic against the rules index. Topic identity is the path relative to the rules directory, so `frontend/testing.md` and `backend/testing.md` are distinct topics. When a file matches, read it: already covered → tell the user and drop the candidate; adjacent topic → propose appending an H2 section instead of a new file.
+3. **Contradiction.** Read the memory files at both levels with imports resolved (`AGENTS.md`, `CLAUDE.md`, and `.claude/CLAUDE.md` in the project, `~/.claude/CLAUDE.md` at user level), plus the rules in the other directories. When the rule contradicts an instruction there, flag both passages and ask which wins. When the conflict crosses levels, name the winner: project.
 
-Flag findings as a short list and let the user decide. Do not silently override.
+Flag findings as a short list and let the user decide. Never override silently.
 
 ## Destination decision
 
@@ -66,13 +66,13 @@ Three independent axes.
 | Home | agents / claude | `.agents/rules/`, the neutral home, or `.claude/rules/`, the Claude mirror |
 | Scope | unconditional / path-scoped | absence or presence of `paths:` frontmatter |
 
-**user + path-scoped is unavailable.** Path-scoped user rules are not documented as supported and are reported to be ignored, so a path signal resolves the level to project. A user-level rule is always unconditional.
+**User + path-scoped is unavailable.** Path-scoped user rules are not documented as supported and are reported to be ignored, so a path signal resolves the level to project. A user-level rule is always unconditional.
 
 ### Home
 
-**Claude signals:** the rule is Claude-specific, or the user names `.claude`. **No signal → agents home**, the neutral home every agent reads; link it into the Claude mirror when Claude Code must load it too.
+**Claude signals:** the rule is Claude-specific, or the user names `.claude`. **No signal → agents home**, the neutral home every agent reads.
 
-An agents rule is always unconditional and carries no `paths:` block; a path signal still resolves the level to project. Claude Code reaches it through a link in the Claude mirror, so the create report names the link to add: `ln -s ../../.agents/rules/<topic>.md .claude/rules/<topic>.md`, never `ln -sf`. Never create the link unasked.
+An agents rule is always unconditional and carries no `paths:` block; a path signal still resolves the level to project. Claude Code reaches it through a link in the Claude mirror, so the report names the link to add: `ln -s ../../.agents/rules/<topic>.md .claude/rules/<topic>.md`. Never create the link unasked.
 
 ### Level
 
@@ -88,23 +88,23 @@ When the rule belongs to several projects but not all of them, neither level fit
 ln -s ~/shared-claude-rules/security.md .claude/rules/security.md
 ```
 
-Never `ln -sf` — the link must fail on an existing path rather than replace what is there. Only the current project is reachable, so report the same command for the user to run in the others rather than linking outside the working directory.
+Never use `ln -sf` for any link: the link must fail on an existing path rather than replace what is there. Only the current project is reachable, so the report carries the same command for the user to run in the others rather than linking outside the working directory.
 
-Symlinks in a rules directory are resolved and loaded normally, and a circular link is detected rather than followed. A linked rule has a blast radius wider than its directory: editing it writes through to every project linked to the same target.
+Symlinks in a rules directory are resolved and loaded normally, and a circular link is detected rather than followed. A linked rule has a blast radius wider than its directory: changing it writes through to every project linked to the same target.
 
 ### Scope
 
 **Path signals** (path-scoped):
 
-- File extension mentioned: `.ts`, `.tsx`, `.py`, `.go`, `.rs`, `.md`, `.sql`, etc.
-- Directory mentioned: `src/`, `tests/`, `app/api/`, etc.
-- Framework or library tied to a directory: "React components", "API handlers", "Django models", "Next.js pages"
-- Scope phrase: "when working with X", "in the API code", "for tests"
+- File extension mentioned: `.ts`, `.tsx`, `.py`, `.go`, `.rs`, `.md`, `.sql`, and so on.
+- Directory mentioned: `src/`, `tests/`, `app/api/`, and so on.
+- Framework or library tied to a directory: "React components", "API handlers", "Django models", "Next.js pages".
+- Scope phrase: "when working with X", "in the API code", "for tests".
 
 **Unconditional signals** (no `paths:` block):
 
-- Universal stylistic conventions: "indentation", "naming", "imports"
-- Cross-cutting concerns: "security", "logging", "error handling"
+- Universal stylistic conventions: "indentation", "naming", "imports".
+- Cross-cutting concerns: "security", "logging", "error handling".
 
 ### Glob shape
 
@@ -118,8 +118,8 @@ When path-scoped, infer the most specific glob from the signal:
 | "React components" | `src/components/**/*.tsx` |
 | "Python tests" | `tests/**/*.py` |
 
-Prefer brace expansion (`{ts,tsx}`) over multiple array entries when extensions share a parent. Each brace group multiplies the expanded pattern count, and a rule's whole `paths` list shares one budget of 1,000 expanded patterns — a pattern that would exceed it is used unexpanded, and its literal braces match nothing. Patterns without braces do not count against the budget.
+Prefer brace expansion (`{ts,tsx}`) over multiple array entries when extensions share a parent. Each brace group multiplies the expanded pattern count, and a rule's whole `paths` list shares one budget of 1,000 expanded patterns; a pattern that would exceed it is used unexpanded, and its literal braces match nothing. Patterns without braces do not count against the budget.
 
-Always validate the glob: forward slashes, standard glob syntax, no backslashes or shell-specific expansions. A `[` opens a bracket expression, so one that cannot be read as such matches nothing — escape a literal bracket as `\[`.
+Validate every glob: forward slashes, standard glob syntax, no backslashes or shell-specific expansions. A `[` opens a bracket expression, so one that cannot be read as such matches nothing; escape a literal bracket as `\[`.
 
-When the signal is ambiguous between two globs, ask once with both options. A clear scope signal is inferred without a question. Each question is a cost.
+When the signal is ambiguous between two globs, ask once with both options. Infer a clear scope signal without a question, because each question is a cost.

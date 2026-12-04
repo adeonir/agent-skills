@@ -64,7 +64,7 @@ npx skills add adeonir/agent-skills/<skill-name>
 | **[grill-me](skills/productivity/grill-me)** | Round-by-round interview of a plan until every decision is settled, then reports terms and decisions to record |
 | **[handoff](skills/productivity/handoff)** | Save and resume conversation state across sessions |
 | **[plain-spoken](skills/productivity/plain-spoken)** | STE-inspired technical prose with less jargon and preserved precision |
-| **[rule-creator](skills/productivity/rule-creator)** | Create and manage Claude Code rules in `.claude/rules/` |
+| **[rule-creator](skills/productivity/rule-creator)** | Write standing agent rules at project or user level |
 | **[session-retro](skills/productivity/session-retro)** | Propose changes to the agent's environment from what went wrong in a session |
 | **[skill-feedback](skills/productivity/skill-feedback)** | Report a skill's defects from the session where it ran, ready for the session that edits it |
 | **[skill-reliability](skills/productivity/skill-reliability)** | Score a skill's trigger precision and workflow risk, then propose verifiable fixes |

@@ -23,11 +23,11 @@ import os
 import re
 import sys
 
-H1 = re.compile(r"^#\s+\S")
-H2 = re.compile(r"^##\s+(.+?)\s*#*\s*$")
-IMPACT = re.compile(r"^\*\*Impact:\s*(HIGH|MEDIUM|LOW)\*\*\s*$")
+H1 = re.compile(r"^#\s+\S")  # a rule file carries no H1, so one is a template departure
+H2 = re.compile(r"^##\s+(.+?)\s*#*\s*$")  # each H2 is one rule title
+IMPACT = re.compile(r"^\*\*Impact:\s*(HIGH|MEDIUM|LOW)\*\*\s*$")  # the three Impact values the template allows
 FENCE = re.compile(r"^(`{3,}|~{3,})")  # 3: shortest code fence CommonMark accepts
-ITEM = re.compile(r"^\s*-\s*(.+?)\s*$")
+ITEM = re.compile(r"^\s*-\s*(.+?)\s*$")  # one entry of a block-style paths: list
 
 
 def unquote(value):
@@ -198,8 +198,8 @@ def scope(entry):
     return ", ".join(entry["paths"]) if entry["paths"] else "unconditional"
 
 
-FLAGS = {"--user": "user", "--project": "project", "--user-agents": "user_agents", "--project-agents": "project_agents"}
-USAGE = "Usage: rules_index.py [--user <dir>] [--project <dir>] [--user-agents <dir>] [--project-agents <dir>]"
+FLAGS = {"--user": "user", "--project": "project", "--user-agents": "user_agents", "--project-agents": "project_agents"}  # flag to the rules directory it overrides
+USAGE = "Usage: rules_index.py [--user <dir>] [--project <dir>] [--user-agents <dir>] [--project-agents <dir>]"  # appended to every argument error
 
 
 def main(argv):
@@ -215,7 +215,7 @@ def main(argv):
         if flag in FLAGS and args:
             dirs[FLAGS[flag]] = os.path.expanduser(args.pop(0))
         else:
-            print(f"unknown or incomplete argument {flag!r}. {USAGE}")
+            print(f"unknown or incomplete argument {flag!r}. {USAGE}", file=sys.stderr)
             return 2
 
     root = find_project_root(os.getcwd())

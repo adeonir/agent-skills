@@ -12,7 +12,7 @@ with its hop and line count, the resolved line count, each H2 and H3 with the
 file and line that hold it, and the notes: a missing import, an import cycle,
 and an import past the hop limit.
 
-Exit 0 when the file was resolved, 2 when it cannot be read.
+Exit 0 when the file was resolved, 2 when it cannot be read; errors go to stderr.
 """
 
 import os
@@ -21,9 +21,9 @@ import sys
 
 MAX_HOPS = 4  # 4: import depth Claude Code follows, per its memory documentation
 FENCE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")  # 3: shortest code fence CommonMark accepts
-CODE_SPAN = re.compile(r"(`+).*?\1")
-IMPORT = re.compile(r"(?:^|(?<=\s))@((?:\\ |[^\s\\])+)")
-HEADING = re.compile(r"^(##|###)\s+(.+?)\s*#*\s*$")
+CODE_SPAN = re.compile(r"(`+).*?\1")  # an inline code span, whose @path never loads
+IMPORT = re.compile(r"(?:^|(?<=\s))@((?:\\ |[^\s\\])+)")  # @path at a word start; "\ " keeps a space in the path
+HEADING = re.compile(r"^(##|###)\s+(.+?)\s*#*\s*$")  # H2 and H3, the levels a section split works on
 
 
 def read_lines(path):
@@ -91,11 +91,11 @@ def resolve(path, hop, chain, loaded, sections, notes, display):
 
 def main(argv):
     if len(argv) != 1:
-        print("expected one memory file. Usage: resolve_memory.py <memory-file>")
+        print("expected one memory file. Usage: resolve_memory.py <memory-file>", file=sys.stderr)
         return 2
     root = os.path.normpath(os.path.abspath(os.path.expanduser(argv[0])))
     if not os.path.isfile(root):
-        print(f"cannot read {argv[0]}: no such file.")
+        print(f"cannot read {argv[0]}: no such file.", file=sys.stderr)
         return 2
     base = os.path.dirname(root)
 
