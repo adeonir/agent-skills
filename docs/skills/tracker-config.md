@@ -6,15 +6,14 @@ Configure the project's issue tracker.
 
 ```mermaid
 flowchart TD
-    A[Request] --> C[Probe reachable channels]
-    C --> D[Select destination]
+    A[Request] --> D[Select destination]
     D --> E[Persist tracker.* in local git config]
     E --> F[Verify with show]
 ```
 
 | Job | Output |
 |-----|--------|
-| Configure | Reachable tracker and validated destination, stored as repository-local `tracker.*` settings |
+| Configure | Validated destination, stored as repository-local `tracker.*` settings |
 
 ## Usage
 
@@ -30,7 +29,7 @@ Repository-local Git settings under `tracker.*`: `kind`, then `team` and `projec
 
 ## Requirements
 
-Git and Python 3 for the bundled configuration script. Linear MCP is hard-required for Linear. For GitHub, GitHub MCP and the authenticated gh CLI are each optional, and at least one is required. Missing capabilities are reported; no tracker is required merely to inspect stored settings.
+Git and Python 3 for the bundled configuration script. Linear MCP is required to configure Linear; GitHub needs nothing beyond git. No tracker is required merely to inspect stored settings.
 
 ## FAQ
 

@@ -14,7 +14,7 @@ Use repository-local `git config` under `tracker.*` only. Do not store credentia
 | repository | GitHub `owner/name`; required for GitHub |
 | project-owner | GitHub project owner; required when project is set |
 
-Linear is reached through its MCP only. GitHub is reached through GitHub MCP, or the gh CLI when GitHub MCP is not available. Resolve each Linear team and project name to its ID before persistence. GitHub settings contain no team; omit project-owner when project is absent.
+Resolve each Linear team and project name to its ID before persistence. GitHub settings contain no team; omit project-owner when project is absent.
 
 ## Persistence commands
 
