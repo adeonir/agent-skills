@@ -38,7 +38,7 @@ npx skills add adeonir/agent-skills/<skill-name>
 | **[strip-comments](skills/engineering/strip-comments)** | Delete narrating and excusing comments and fix the code they were covering |
 | **[tdd](skills/engineering/tdd)** | Build a change test-first, with tests anchored to the spec, issue, or request at confirmed seams |
 | **[to-tasks](skills/engineering/to-tasks)** | Break a spec into tasks with their blocking tasks, as sub-issues of the spec issue |
-| **[tracker-config](skills/engineering/tracker-config)** | Configure tracker destinations and operate issues through Linear or GitHub |
+| **[tracker-config](skills/engineering/tracker-config)** | Configure the project's issue tracker, Linear or GitHub, in the repository's local git config |
 
 ### Product
 
