@@ -12,4 +12,4 @@ The checks for a skill's instructions, and the bar a rewrite meets.
 
 ## The rewrite
 
-Quote the line, name the check, and write the replacement in the skill's own voice. A rewrite that only adds emphasis does not count: it repeats the instruction louder. Report a no-op even when it changes no decision, because it costs tokens on every load.
+Quote the line, name the check, and write the replacement in the skill's own voice. A rewrite that only adds emphasis does not count: it repeats the instruction louder. A no-op has no replacement: record `Fix: delete`. Report a no-op even when it changes no decision, because it costs tokens on every load.

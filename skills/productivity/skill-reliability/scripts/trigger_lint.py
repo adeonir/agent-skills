@@ -126,12 +126,12 @@ def main():
     skill_md = skill_dir / "SKILL.md"
     if not skill_md.is_file():
         print(f"SKILL.md not found in {skill_dir}", file=sys.stderr)
-        return 1
+        return 2
     try:
         text = skill_md.read_text(encoding="utf-8", errors="replace")
     except OSError as error:
         print(f"cannot read {skill_md}: {error}", file=sys.stderr)
-        return 1
+        return 2
 
     name, description = parse_frontmatter(text)
     findings = []

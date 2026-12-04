@@ -17,9 +17,9 @@ flowchart LR
 
 | Phase | Output |
 |-------|--------|
-| Prose audit | Instructions that are no-ops, ambiguous, duplicated, over-specified, or missing a done condition, each with a rewrite |
-| Trigger reliability | Verdict (Clean / Leaky / Narrow) plus a description fix |
-| Map steps | Per-workflow step inventory with nature and baseline |
+| Prose audit | Instructions that are no-ops, ambiguous, duplicated, over-specified, or missing a done condition, each with a rewrite or a deletion |
+| Trigger reliability | Verdict (Clean / Leaky / Narrow), held-out pass rate, lint findings, and a description fix |
+| Map steps | Per-workflow step inventory, with nature and baseline on decisions only |
 | Assess compound risk | End-to-end product and tier per workflow and full chain |
 | Top variance points | Up to three decisions ranked by risk, each with failure mode, suggestion, and expected gain |
 | Verification plan | How to confirm each proposed fix worked |
@@ -35,7 +35,7 @@ check whether epic-tracker fires on the right requests
 
 ## Output
 
-A reliability analysis printed in the chat: the trigger verdict, the prose findings with their rewrites, per-workflow step tables with baselines, the compound product and tier, the top variance points with levers, a verification plan, and a summary that opens with the P(useful) line.
+A reliability analysis printed in the chat: the trigger verdict, held-out pass rate, and lint findings, the prose findings with their fixes, per-workflow step tables with baselines, the compound product and tier, the top variance points with levers, a verification plan, and a summary whose P(useful) line multiplies the pass rate by the workflow product.
 
 ## Requirements
 
@@ -45,6 +45,6 @@ A reliability analysis printed in the chat: the trigger verdict, the prose findi
 
 **Q: Does it run the skill or any evals?** A: No. The analysis is static — it reads the skill's files and reasons about them. Trigger reliability is judged by probing the description, not by executing it. That keeps it cheap and side-effect-free.
 
-**Q: Where do the percentages come from?** A: Each step nature has a heuristic baseline; the end-to-end number is their product. It is a transparent calculation over visible inputs, not a measured hit rate — the per-step baselines are always shown so the number stays auditable.
+**Q: Where do the percentages come from?** A: The trigger factor is the held-out probe pass rate, passed over total. Each step nature has a heuristic baseline, and the workflow number is their product. Both factors stay visible, so the end-to-end figure is a transparent calculation over visible inputs, not a measured hit rate.
 
 **Q: Will it change my skill?** A: Only with your confirmation. It proposes changes and can apply a description rewrite straight to the target on your OK; workflow fixes it implements on explicit request. Nothing is applied silently.
