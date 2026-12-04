@@ -47,7 +47,7 @@ The repository instruction file carries one `## Merge method` section.
 
 **Q: Are all PR body sections required?** A: Summary is always present. Changes, Evidence, and Merge risk are proportional to the change.
 
-**Q: Can I use this without `gh` CLI?** A: Yes. The skill uses the channel the project's AGENTS.md or CLAUDE.md records as primary, GitHub MCP or `gh`, and falls back to the other when it fails. With none recorded, it uses whichever is available.
+**Q: Can I use this without `gh` CLI?** A: Yes. The skill uses GitHub MCP, and `gh` only when GitHub MCP is not available.
 
 **Q: Does "merge pull request" run start to finish on its own?** A: Yes. It merges once the merge state is clean, with no confirmation, and deletes the merged branch. It stops and asks only when the merge state is not clean.
 
