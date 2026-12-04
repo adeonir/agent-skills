@@ -1,6 +1,6 @@
 # Memory File
 
-The source level, the section verdicts, and the cleanup checks for splitting an oversized `AGENTS.md` or `CLAUDE.md` into rule files.
+The destination each source sets, the section verdicts, and the cleanup checks for splitting an oversized `AGENTS.md` or `CLAUDE.md` into rule files.
 
 ## Source and Level
 

@@ -32,7 +32,7 @@ Resolve `<this-skill>` to the directory this `SKILL.md` was read from; if the ho
 1. **Identify the source.** Run `python3 <this-skill>/scripts/rules_index.py`. It prints the rules in the four rules directories, with notes on a topic present in several directories, a symlink and its target, a dangling link, and a file that departs from the template. The source is one of three:
    - **Statement:** the user states a convention.
    - **Existing rule:** the user names a rule to change. Match the name against the index as a filename, a topic, or a rule title. When several match, list them with their level and ask. When none matches, tell the user and stop. When the index marks the file as a symlink, name its target and state that the change writes through to every project linked to it. Read the file.
-   - **Memory file:** the user names an `AGENTS.md` or `CLAUDE.md` to split. Load [memory-file.md](references/memory-file.md) · the source level, the verdicts, and the cleanup checks. Run `python3 <this-skill>/scripts/resolve_memory.py <memory-file>`, then set the source file and the destination level as Source and Level in memory-file.md states.
+   - **Memory file:** the user names an `AGENTS.md` or `CLAUDE.md` to split. Load [memory-file.md](references/memory-file.md) · the destination each source sets, the verdicts, and the cleanup checks. Run `python3 <this-skill>/scripts/resolve_memory.py <memory-file>`, then set the source file and the destination directory as Source and Level in memory-file.md states.
 
    Done when the source is identified, and for an existing rule one file is read.
 

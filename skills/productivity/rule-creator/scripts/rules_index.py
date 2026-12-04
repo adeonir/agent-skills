@@ -267,7 +267,7 @@ def main(argv):
             notes.append(f"{name}: present in {', '.join(sorted(labels))}")
     for entry in entries:
         if entry["link"]:
-            notes.append(f"{entry['file']} ({label(entry)}): symlink to {entry['link']}; an edit writes through to every project linked to it")
+            notes.append(f"{entry['file']} ({label(entry)}): symlink to {entry['link']}; a change writes through to every project linked to it")
         for problem in entry["problems"]:
             notes.append(f"{entry['file']} ({label(entry)}): {problem}")
     if notes:
