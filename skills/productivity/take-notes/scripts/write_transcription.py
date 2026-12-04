@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
-"""Write a transcription note with its body read straight from the source file.
+"""Compose a transcription note with its body read straight from the source file.
 
 Usage:
-  python3 write_transcription.py --source <file> --meta <json-file> --note <note-path> [--append] [--vault <dir>]
-
-<note-path> is relative to the vault root. The vault is --vault, the only
-vault in Obsidian's obsidian.json, or the open one.
+  python3 write_transcription.py --source <file> --meta <json-file> --out <file>
+  python3 write_transcription.py --source <file> --existing <file> --out <file>
 
 The meta file is JSON:
   {"frontmatter": {"created": "...", "updated": "...",
@@ -13,23 +11,22 @@ The meta file is JSON:
    "title": "...", "observations": ["#category text"],
    "relations": ["[[Note]]"], "source_link": "https://..." or null}
 
-Without --append, creates the note and refuses to overwrite one that
-exists. With --append, inserts the source body at the end of the existing
-note's body, before its Observations; the meta file is then ignored. Exit 0
-when the note is written, 2 when an input is missing or the write is
-refused.
+With --meta, composes a new note. With --existing, the file holding the
+current note, inserts the source body at the end of that note's body, before
+its Observations. Either way the full note text goes to --out, which is the
+only file written; the vault is never touched. Exit 0 when --out is written,
+2 when an input is missing or unreadable. Every message for a non-zero exit
+goes to stderr.
 """
 
 import argparse
 import json
-import os
 import re
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from vault import default_vault  # noqa: E402
-
+# The heading that ends the verbatim body: the first section the note adds after it.
 BODY_END = re.compile(r"^## (?:Observations|Relations)\b")
+# The frontmatter key order the note shape sets; any other key follows in the meta file's order.
 FRONTMATTER_ORDER = ["created", "updated", "date", "context", "tags"]
 
 
@@ -76,57 +73,51 @@ def append(existing, body):
     return "\n".join(lines[:head] + ["", body.strip("\n"), ""] + lines[end:]) + "\n"
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Write a transcription note from its source file.")
-    parser.add_argument("--source", required=True)
-    parser.add_argument("--meta")
-    parser.add_argument("--note", required=True)
-    parser.add_argument("--append", action="store_true")
-    parser.add_argument("--vault")
-    args = parser.parse_args()
-    if not args.append and not args.meta:
-        parser.error("--meta is required unless --append")
+def read(path):
+    with open(path, encoding="utf-8") as handle:
+        return handle.read()
 
-    vault = default_vault(args.vault)
-    if vault is None:
-        print("cannot pick the vault from obsidian.json. Pass the vault directory with --vault.")
-        return 2
-    path = os.path.join(vault, args.note)
+
+def main():
+    parser = argparse.ArgumentParser(description="Compose a transcription note from its source file.")
+    parser.add_argument("--source", required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--meta")
+    mode.add_argument("--existing")
+    parser.add_argument("--out", required=True)
+    args = parser.parse_args()
+
     try:
-        with open(args.source, encoding="utf-8") as handle:
-            body = handle.read()
-        meta = None
-        if args.meta:
-            with open(args.meta, encoding="utf-8") as handle:
-                meta = json.load(handle)
+        body = read(args.source)
+        meta = json.loads(read(args.meta)) if args.meta else None
+        existing = read(args.existing) if args.existing else None
     except (OSError, ValueError) as error:
-        print(f"cannot read an input: {error}. Fix the file and run again.")
+        print(f"cannot read an input: {error}. Fix the file and run again.", file=sys.stderr)
         return 2
     if not body.strip():
-        print(f"{args.source} is empty. Write the transcription to it first.")
+        print(f"{args.source} is empty. Write the transcription to it first.", file=sys.stderr)
         return 2
 
-    if args.append:
-        if not os.path.isfile(path):
-            print(f"{args.note} does not exist. Run without --append to create it.")
+    if existing is not None:
+        if not existing.startswith("---"):
+            print(f"{args.existing} does not start with the note's frontmatter. Read the note again.", file=sys.stderr)
             return 2
-        with open(path, encoding="utf-8") as handle:
-            content = append(handle.read(), body)
+        content = append(existing, body)
     else:
-        if os.path.exists(path):
-            print(f"{args.note} already exists. Choose another name, or pass --append.")
-            return 2
         try:
             content = compose(meta, body)
         except (KeyError, TypeError) as error:
-            print(f"meta file is missing {error}. Add it and run again.")
+            print(f"meta file is missing {error}. Add it and run again.", file=sys.stderr)
             return 2
 
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write(content)
+    try:
+        with open(args.out, "w", encoding="utf-8") as handle:
+            handle.write(content)
+    except OSError as error:
+        print(f"cannot write {args.out}: {error.strerror}. Pass a writable path.", file=sys.stderr)
+        return 2
 
-    print(f"written: {args.note}")
+    print(f"composed: {args.out}")
     return 0
 
 

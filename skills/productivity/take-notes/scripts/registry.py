@@ -2,12 +2,12 @@
 """Look up or add the project entry for the current repo in the registry.
 
 Usage:
-  python3 registry.py lookup
-  python3 registry.py add --name <name> --path <obsidian-path> --tags <a,b>
+  python3 registry.py --registry <path> lookup
+  python3 registry.py --registry <path> add --name <name> --path <obsidian-path> --tags <a,b>
 
-The registry is ~/.config/wrap-up/projects.yml. The repo root is the main
-worktree from `git worktree list --porcelain`, or the current directory
-outside a git repo.
+The registry is the YAML file at --registry; the script reads and writes no
+other file. The repo root is the main worktree from `git worktree list
+--porcelain`, or the current directory outside a git repo.
 
 lookup prints the entry as JSON and exits 0; exits 1 when the registry or
 the entry is missing, with a message naming which; exits 2 when the
@@ -16,6 +16,8 @@ registry cannot be read or parsed.
 add appends the entry and exits 0. When the entry already exists, it
 prints the existing entry and changes nothing. Exits 2 when the registry
 cannot be parsed or the write does not read back.
+
+The entry JSON goes to stdout; every message for a non-zero exit goes to stderr.
 """
 
 import argparse
@@ -25,10 +27,14 @@ import re
 import subprocess
 import sys
 
-REGISTRY = os.path.expanduser("~/.config/wrap-up/projects.yml")
+# Set from --registry in main; every read and write targets this file.
+REGISTRY = None
 
+# A `key: value` line, with the key plain or double-quoted (a repo root may need quotes).
 KEY_LINE = re.compile(r"^(\s*)(?:\"((?:[^\"\\]|\\.)*)\"|([^\s\"#][^:]*?))\s*:\s*(.*)$")
+# A `- item` line; the schema allows list items only under `tags`.
 ITEM_LINE = re.compile(r"^(\s*)-\s+(.*)$")
+# A value safe to write unquoted in YAML; anything else is written as a JSON string.
 PLAIN_SCALAR = re.compile(r"^[A-Za-z0-9_./~ +-]+$")
 
 
@@ -133,11 +139,11 @@ def cmd_lookup():
     root = repo_root()
     text = read_registry()
     if text is None:
-        print(f"no registry at {REGISTRY}. Run `registry.py add` to create it with this repo's entry.")
+        print(f"no registry at {REGISTRY}. Run `registry.py add` to create it with this repo's entry.", file=sys.stderr)
         return 1
     entry = parse(text).get(root)
     if entry is None:
-        print(f"no entry for {root} in {REGISTRY}. Ask for the entry, then run `registry.py add`.")
+        print(f"no entry for {root} in {REGISTRY}. Ask for the entry, then run `registry.py add`.", file=sys.stderr)
         return 1
     print(json.dumps({"root": root, **entry}))
     return 0
@@ -169,7 +175,9 @@ def cmd_add(args):
 
 
 def main():
+    global REGISTRY
     parser = argparse.ArgumentParser(description="Look up or add this repo's registry entry.")
+    parser.add_argument("--registry", required=True, help="path to the registry YAML file")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("lookup")
     add = sub.add_parser("add")
@@ -177,10 +185,11 @@ def main():
     add.add_argument("--path", required=True)
     add.add_argument("--tags", default="")
     args = parser.parse_args()
+    REGISTRY = os.path.expanduser(args.registry)
     try:
         return cmd_lookup() if args.command == "lookup" else cmd_add(args)
     except RegistryError as error:
-        print(f"registry error: {error}. Fix {REGISTRY} by hand, then run the command again.")
+        print(f"registry error: {error}. Fix {REGISTRY} by hand, then run the command again.", file=sys.stderr)
         return 2
 
 

@@ -1,10 +1,6 @@
-# Create Company Note
+# Company Tracking
 
-Track companies and roles during job application processes — applications, interviews, offers, decisions.
-
-## Load first
-
-Read [mapping.md](mapping.md) for the vault root — this note writes to a fixed top-level folder — and [note-conventions.md](note-conventions.md) for the filename, wikilink, and update rules.
+Creates or updates the note that tracks an application for a role at a company.
 
 ## Workflow
 
@@ -19,65 +15,33 @@ Progress:
 - [ ] Step 5: Report
 ```
 
-**Step 1. Gather.** Gather the company name, the role title, the advertised stack, the status (applied, screening, interview, offer, rejected), and how the application started (referral, cold apply, recruiter outreach). Done when each is known.
+1. **Gather.** Load [note-conventions.md](note-conventions.md) · the vault access and the filename, body, link, update, and report rules. Gather the company name, the role title, the advertised stack, the status (applied, screening, interview, offer, rejected), and how the application started (referral, cold apply, recruiter outreach). Done when each is known.
 
-**Step 2. Check for an existing note.** The note lives at `Companies/<Company Name>/<Role> — <Company Name>.md`, for example `Companies/Stripe/Senior Frontend Engineer — Stripe.md`.
+2. **Check for an existing note.** The note lives at `Companies/<Company Name>/<Role> — <Company Name>.md`, for example `Companies/Stripe/Senior Frontend Engineer — Stripe.md`. Search for it:
 
-```text
-obsidian vault="<vault>" search query="Senior Frontend Engineer Stripe" path="Companies/" format=json
-```
+   ```text
+   obsidian vault="<vault>" search query="<Role> <Company Name>" path="Companies/" format=json
+   ```
 
-When a note for the same role and company exists, ask whether to append a timeline entry or create a separate note, such as for a later re-application. Done when the path is free, or the user chose.
+   When a note for the same role and company exists, ask whether to add a Timeline row or create a separate note, such as for a later re-application. Done when the path is free, or the user chose.
 
-**Step 3. Compose.** For a new note, fill the template below. For an update, compose a Timeline row and any new observation. Done when a status change carries its Timeline row.
+3. **Compose.** For a new note, compose it in the form Output format states. For an update, compose the Timeline row and its observation. Check it against Rules. Done when every status change carries its Timeline row and its observation.
 
-**Step 4. Write.** Create a new note with the Create operation in note-conventions.md Vault Access. For an update, read the note, append the Timeline row with Patch; never overwrite the existing timeline. Done when the note is written.
+4. **Write.** Create a new note with Create. For an update, read the note, then Patch the Timeline row and the observation in. Done when the CLI prints `Created:` or `Overwrote:`.
 
-**Step 5. Report.** Report as note-conventions.md "Reporting the Note" states. Done when the report carries the path and what changed.
+5. **Report.** Report as Reporting the Note in note-conventions.md states. Done when the report carries the path and what changed.
 
-## Template
+## Output format
 
-ALWAYS use this exact template structure:
+The note opens with YAML frontmatter carrying `created` and `updated` as `YYYY-MM-DD`, `company`, `role`, `stack` as a list of technologies, and `tags`: `company`, `job-search`, then tags derived from the content. Then the heading `# <Role> — <Company Name>` and these parts in order, every part after the first written as a `## <title>` section. Decision is left out until the process ends.
 
-````markdown
----
-created: [YYYY-MM-DD]
-updated: [YYYY-MM-DD]
-company: [company-name]
-role: [role]
-stack:
-  - [technology]
-tags:
-  - company
-  - job-search
-  - [tags derived from the content]
----
-# [Role] — [Company Name]
+1. **Context paragraph:** what the company does, what the role involves, and why the opportunity is interesting — the product, team, tech, or scope that drew attention — enough that a later reader still sees the full picture.
+2. **Timeline:** a table with the columns `Date`, `Event`, and `Notes`, one row per event, starting with the application and how it started.
+3. **Decision:** why the application was accepted, declined, ghosted, or paused, with the reasoning, not just the outcome.
+4. **Observations:** `- #<category> <observation>` bullets, such as `#status` for the current status, `#impression` for an impression of the company or team, and `#lesson` for what the process taught.
+5. **Relations:** `- [[<note>]]` bullets, one per related note.
 
-[What the company does, what the role involves, and why this opportunity is interesting. Capture what attracted attention — the product, team, tech, or scope. Write enough context that revisiting the note months later still surfaces the full picture.]
+## Rules
 
-## Timeline
-
-| Date | Event | Notes |
-|------|-------|-------|
-| [date applied] | Applied | [how applied, referral?] |
-| [date] | [event] | [notes] |
-
-## Decision
-
-[Why accepted, declined, ghosted, or paused. Write the reasoning, not just the outcome.]
-
-## Observations
-
-- #status [current application status]
-- #impression [impression of the company or team]
-- #lesson [what was learned from the process]
-
-## Relations
-
-- [[Related Note]]
-````
-
-## Anti-Pattern: Status-Only Updates
-
-Pair every status change with a Timeline row and an observation.
+- Pair every status change with a Timeline row and an observation.
+- Never overwrite or reorder an existing Timeline row.

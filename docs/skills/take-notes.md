@@ -1,6 +1,6 @@
 # Take Notes
 
-Structured note creation for Obsidian.
+Obsidian notes for projects, challenges, brag docs, and transcriptions.
 
 ## What It Does
 
@@ -22,7 +22,7 @@ flowchart TD
 
 | Note Type | Output |
 |-----------|--------|
-| Project | Full project documentation (overview, goals, architecture) in `<obsidian.path>/<Project Name>/<Project Name> Overview.md` |
+| Project | Project overview (context, goals, learnings) in `<obsidian.path>/<Project Name> Overview.md` |
 | Challenge | Technical interview challenge (take-home, system design) in `Challenges/<Company>/<Type Topic>.md` |
 | Brag | Achievement tracking for performance reviews in `Brags/YYYY.md` or `Brags/YYYY Qn.md` |
 | Transcription | Meeting, 1:1, feedback session, lecture, or course in `Meetings/<Description>.md` or `Courses/<Description>.md` |
@@ -45,8 +45,7 @@ Notes are created in the Obsidian vault following this structure:
 ```text
 Vault/
 ├── <obsidian.path>/
-│   └── <Project Name>/
-│       └── <Project Name> Overview.md
+│   └── <Project Name> Overview.md
 ├── Challenges/
 ├── Brags/
 ├── Meetings/
@@ -56,8 +55,9 @@ Vault/
 
 ## Requirements
 
-- Obsidian desktop app with its built-in CLI (`obsidian`). When the app is closed, the skill asks whether to open it; on no, it uses the Obsidian MCP server, which is also the fallback when the CLI binary is missing. A plain file write into the vault is the last resort.
+- Obsidian desktop app with its built-in CLI (`obsidian`), with the app open. The skill writes every note through the CLI; when the app is closed it asks whether to open it, and without the CLI it stops.
 - Python 3, standard library only, for the bundled scripts
+- Git, to resolve the repository root for project notes
 - An Obsidian vault. On the first project note in a repo the skill creates the registry at `~/.config/wrap-up/projects.yml` when absent and asks for the project entry.
 
 ## FAQ
@@ -66,6 +66,6 @@ Vault/
 
 **Q: What if a note with the same name exists?** A: The skill detects duplicates via the vault search and asks whether to append, choose a new name, or cancel.
 
-**Q: Can the skill update existing notes?** A: Yes. Read + patch updates existing notes in place. Templates apply only to new note creation.
+**Q: Can the skill update existing notes?** A: Yes. Read + patch updates existing notes in place. The note shape applies only to new notes.
 
 **Q: How are wikilinks validated?** A: Before adding a wikilink, the skill verifies the target file exists. Orphan wikilinks (pointing to missing files) create empty files at the vault root and are avoided.

@@ -1,7 +1,7 @@
 ---
 name: take-notes
 description: "Obsidian note creation and updates for projects, interview challenges, achievements, transcriptions, and job applications. Use when recording a project overview, a technical challenge, a brag entry, a meeting or lecture transcription, or a company application. Not for session handoffs, end-of-session notes, or repository-wide project context."
-compatibility: Requires python3.
+compatibility: Requires python3, git, and the Obsidian CLI, with the Obsidian app open.
 ---
 
 # Take Notes
@@ -15,12 +15,3 @@ Create and manage structured Obsidian notes — project, challenge, brag, transc
 - **Brag entry** — record an achievement ("brag document", "achievement", "accomplishment") → [brag.md](references/brag.md) · the brag entry
 - **Transcription** — a meeting, lecture, or 1:1 ("transcription", "meeting notes", "lecture notes") → [transcription.md](references/transcription.md) · the transcribed note
 - **Company tracking** — track an application ("company note", "track interview", "job application") → [company.md](references/company.md) · the company note
-
-## Workflow
-
-```mermaid
-flowchart LR
-    resolve-vault --> select-type --> compose-note --> write --> report
-```
-
-Each note type has its own workflow. Use any type independently.

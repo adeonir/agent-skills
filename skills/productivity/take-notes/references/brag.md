@@ -1,10 +1,6 @@
-# Update Brag Document
+# Brag Entry
 
-Add achievements to a brag document for performance reviews and career growth.
-
-## Load first
-
-Read [mapping.md](mapping.md) for the vault root — this note writes to a fixed top-level folder — and [note-conventions.md](note-conventions.md) for the filename, wikilink, and update rules.
+Adds an achievement to the brag document for the current period.
 
 ## Workflow
 
@@ -19,65 +15,34 @@ Progress:
 - [ ] Step 5: Report
 ```
 
-**Step 1. Determine the period.** Search `Brags/` for the current year:
+1. **Determine the period.** Load [note-conventions.md](note-conventions.md) · the vault access and the filename, body, link, update, and report rules. Search `Brags/` for the current year:
 
-```text
-obsidian vault="<vault>" search query="YYYY" path="Brags/" format=json
-```
+   ```text
+   obsidian vault="<vault>" search query="YYYY" path="Brags/" format=json
+   ```
 
-When quarter files (`YYYY Qn.md`) exist, use the current quarter's file; otherwise use the year file (`YYYY.md`). Use a quarter file for a new year only when the user asks for one. Done when the target filename is known and whether it exists.
+   When quarter files (`YYYY Qn.md`) exist, use the current quarter's file; otherwise use the year file (`YYYY.md`). Use a quarter file for a new year only when the user asks for one. Done when the target filename is known and whether it exists.
 
-**Step 2. Gather.** Gather what was accomplished, the context (project, team, situation), the result with a metric, and the category: Impact (business results, user metrics), Technical (architecture, performance, reliability), or Growth (learning, mentoring, new skills, feedback received). Done when each of the four is known.
+2. **Gather.** Gather what was accomplished, the context (project, team, situation), the result with a metric, and the category: Impact (business results, user metrics), Technical (architecture, performance, reliability), or Growth (learning, mentoring, new skills, feedback received). Done when each of the four is known.
 
-**Step 3. Compose.** For a new file, fill the template below. For an existing file, compose the entry for its category section. If the entry has neither a metric nor the proxy the anti-pattern below allows, return to Step 2. Done when the entry carries one of them.
+3. **Compose.** For a new file, compose the note in the form Output format states; for an existing file, compose the entry for its category section. Check it against Rules. If the entry carries neither a metric nor a stated proxy, return to Step 2. Done when the entry carries one of them.
 
-**Step 4. Write.** Create a new file with the Create operation in note-conventions.md Vault Access. For an existing file, read it, then patch the entry in: insert it before the heading after the entry's category (`## Technical` for Impact, `## Growth` for Technical, `## Observations` for Growth), followed by a blank line. Done when the note is written.
+4. **Write.** Create a new file with Create. For an existing file, read it, then Patch the entry in: insert it before the heading after the entry's category (`## Technical` for Impact, `## Growth` for Technical, `## Observations` for Growth), followed by a blank line. Done when the CLI prints `Created:` or `Overwrote:`.
 
-**Step 5. Report.** Report as note-conventions.md "Reporting the Note" states. Done when the report carries the path and the entry's summary.
+5. **Report.** Report as Reporting the Note in note-conventions.md states. Done when the report carries the path and the entry's summary.
 
-## Template
+## Output format
 
-ALWAYS use this exact template structure:
+The note opens with YAML frontmatter carrying `created` and `updated` as `YYYY-MM-DD`, and `tags`: `brag`, `career`, then tags derived from the content. Then the heading `# <YYYY or YYYY Qn>`, matching the filename, and these parts in order, every part after the first written as a `## <title>` section:
 
-````markdown
----
-created: [YYYY-MM-DD]
-updated: [YYYY-MM-DD]
-tags:
-  - brag
-  - career
-  - [tags derived from the content]
----
-# [YYYY or YYYY Qn, matching the filename]
+1. **Period paragraph:** what the period looked like — themes, milestones, shifts in focus — enough that a later reader can reconstruct what mattered and why these achievements stand out.
+2. **Impact:** one entry per achievement, as a bold bullet naming the achievement with its metric, then the indented sub-bullets `- Context:` with the situation and `- Result:` with the quantified outcome.
+3. **Technical:** bullets on technical achievements and architecture decisions.
+4. **Growth:** bullets on new skills, mentoring, and feedback received.
+5. **Observations:** `- #<category> <observation>` bullets, such as `#achievement`, `#growth`, and `#impact`.
+6. **Relations:** `- [[<note>]]` bullets, one per related note.
 
-[What this period looked like — themes, milestones, shifts in focus. Write enough context that future-you can reconstruct what mattered and why these achievements stand out.]
-
-## Impact
-
-- **[achievement with metrics]**
-  - Context: [situation]
-  - Result: [quantified outcome]
-
-## Technical
-
-- [technical achievements, architecture decisions]
-
-## Growth
-
-- [new skills, mentoring, feedback received]
-
-## Observations
-
-- #achievement [key accomplishment with metrics]
-- #growth [skill or area of development]
-- #impact [business or team impact]
-
-## Relations
-
-- [[Related Note]]
-````
-
-An entry in its final form:
+An Impact entry in its final form:
 
 ```markdown
 - **Reduced API latency by 40% through query optimization**
@@ -85,6 +50,6 @@ An entry in its final form:
   - Result: Improved user experience, reduced server costs by $2k/month
 ```
 
-## Anti-Pattern: Vague Impact Claims
+## Rules
 
-Quantify with a metric, a percentage, or a time saved: "reduced p99 latency from 800ms to 220ms", never "improved performance". When data is unavailable, state the proxy ("estimated 30% fewer support tickets in the affected flow").
+- Quantify every entry with a metric, a percentage, or a time saved: "reduced p99 latency from 800ms to 220ms", never "improved performance". When data is unavailable, state the proxy: "estimated 30% fewer support tickets in the affected flow".
