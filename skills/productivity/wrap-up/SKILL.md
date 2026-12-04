@@ -1,7 +1,7 @@
 ---
 name: wrap-up
 description: "End-of-session persistence of the session's work to Obsidian as a session note per project and the daily note. Use when closing a work session and recording what it changed. Not for mid-session checkpoints, conversation handoffs, standalone project or meeting notes, or repository-wide project context."
-compatibility: Requires python3, git, and Obsidian, reached through its CLI with the app open, or through the Obsidian MCP server.
+compatibility: Requires python3, git, and the Obsidian CLI, with the Obsidian app open.
 disable-model-invocation: true
 ---
 
@@ -32,15 +32,15 @@ Resolve `<this-skill>` to the directory the `SKILL.md` was read from; if the hos
 
 2. **Load the handoff.** Load [handoff.md](references/handoff.md) · picking this session's blocks and the fields they carry, and work it over `.artifacts/HANDOFF.md`. Done when the fields of this session's blocks are in working context, or the handoff is known to be absent or unrelated.
 
-3. **Write the notes.** Load [notes.md](references/notes.md) · the vault channels, the links, and the write rules for each note. When `obsidian.path` is `--`, skip the session note and write only the daily note. Compose each note in full in the form Output format states, then check the draft line by line against Rules; rewrite or cut every line that fails, and check again. With no meaningful session content, keep the session note brief and still update the daily note. Write the session note through the Session Note section of notes.md, then the daily note through its Daily Note section. Done when each configured write returned success or a failure to report.
+3. **Write the notes.** Load [notes.md](references/notes.md) · the vault access, the links, and the write rules for each note. When `obsidian.path` is `--`, skip the session note and write only the daily note. Compose each note in full in the form Output format states, then check the draft line by line against Rules; rewrite or cut every line that fails, and check again. With no meaningful session content, keep the session note brief and still update the daily note. Write the session note through the Session Note section of notes.md, then the daily note through its Daily Note section. Done when each configured write returned success or a failure to report.
 
 4. **Remove the handoff blocks.** When every configured note write succeeded, run `python3 <this-skill>/scripts/drop_blocks.py .artifacts/HANDOFF.md "<heading>" ...` with the exact heading of each block Step 2 kept, without asking. The script leaves every other block unchanged and empties the file when no block remains. On exit `1` (a heading names no block) or `2` (the file cannot be read or written), report its message and leave the file as it is. When any configured write failed, leave the whole file for a retry. Done when this session's blocks are gone, or preserved for one of these reasons; when Step 2 kept no block, the step is skipped.
 
-5. **Collect past months.** List `Daily/` through the vault channel in notes.md and collect the `YYYY-MM-DD.md` files at its root whose month is earlier than the current month. Done when the list is collected, or none exist.
+5. **Collect past months.** List `Daily/` with List a folder in notes.md and collect the `YYYY-MM-DD.md` files at its root whose month is earlier than the current month. Done when the list is collected, or none exist.
 
 6. **Report.** Print the report in the form Output format states. When Step 5 collected notes, end with one question: move them into `Daily/YYYY-MM/`? Done when the report is printed, with the question when it applies.
 
-7. **Archive past months.** On yes, move each collected note into its `Daily/YYYY-MM/` folder with the Move command in notes.md, which needs the CLI; when the CLI is unavailable, report the paths and leave the notes at the root. If a move fails, report the path and continue with the rest. Report the count moved per folder. Done when each note is moved or reported; on no, or with nothing collected, the step is skipped.
+7. **Archive past months.** On yes, move each collected note into its `Daily/YYYY-MM/` folder with Move in notes.md. If a move fails, report the path and continue with the rest. Report the count moved per folder. Done when each note is moved or reported; on no, or with nothing collected, the step is skipped.
 
 ## Output format
 

@@ -1,6 +1,6 @@
 # Obsidian Notes
 
-The vault channels, the links, and the write rules for the session note and the daily note.
+The vault access, the links, and the write rules for the session note and the daily note.
 
 ## Contents
 
@@ -12,12 +12,11 @@ The vault channels, the links, and the write rules for the session note and the 
 
 ## Vault Access
 
-Every read or write goes through one channel, tried in this order. Open the Obsidian app only after the user agrees.
+Every read or write goes through the Obsidian CLI, which works only while the Obsidian app is open. Never write a note file directly.
 
-1. **CLI (default).** The CLI works only while the Obsidian app is open. When `command -v obsidian` finds it, run its commands. When a command fails because Obsidian is closed, ask the user whether to open it: on yes, run `open -a Obsidian` and retry; on no, use the MCP tools for the rest of the run. The CLI exits `0` even when a command fails, so read its output before counting a command as done.
-2. **MCP (fallback).** When the CLI binary is missing, or the user declined to open the app, use the Obsidian MCP tools (`Obsidian:read_note`, `Obsidian:write_note`, `Obsidian:patch_note`, and kin).
+When `command -v obsidian` finds nothing, stop and report that the CLI is missing. When a command fails because Obsidian is closed, ask the user whether to open it: on yes, run `open -a Obsidian` and retry; on no, stop and report it.
 
-When neither channel is available, stop and report it; never write a note file directly.
+The CLI exits `0` even when a command fails, so read its output before counting a command as done: Create prints `Created:` or `Overwrote:`.
 
 Every CLI command starts with `vault="<vault>"`, the vault's folder name.
 
@@ -30,9 +29,7 @@ Every CLI command starts with `vault="<vault>"`, the vault's folder name.
 | List a folder | `obsidian vault="<vault>" files folder="<folder>/"` |
 | Move | `obsidian vault="<vault>" move path="<path>" to="<dest>"` |
 
-`content=` turns every `\n` and `\t` into a newline and a tab, with no escape, and holds about 4 KB. When the note text holds a backslash or runs longer, write it with `Obsidian:write_note` instead of Create or Patch.
-
-Move a linked note only through the CLI, so Obsidian updates the links to it; without the CLI, report the path and skip.
+Move a note only with Move, so Obsidian updates the links to it.
 
 ## Links
 

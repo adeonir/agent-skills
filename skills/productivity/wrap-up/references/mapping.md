@@ -4,7 +4,7 @@ The registry schema and the note paths an entry resolves to.
 
 ## Vault
 
-Every note path is relative to the Obsidian vault root, whatever channel writes it. The registry lives outside the vault and holds no vault path.
+Every note path is relative to the Obsidian vault root. The registry lives outside the vault and holds no vault path.
 
 ## Schema
 

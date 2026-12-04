@@ -40,19 +40,14 @@ The skill runs only from the slash command; the model never starts it on its own
 
 ## Requirements
 
-| Dependency | Status | Without it |
-|------------|--------|------------|
-| Obsidian CLI (`obsidian`), with the app open | default | Obsidian MCP server, when the CLI binary is missing or you decline to open the app |
-| Obsidian MCP server | fallback | The run stops when neither channel is available |
-
-- The MCP server also writes a note whose text holds a backslash or runs past about 4 KB, which the CLI cannot carry
+- Obsidian desktop app with its built-in CLI (`obsidian`), with the app open. The skill writes every note through the CLI; without it, the run stops.
 - Python 3, standard library only, for the bundled scripts
 - Git, to resolve the repository root
 - An Obsidian vault. On first run in a repo the skill creates the registry at `~/.config/wrap-up/projects.yml` when absent and asks for the project entry.
 
 ## FAQ
 
-**Q: What happens if Obsidian is closed?** A: The skill asks whether to open it. On no, it writes both notes through the Obsidian MCP server.
+**Q: What happens if Obsidian is closed?** A: The skill asks whether to open it. On no, it stops without writing either note, and the handoff stays in place for a retry.
 
 **Q: Does it ask before removing the session's handoff blocks?** A: No. Cleanup removes the blocks this session worked on after every configured note write succeeds, and leaves the blocks of other topics in the file. If persistence fails, the handoff remains available for retry.
 
