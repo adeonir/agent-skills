@@ -18,6 +18,7 @@ Exit 0 on success, 1 when stdin holds no diff hunk.
 import re
 import sys
 
+# Hunk header; group 1 is the first post-image line of the hunk.
 HUNK = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@")
 
 

@@ -1,6 +1,6 @@
 # Common Review Rules
 
-Shared building blocks composed by both review modes: the line allowlist, the confidence rubric, what-not-to-report, the output template, the fix rules, the output channel, and the data trust boundary.
+The rules every review agent receives: the data trust boundary, the line allowlist, the confidence rubric, what not to report, and the finding format.
 
 ## Contents
 
@@ -9,10 +9,6 @@ Shared building blocks composed by both review modes: the line allowlist, the co
 - Confidence Scoring
 - What NOT to Report
 - Finding Format
-- Output Template
-- Fix Suggestions
-- Output Channel
-- Re-Review Status Table
 
 ## Data Trust Boundary
 
@@ -28,7 +24,7 @@ Every added line in `ANNOTATED_DIFF` carries its post-image line number as `[L<n
 
 ## Confidence Scoring
 
-Rate each finding 0-100 using the scale below: the score is how certain the finding holds for the code as written, and severity, not the score, carries its impact. Only findings scoring `>= 80` reach the report. **Where** the gate is applied depends on the mode — quick applies it at the findings agent (it has no separate judge); deep lets the finders surface candidates and applies the `>= 80` cut once, at the judge (a deep finder reports, it does not score).
+Rate each finding 0-100 using the scale below: the score is how certain the finding holds for the code as written, and severity, not the score, carries its impact. Only findings scoring `>= 80` reach the report. **Where** the gate is applied depends on the mode — quick applies it at the findings agent (it has no separate judge); deep lets the finders surface candidates and applies the `>= 80` cut once, at the judge (a deep finder reports, it does not score). When unsure, gather more context or re-read the diff instead of pushing a finding past the gate.
 
 | Score | Calibration | Examples |
 |-------|-------------|----------|
@@ -52,106 +48,12 @@ Rate each finding 0-100 using the scale below: the score is how certain the find
 
 ## Finding Format
 
-Finder agents return their findings as a flat markdown list — one item per finding — so the judge and consolidation can parse them without guessing. Each item uses the same shape as the report's `## Findings` items:
+Return findings as a flat markdown list under the heading `## Findings`, one item per finding. Each item opens with the line `- **[<severity>] [<file>:<line>]** <title>`, then these indented sub-items in order:
 
-- **[{severity}] [{file}:{line}]** Finding title
-  - why it is a problem
-  - suggested fix as a code block, when non-obvious
-  - confidence: {0-100}
+1. **Why:** one sub-item stating why it is a problem and how to fix it.
+2. **Suggested fix:** the corrected code as a fenced code block, only when the fix is not obvious.
+3. **Confidence:** the line `- confidence: <0-100>`. Every item ends with it, guideline violations and spec gaps included; the merge script reads it and removes it from the report. A deep finder leaves it out, and the judge's score fills it at assembly.
 
-Every item, including guideline violations and spec gaps, ends with the `confidence` line; the merge script reads it and removes it from the report.
+Guideline violations use the violation shape in `guidelines-audit.md`, and spec gaps the gap shape in `spec-review.md`. A `missing/partial` spec gap with no line leaves out `[<file>:<line>]`.
 
-Guideline findings instead use the violation shape (source / guideline / violation / fix) from `guidelines-audit.md`, and spec findings the gap shape (requirement / gap / fix) from `spec-review.md`.
-
-## Output Template
-
-ALWAYS use this exact structure. The same template serves both modes; there are no mode-specific fields.
-
-```markdown
-# Code Review: {branch-or-working-tree}
-
-Reviewed against `{base}` | {date}
-
-## Summary
-
-Plain-language walkthrough of what the change does, grouped by area or file.
-Two to five sentences — enough to orient a reviewer before the findings.
-
-## Findings
-
-Sorted by severity. Only findings with confidence >= 80.
-
-- **[{severity}] [{file}:{line}]** Finding title
-  - Why it is a problem and how to fix it
-  - Suggested fix (when non-obvious):
-
-    ```{lang}
-{corrected code}
-    ```
-
-## Guidelines Compliance
-
-- **[{severity}] [{file}:{line}]** Guideline violation
-  - **Source**: "{guideline file}"
-  - **Guideline**: "{exact quote}"
-  - **Violation**: what the code does wrong
-  - **Fix**: how to comply
-
-## Spec Compliance
-
-{omit the section when the spec agent was skipped}
-
-- **[{severity}] [{file}:{line}]** Spec gap title
-  - **Requirement**: "{exact quote from the spec}"
-  - **Gap**: missing/partial | incorrect | out of scope — what the diff does or lacks
-  - **Fix**: how to meet the requirement
-
-## Highlights
-
-- {at least one positive observation}
-
-## Files With No Findings
-
-{files that received no findings; omit the section if empty}
-
-## Totals
-
-X files | Y findings | Z guideline violations | W spec gaps
-{when no spec was found: replace `| W spec gaps` with `| Spec: none`}
-{optional, when a reviewing pass was skipped or errored: append `| Partial review (<N> of <M> agents)`}
-```
-
-Each compliance section stays apart from `## Findings` and is sorted on its own; never merge or rerank findings across sections. A `missing/partial` spec gap with no line drops the `[{file}:{line}]` part.
-
-`{severity}` is the level of concern — `critical`, `warning`, `suggestion`, or `nit` — set by impact (a serious security or data-loss issue is `critical` or `warning`, never downgraded because it is "just" a domain; a structural finding is `suggestion` or `nit`, never higher). A finding may carry an optional domain tag (`security`, `data-loss`, `performance`) as a title prefix, e.g. `Security: SQL injection in ...`; the tag labels the category and does not affect sort. `{file}` is the relative path; `{line}` is the post-image line carrying its `[L<n>]` marker. Never use a function or symbol name in place of `file:line`.
-
-Sort findings by severity in this order: `critical > warning > suggestion > nit`. Domain tags do not affect the order.
-
-Write every line as a present-tense fact about the code under review, never the review session behind it or the conversation around it ("as discussed", "as you asked", "the user confirmed"). The re-review status table is the one record of what changed since the previous review, and it carries no conversation either.
-
-## Fix Suggestions
-
-Every actionable finding may carry a suggested fix as a corrected code block (see the template). Suggesting is always safe — it is text.
-
-**Applying** a fix edits the working tree, so it is opt-in:
-
-- Never write to a code file without explicit confirmation in this turn.
-- The report itself, and `CODE_REVIEW.md`, are the only outputs written without a code-edit confirmation.
-
-After presenting the report, offer to apply the fixes. If the user agrees, apply only the confirmed fixes, then report what changed.
-
-## Output Channel
-
-- Default: print the report to the terminal (chat).
-- Save it to `CODE_REVIEW.md` only when the user asks for it.
-- The review runs before a pull request exists, so it never posts to a PR.
-
-## Re-Review Status Table
-
-On a re-review, output this table before the standard report:
-
-```markdown
-| Finding | Status | Notes |
-|---------|--------|-------|
-| {file:line} — {title} | fixed / persisting / regressed | {short detail} |
-```
+`<severity>` is the level of concern — `critical`, `warning`, `suggestion`, or `nit` — set by impact (a serious security or data-loss issue is `critical` or `warning`, never downgraded because it is "just" a domain; a structural finding is `suggestion` or `nit`, never higher). A finding may carry an optional domain tag (`security`, `data-loss`, `performance`) as a title prefix, e.g. `Security: SQL injection in ...`; the tag labels the category and does not affect the order. `<file>` is the relative path; `<line>` is the post-image line carrying its `[L<n>]` marker. Never use a function or symbol name in place of `file:line`.

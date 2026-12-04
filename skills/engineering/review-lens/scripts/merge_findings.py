@@ -16,26 +16,34 @@ plus a similar title (the highest severity wins), sorted by severity, and
 printed without the confidence line. After the sections, prints
 `COUNTS:` and one `DROPPED:` line per rejected item.
 
-Exit 0 on success, 1 when the diff file cannot be read or stdin holds no item.
+Exit 0 on success, including when no item survives or stdin holds none; 1 when
+the annotated diff or stdin cannot be read.
 """
 
 import difflib
 import re
 import sys
 
+# Report headings the agents write under, mapped to their COUNTS: keys.
 SECTIONS = {
     "Findings": "findings",
     "Guidelines Compliance": "guideline_violations",
     "Spec Compliance": "spec_gaps",
 }
+# Sort order from the severity levels in common.md: critical first, nit last.
 SEVERITY_RANK = {"critical": 0, "warning": 1, "suggestion": 2, "nit": 3}
 CONFIDENCE_GATE = 80  # 80: report gate from the confidence rubric; below it a finding is speculation
 TITLE_SIMILARITY = 0.8  # 0.8: ratio above which two titles on one line read as the same finding
 
+# Item header from the Finding Format: `- **[severity] [file:line]** title`, file:line optional.
 ITEM = re.compile(r"^- \*\*\[(\w+)\](?: \[([^\]]+):(\d+)\])?\*\* (.+)$")
+# The `- confidence: N` sub-line every item ends with.
 CONFIDENCE = re.compile(r"^\s*-\s*confidence:\s*(\d+)\s*$", re.IGNORECASE)
+# Post-image file header in the annotated diff.
 FILE_HEADER = re.compile(r"^\+\+\+ (?:b/)?(.+)$")
+# An added line rewritten by annotate_diff.py as `+[L<n>] code`.
 MARKER = re.compile(r"^\+\[L(\d+)\] ")
+# A section heading in the findings on stdin.
 HEADING = re.compile(r"^## (.+?)\s*$")
 
 
@@ -143,9 +151,6 @@ def main():
         items = parse_items(sys.stdin.readlines())
     except (OSError, UnicodeDecodeError) as error:
         print(f"Could not read the findings from stdin: {error}", file=sys.stderr)
-        return 1
-    if not items:
-        print("No finding item on stdin.", file=sys.stderr)
         return 1
 
     dropped, valid = [], []

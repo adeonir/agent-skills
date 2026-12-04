@@ -1,6 +1,7 @@
 ---
 name: review-lens
 description: "Code review in quick and deep modes, with confidence-scored findings and a check of the change against its spec or issue. Use for diff review, guideline audits, spec compliance review, re-reviewing fixes, or applying findings before a pull request. Not for markdown or prose review, manual acceptance testing, visual design review, or commit and branch mechanics."
+compatibility: Requires git and python3 3.9 or newer. Reads a referenced spec issue through GitHub MCP, gh, or Linear MCP; gh also serves the deep review's prior-PRs pass.
 allowed-tools: Bash(git:*) Bash(gh:*) Bash(find:*) Bash(python3:*) Read Write Edit Task
 ---
 
@@ -12,27 +13,48 @@ Review code in quick or deep mode, annotating the diff against hallucination and
 
 Start immediately when triggered; no confirmation needed to begin.
 
-Modes: **quick** is the default ("review", "check my diff"); **deep** when the user asks for depth or the change is risky or wide-reaching ("deep review", "full review"); **re-review** against the prior findings ("check fixes", "are the issues resolved").
+Copy this checklist and tick it off:
 
 ```text
 Progress:
-- [ ] Step 1: Load the shared rules
-- [ ] Step 2: Set up
-- [ ] Step 3: Locate the spec
-- [ ] Step 4: Run the mode
-- [ ] Step 5: Report
+- [ ] Step 1: Set up
+- [ ] Step 2: Locate the spec
+- [ ] Step 3: Run the mode. If the merge script exits 1, fix its input and run it again
+- [ ] Step 4: Report
+- [ ] Step 5: Apply the confirmed fixes
 ```
 
-**Step 1. Load the shared rules.** Load [common.md](references/common.md) · the output template and the finding rubric, [guidelines-audit.md](references/guidelines-audit.md) · the standards check, and [spec-review.md](references/spec-review.md) · the spec check. The modes hand these rules to their agents. Done when all three are loaded.
+Resolve `<this-skill>` to the directory the `SKILL.md` was read from; if the host does not expose that directory, stop and report an environment problem.
 
-**Step 2. Set up.** Run `git status --porcelain`. With uncommitted changes, the range is the working tree (`git diff HEAD`); otherwise it is the current branch against the base the user names, else `main` (`git diff <base>...HEAD`). Run `git diff <range> | python3 <this-skill>/scripts/annotate_diff.py | tee ${TMPDIR:-/tmp}/review-lens-annotated.diff`: its output above `CHANGED_FILES:` is `ANNOTATED_DIFF`, and the paths below it are `CHANGED_FILES`. With no changes, tell the user there is nothing to review and stop. With no base branch found, ask which branch to compare against. If the script exits 1, check the range and run it again. Done when `ANNOTATED_DIFF` and `CHANGED_FILES` are in hand.
+1. **Set up.** Run `git status --porcelain`. With uncommitted changes, the range is the working tree (`git diff HEAD`); otherwise it is the current branch against the base the user names, else `main` (`git diff <base>...HEAD`). With no base branch found, ask which branch to compare against. When the range has no changes, tell the user there is nothing to review and stop. Run `git diff <range> | python3 <this-skill>/scripts/annotate_diff.py | tee ${TMPDIR:-/tmp}/review-lens-annotated.diff`: its output above `CHANGED_FILES:` is `ANNOTATED_DIFF`, and the paths below it are `CHANGED_FILES`. Done when the script exits `0`; exit `1` means the range produced no hunk, so check the range and run it again.
 
-**Step 3. Locate the spec.** Follow the Locate the Spec section of `spec-review.md`. Done when the spec content is in hand or the totals line will show `Spec: none`.
+2. **Locate the spec.** Load [spec-review.md](references/spec-review.md) · the spec sources, the implementation notes, and the spec check, and work its Locate the Spec section. Done when the spec content is in hand, or the totals line will show `Spec: none`.
 
-**Step 4. Run the mode.** Default to quick and load [quick-review.md](references/quick-review.md) · the fast walkthrough and findings pass. Load [deep-review.md](references/deep-review.md) · the fan-out by material, at higher cost, only when the user asks for depth or the change is risky or wide-reaching. Run the mode through its Assemble section; on a re-review, constrain it with the mode's Re-Review section. Write every returned item under its `## Findings`, `## Guidelines Compliance`, or `## Spec Compliance` heading, each with its `- confidence: N` line, and pipe that text into `python3 <this-skill>/scripts/merge_findings.py ${TMPDIR:-/tmp}/review-lens-annotated.diff`. The script drops an item with an unknown severity, a missing or sub-80 confidence, or a line with no `[L<n>]` marker (a `missing/partial` spec gap has no line), dedups, and sorts each section by severity. If it exits 1, fix the input it names and run it again. Done when the script's sections and `COUNTS:` line are in hand.
+3. **Run the mode.** Load [common.md](references/common.md) · the trust boundary, the line allowlist, the confidence rubric, and the finding format, and [guidelines-audit.md](references/guidelines-audit.md) · the standards check. Every agent receives both, with `ANNOTATED_DIFF` and `CHANGED_FILES`. Then pick the mode:
 
-**Step 5. Report.** Render the `common.md` output template from the script's sections, taking the totals from its `COUNTS:` line. On a re-review, mark each prior finding `fixed`, `persisting`, or `regressed` and output the status table first. Print to the terminal, then offer to apply the suggested fixes under the Fix Suggestions rules. Done when the report is printed and the offer is made.
+   - **Quick** is the default ("review", "check my diff"): load [quick-review.md](references/quick-review.md) · the walkthrough and findings pass.
+   - **Deep** runs when the user asks for depth ("deep review", "full review") or the change is risky or wide-reaching: load [deep-review.md](references/deep-review.md) · the fan-out by material and the judge, at higher cost.
 
-## Anti-Pattern: Confidence Inflation
+   On a re-review ("check fixes", "are the issues resolved"), reload the prior findings from `CODE_REVIEW.md` or the chat, and constrain the mode to the previously flagged `file:line` set plus newly changed lines; the spec agent re-checks the requirements behind prior spec gaps, with or without a line. With no prior findings, run the mode in full.
 
-Reporting findings below 80 confidence buries real issues under noise. The rubric is calibrated: <80 means speculation or style preference the reviewer cannot show holds. When unsure, drop down — gather more context, re-read the diff — instead of pushing a low-confidence finding through.
+   Run the mode through its Assemble section. When an agent fails, continue with the rest and mark the review partial. Write every returned item under its `## Findings`, `## Guidelines Compliance`, or `## Spec Compliance` heading, each with its `- confidence: N` line, and pipe that text into `python3 <this-skill>/scripts/merge_findings.py ${TMPDIR:-/tmp}/review-lens-annotated.diff`. The script drops an item with an unknown severity, a missing or sub-80 confidence, or a line with no `[L<n>]` marker, dedups, and sorts each section by severity. Done when it exits `0` and its sections and `COUNTS:` line are in hand; exit `1` names the input it could not read, so fix it and run it again.
+
+4. **Report.** Render the report in the form Output format states, from the script's sections and its `COUNTS:` line, and print it to the chat. Save it to `CODE_REVIEW.md` only when the user asks. Never post it to a pull request; the review runs before one exists. Then offer to apply the suggested fixes. Done when the report is printed and the offer is made.
+
+5. **Apply the confirmed fixes.** Apply only the fixes the user explicitly confirms after the offer; never write to a code file without that confirmation. Then report what changed. Done when every confirmed fix is applied and reported; when the user declines, the step is skipped.
+
+## Output format
+
+On a re-review, the report opens with a status table with the columns `Finding`, `Status`, and `Notes`: one row per prior finding, with its `file:line` and title, its status `fixed`, `persisting`, or `regressed`, and a short detail. Then comes the title `# Code Review: <branch or working tree>` and the line `` Reviewed against `<base>` | <date> ``, followed by these sections, each written as `## <title>`, in this order. An optional section with nothing to show is left out.
+
+1. **Summary:** a plain-language walkthrough of what the change does, grouped by area or file, in two to five sentences; then every `Spec conflict:` line, every skipped binary file, every `Anomaly:` line, and the `No guideline files found.` line when the audit returned it.
+2. **Findings:** the script's `## Findings` items.
+3. **Guidelines Compliance:** the script's `## Guidelines Compliance` items.
+4. **Spec Compliance:** the script's `## Spec Compliance` items; left out when the spec agent was skipped.
+5. **Highlights:** at least one positive observation drawn from the change.
+6. **Files With No Findings:** the changed files that received no item; optional.
+7. **Totals:** the line `<X> files | <Y> findings | <Z> guideline violations | <W> spec gaps`, with the counts from `COUNTS:`. With no spec, `| Spec: none` replaces `| <W> spec gaps`. When a reviewing pass was skipped or failed, append `| Partial review (<N> of <M> agents)`.
+
+## Rules
+
+Write every line as a present-tense fact about the code under review, never the review session behind it or the conversation around it ("as discussed", "as you asked", "the user confirmed"). The status table is the one record of what changed since the previous review, and it carries no conversation either.
