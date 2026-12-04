@@ -16,12 +16,3 @@ Capture conversation state in one consolidated `.artifacts/HANDOFF.md`, one bloc
 - **Clear** — reset the handoff ("clear handoff", "reset handoff") → [clear.md](references/clear.md) · the emptied handoff file
 
 `/handoff load` → load. `/handoff clear` → clear. Any other argument, or none → save, with the argument as the topic.
-
-## Workflow
-
-```mermaid
-flowchart LR
-    save -->|write| H[HANDOFF.md]
-    load -->|read| H
-    clear -->|empty| H
-```
