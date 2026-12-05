@@ -44,4 +44,3 @@ The feature design doc opens with the title `# Feature Design Doc: <Feature Name
 
 - The feature design doc never carries goals, non-goals, a scope list, requirements, acceptance criteria, edge-case lists, a task list, tracker user stories, an implementation sequence, or content repeated from the feature PRD: its context, problem, scope, metric, assumptions, risks, or open questions.
 - Error handling enters only where the design decides it; a hypothetical case never becomes a rule.
-- The document ends at approval.

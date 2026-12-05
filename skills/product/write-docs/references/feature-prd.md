@@ -57,4 +57,3 @@ The feature PRD opens with the title `# Feature PRD: <Feature Name>` and the met
 - The feature PRD never carries positioning, roadmap, architecture, detailed technical contracts, implementation tasks, release plans, tracker user stories, or references to another skill.
 - The unit of planning is one feature.
 - A metric carries a target only when the user supplied one.
-- The document ends at approval.

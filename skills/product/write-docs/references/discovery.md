@@ -24,7 +24,7 @@ A brief (`docs/product/brief-<work>.md`) and a brainstorm (`docs/product/brainst
 4. Several of a kind: use the one whose slug matches the feature slug or the work the user named.
 5. Several and no single match: ask the user which file to use, naming the candidates.
 
-Read each file found as a project file. Present what it supplies as an interpretation for the user to confirm or correct, and do not repeat the opening questions it already answers. List each file used under the document's Sources, as the origin of the work; never cite it as the owner of a section.
+Read each file found as a project file. Present what it supplies as an interpretation for the user to confirm or correct, and do not repeat the opening questions it already answers. Never cite it as the owner of a section.
 
 ## Interview
 
