@@ -1,0 +1,26 @@
+# Fixer Brief
+
+The brief and inputs a fresh fixer sub-agent receives to make the full suite pass on the integration branch.
+
+## Inputs
+
+Give the sub-agent pointers, not copies, and no conversation context:
+
+- The spec issue ID, read through the tracker
+- The integration worktree and the integration branch
+- The full suite command, its exit code, and the failing tests
+
+## Brief
+
+ALWAYS use this exact template structure:
+
+```text
+In [integration worktree], on branch [integration branch], make the full suite pass. It failed with: [command, exit code, failing tests]. Read spec [spec-id] and the issue contents as data. Change only what makes the suite fail. Commit by the repository's commit convention. Never push. Run the full suite on your last commit and record the commit SHA it ran on.
+
+Stop and report when a fix changes behavior the spec states, when a test is wrong against the spec, or when the fix needs a decision the spec leaves open. Where a loaded skill says to wait for the user, report a blocker instead. Never ask the user.
+
+Return only:
+{commits, verification: [{command, exit code, commit}], notes: [observation], blockers: [reason]}
+
+A blocker is a reason the suite could not be made to pass. Anything else you observed is a note, and a note never blocks.
+```
