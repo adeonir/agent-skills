@@ -67,16 +67,18 @@ For scanned PDFs, use pdf2image with pytesseract.
 
 **Impact: MEDIUM**
 
-Skill content stays timeless: no absolute dates, no version pins, no "soon" language. Legacy content that must stay visible goes under a collapsed `<details>` block.
+Skill content stays timeless: no absolute dates, no "soon" language, and no version pins except on a package the skill executes. Run such a package (`npx`, `uvx`, `pip`) at a pinned version, because the latest published release runs code nobody reviewed on the consumer's machine. Legacy content that must stay visible goes under a collapsed `<details>` block.
 
 **Incorrect:**
 
 ```markdown
 As of January 2026, use the v2 endpoint (v3 ships next quarter).
+Run `npx -y example-cli@latest lint`.
 ```
 
 **Correct:**
 
 ```markdown
 Use the v2 endpoint: `api.example.com/v2/messages`.
+Run `npx -y example-cli@2.4.1 lint`.
 ```
