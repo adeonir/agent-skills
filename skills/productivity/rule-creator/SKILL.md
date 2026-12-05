@@ -2,7 +2,6 @@
 name: rule-creator
 description: "Writes standing rules at project or user level, from a stated convention, an existing rule to change, or the sections of an oversized memory file. Use when adding a coding convention or standing preference as a rule, changing an existing rule, or splitting an oversized AGENTS.md or CLAUDE.md into rule files. Not for linter rules, procedural workflows, lifecycle hooks, or one-off task instructions."
 compatibility: Requires python3.
-disable-model-invocation: true
 ---
 
 # Rule Creator
