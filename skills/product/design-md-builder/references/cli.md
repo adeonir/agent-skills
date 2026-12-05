@@ -4,19 +4,19 @@ Command contracts, result handling, and the validation states for the official D
 
 ## Invocation
 
-Use the registry-resolved package without installing it into the project:
+Every command in this skill is written `<invocation> <command>`. The invocation runs the registry-resolved package without installing it into the project:
 
 ```bash
-npx -y @google/design.md@latest <command>
+npx -y @google/design.md@0.4.0
 ```
 
-On PowerShell, use the dot-free executable alias:
+On PowerShell, the invocation is the dot-free executable alias:
 
 ```powershell
-npx -y -p @google/design.md designmd <command>
+npx -y -p @google/design.md@0.4.0 designmd
 ```
 
-If the project already provides the CLI, use its project command instead of adding a dependency.
+If the project already provides the CLI, its project command is the invocation instead of adding a dependency.
 
 ## Result rules
 

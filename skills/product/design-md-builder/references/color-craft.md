@@ -252,6 +252,6 @@ def contrast(fg, bg):
 # contrast("#23201B", "#FBFAF8") -> ~14.9:1
 ```
 
-The helper above takes hex, so convert first. For OKLCH→hex conversion, `culori` (npm) is reliable and available via `npx`. If no converter is at hand, verify the ramp by checking that computed luminance descends smoothly — an uneven luminance progression is the same defect as an uneven L curve.
+The helper above takes hex, so convert first. For OKLCH→hex conversion, import `formatHex` from `culori@4.0.2` in a `bun -e` script. If no converter is at hand, verify the ramp by checking that computed luminance descends smoothly — an uneven luminance progression is the same defect as an uneven L curve.
 
 Run the contrast check on every foreground/background pair you put in the components section *before* linting. It's faster than discovering them as warnings and it forces you to notice pairs you forgot to define.

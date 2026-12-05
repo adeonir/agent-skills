@@ -13,7 +13,7 @@ Compare two DESIGN.md files through the official CLI.
 4. **Compare.** Run:
 
    ```bash
-   npx -y @google/design.md@latest diff --format json <before> <after>
+   <invocation> diff --format json <before> <after>
    ```
 
 5. **Present the report.**

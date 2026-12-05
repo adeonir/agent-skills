@@ -23,13 +23,13 @@ Allow only:
 4. **Export.** Run the official CLI without a separate conversion layer:
 
    ```bash
-   npx -y @google/design.md@latest export DESIGN.md --format <format>
+   <invocation> export DESIGN.md --format <format>
    ```
 
    For `css-vars` with a named prefix:
 
    ```bash
-   npx -y @google/design.md@latest export DESIGN.md --format css-vars --prefix <prefix>
+   <invocation> export DESIGN.md --format css-vars --prefix <prefix>
    ```
 
 5. **Return the output.** Return stdout when the user requested output only. If the user expects a file and did not name its path, confirm the destination before writing. Never invent a committed export path.

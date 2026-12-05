@@ -8,7 +8,7 @@ What a gate run on the root `DESIGN.md` does, and what it is allowed to change.
 2. Run the official lint in parseable form:
 
    ```bash
-   npx -y @google/design.md@latest lint --format json DESIGN.md
+   <invocation> lint --format json DESIGN.md
    ```
 
 3. Parse `findings` and `summary`. Never infer the result from the exit code because warnings do not make the command fail.
