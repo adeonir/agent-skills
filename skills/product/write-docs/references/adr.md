@@ -1,65 +1,48 @@
-# ADR — Architecture Decision Record
+# ADR
 
-Record one architecture decision with its status, context, decision, consequences, and references.
-
-## Contents
-
-- Scope
-- When NOT to Write an ADR
-- Workflow
-- ADR Template
-- ADR Schema
-- Guidelines
-- Status Lifecycle
-- Anti-Pattern: Bundled Decisions
-- Anti-Pattern: Advocacy or Narrative as Context
-- Anti-Pattern: Planning or Scope in the Decision
-- Output
-
-## Scope
-
-Write one when a meaningful architecture decision has been made or needs an update that future engineers will need to understand: technology choice, integration pattern, data model shape, deprecation, or migration strategy. Keep one decision per ADR — status, context, decision, consequences, and references — and leave the system design in the Design Doc.
-
-If multiple decisions are still in play, keep them in the Design Doc until each decision is clear enough to record.
-
-When this record captures a Design Doc Stack choice, add the ADR ID to that stack item and link the ADR back to the Design Doc Stack section.
-
-## When NOT to Write an ADR
-
-- The decision is trivial
-- Multiple decisions are bundled — split into separate ADRs or step back to a Design Doc
-- The decision is still being explored
-- The decision is implementation detail, not architecture (variable naming, file layout, formatting)
+Creates or updates one architecture decision record under `docs/adr/`, with its status, context, decision, consequences, and references.
 
 ## Workflow
 
+Copy this checklist and tick it off:
+
 ```text
-context → validation → drafting → report
+Progress:
+- [ ] Step 1: Read the context
+- [ ] Step 2: Select the decision
+- [ ] Step 3: Discover
+- [ ] Step 4: Number
+- [ ] Step 5: Draft
+- [ ] Step 6: Write and reread
+- [ ] Step 7: Link the Design Doc
+- [ ] Step 8: Report
 ```
 
-### Phase 1: Context
+1. **Read the context.** Load [discovery.md](discovery.md) · the reading of project files, the interview, and the critical review. Read the existing ADRs under `docs/adr/`. When the user names an existing ADR, the run updates it: load [reconcile.md](reconcile.md) · what an update reads, changes, and keeps, read that ADR, and scope the requested change. Done when the existing ADRs are read and the run is named a create or an update.
 
-Load [discovery.md](discovery.md) for the shared interview method and critical review.
+2. **Select the decision.** On an update, the decision is the record's own; skip to Step 3. On a create, scan the sources below for decisions with no ADR:
 
-**Check Existing Context:**
+   | Source | Where decisions hide |
+   |--------|---------------------|
+   | `PROJECT.md`, when it exists | `## Decisions` entries not yet recorded as ADRs |
+   | `docs/product/design-doc.md` | `## Stack` items without an `ADR-NNN` |
+   | `docs/product/PRD.md` | Constraints, non-functional requirement rationale, research notes |
 
-Apply [discovery.md](discovery.md) `## Reading Project Files`, then read existing ADRs at `docs/adr/`. If the user identifies an existing ADR, read it and scope the requested update before discovery. Otherwise, use existing ADRs to exclude decisions already recorded. After the user selects a candidate, ask whether the new ADR supersedes an existing one.
+   Keep a candidate only when it is an architecture decision future engineers will need to understand — a technology choice, an integration pattern, a data model shape, a deprecation, or a migration strategy — and not trivial, still being explored, or implementation detail (naming, file layout, formatting). When the request names the decision, select it; otherwise list the candidates and ask which one this ADR records. A source holding several decisions yields one ADR per decision. Ask whether the new ADR supersedes an existing one. Done when one decision is selected and the superseded ADR, if any, is named.
 
-Scan project documents for decisions that might need their own ADR:
+3. **Discover.** Run the topic under `## Topic`. On an update, scope and validate the change per reconcile.md. Done when exactly one decision is named, the forces behind it are documented, the response is stated, and the material consequences are identified; missing information returns to the topic rather than being drafted around.
 
-| Source | Where decisions hide |
-|--------|---------------------|
-| `PROJECT.md` | `## Decisions` entries not yet recorded as ADRs |
-| `docs/product/design-doc.md` | `## Stack` items without an `ADR-NNN` (candidates for promotion) |
-| `docs/product/PRD.md` | Constraints, non-functional requirement rationale, research notes |
+4. **Number.** On a create, take the next ID after the highest file in `docs/adr/`, zero-padded to three digits (`001`, `002`, ...). The file name uses the bare ID and the slug (`001-use-postgres`); the title uses the prefix (`ADR-001`). An update keeps the record's number. Done when the ID and the slug are set.
 
-Read `PROJECT.md` only when it exists. Keep an entry as a candidate only when it meets the conditions under `## Scope` and none of `## When NOT to Write an ADR`.
+5. **Draft.** Load [quality.md](quality.md) · the metadata and link forms, the review checklist, and the reread. Write the ADR in the form Output format states, checked against Rules and the review checklist. A new ADR takes `Status: proposed`; an update keeps the status unless the requested change includes one. Done when every check passes; a failed check is fixed and run again.
 
-List the unrecorded candidate decisions and ask the user which one this ADR records. Multiple decisions in a single source mean multiple ADRs — one per decision, not one ADR summarizing all of them.
+6. **Write and reread.** Write `docs/adr/<NNN>-<slug>.md`, then reread it per quality.md. When the ADR supersedes another, set that ADR's `Status:` to `superseded by ADR-<NNN>` and its `Updated:` to the current date. Done when the reread passes and the superseded record names its replacement.
 
-**Discovery (1 topic):**
+7. **Link the Design Doc.** When the ADR records a choice in the Design Doc's `## Stack`, append ` (ADR-<NNN>)` to that stack item and set the Design Doc's `Updated:` to the current date. Done when the stack item carries the ID, or no stack item is involved.
 
-#### Topic: The Decision
+8. **Report.** Report the ADR's path, its ID, and the decision it records in one to three sentences — on an update, what the record now says differently — plus any TBD it carries and any other file the run changed. Never paste the record. Done when the report carries the path, the ID, and the summary.
+
+## Topic
 
 **Opening questions:**
 
@@ -75,87 +58,25 @@ List the unrecorded candidate decisions and ask the user which one this ADR reco
 - Consequences omit material costs → "What becomes harder or riskier because of this decision?"
 - Decision is vague → "Stated as a positive imperative, what will we do? 'We will X' or 'We will not X'."
 
-**Complete when:**
+## Output format
 
-- One decision is clearly named
-- Context forces are documented
-- Material consequences are identified
+The ADR opens with the title `# ADR-<NNN>: <the decision as an affirmative imperative>`, such as "Use Postgres as the primary database", and the metadata list with `- Status: <status>` as its first item, then these sections, each written as `## <title>` in this order. Alternatives Considered is removed when no real alternative was weighed. The ADR fits on one page.
 
-### Phase 2: Validation
+1. **Context:** the issue and the forces that motivate or constrain the decision, named in the first sentence and value-neutral.
+2. **Decision:** the response, in active voice as "We will ..." or "We will not ...", and nothing else.
+3. **Alternatives Considered:** one `- **<Alternative not selected>:** <the reason>` line per alternative.
+4. **Consequences:** what becomes easier or more difficult, and the risks or constraints the decision introduces, without forced positive, negative, and neutral subsections.
+5. **References:** related documents that exist: project documents, other ADRs, external documentation; the Design Doc's Stack section when the ADR records a stack choice; `PROJECT.md` when the decision came from it.
+6. **Sources:** the files and URLs the user supplied.
 
-Before drafting, confirm that the ADR records exactly one decision, Context explains the forces behind it, Decision states the response, and Consequences names the material outcomes. Resolve missing information in discovery rather than drafting around it.
+The status is one of `proposed` (drafted and awaiting review), `accepted` (approved and in effect), `deprecated` (no longer recommended, not replaced), or `superseded by ADR-<NNN>` (replaced by the linked ADR). `proposed` moves to `accepted`; `accepted` moves to `deprecated` or `superseded`.
 
-### Phase 3: Drafting
+## Rules
 
-Use the template below. Follow the document-wide `## Sources` and References patterns. When the decision came from `PROJECT.md`, add its path to the References list only, never to `## Sources`. Run the checks in [quality.md](quality.md) before writing, then write the ADR to `docs/adr/NNN-slug.md`, and reread it per [quality.md](quality.md) `## Reread`.
-
-For a new ADR, set `Status:` to `proposed`. For an existing ADR, preserve its status unless the requested change includes a status change, and set `Updated:` to the current date.
-
-**Numbering:** Scan `docs/adr/` for existing files. Next ADR takes the next ID, zero-padded to three digits (`001`, `002`, ...). Filename uses bare ID (`001-slug`); document title heading uses prefix (`ADR-001`).
-
-### Phase 4: Report
-
-Report the ADR's path, its ID, and the decision it records in one to three sentences — on an update, what the record now says differently — plus any TBD it still carries. Nothing from the ADR is pasted into the reply.
-
-## ADR Template
-
-For a new record, read `<this-skill>/assets/adr.template.md`, copy its exact structure, remove every comment, and replace every square-bracket slot. For an existing record, preserve all content outside the requested update and use the template only to check structure.
-
-## ADR Schema
-
-The `Status:` item in the list below the title holds the current state of the decision, from the existing record or the user's confirmation. 5 body sections matching the template, with Alternatives Considered optional:
-
-| Section | Content | Discovery Source |
-|---------|---------|-----------------|
-| Context | Issue and forces that motivate or constrain the decision | Opening and follow-up questions |
-| Decision | Proposed or agreed response | Opening and follow-up questions |
-| Alternatives Considered (optional) | Each option not selected and the reason | Follow-up questions |
-| Consequences | Material outcomes, risks, and constraints | Opening and follow-up questions |
-| References | Related project documents, ADRs, and external sources | All phases |
-
-## Guidelines
-
-- One decision per ADR — split or step back to a Design Doc if bundled
-- State the decision as a positive imperative ("We will...")
-- Write the title as the decision in the affirmative imperative ("Use Postgres as the primary database")
-- Keep the ADR to one page
-- Put each alternative not selected in Alternatives Considered with its reason, not in Context
-- Keep context value-neutral — facts that force the decision, not arguments for the outcome
-- Record the material consequences without forcing positive, negative, and neutral subsections
-- Link `ADR-NNN` to the replacement ADR when `Status:` marks a decision as superseded
-- When extracted from a Design Doc Stack item, the ADR's References section links back to the Design Doc Stack section anchor; the stack item is updated with this ADR's ID
-- Title and slug name the decision with the same words — the slug and the heading Title stay in sync, never divergent terms
-- Monitoring criteria, confirmation steps, and follow-up actions belong in the issue tracker, not in the ADR
-- External facts (vendor pricing, provider capabilities) are dated and kept verifiable — for example "rates valid as of [Month YYYY]"
-
-## Status Lifecycle
-
-```text
-proposed → accepted
-accepted → deprecated | superseded by ADR-NNN
-```
-
-- **proposed**: Drafted and awaiting review.
-- **accepted**: Approved and in effect.
-- **deprecated**: No longer recommended but not replaced.
-- **superseded by ADR-NNN**: Replaced by the linked ADR.
-
-Update an ADR when its record needs correction or clarification, and set `Updated:` to the current date. When the decision itself is replaced, create a new ADR and mark the prior ADR as superseded by the replacement.
-
-## Anti-Pattern: Bundled Decisions
-
-An ADR titled "API and Database Decisions" or "Q2 Architecture Choices" bundles unrelated decisions, making each one harder to reference, supersede, or reason about. One decision per ADR. If the draft has multiple "We will..." statements covering distinct concerns, split into separate ADRs.
-
-## Anti-Pattern: Advocacy or Narrative as Context
-
-Context states the forces that make the decision necessary — directly, in the first sentence, value-neutral. It fails when it argues for the chosen outcome or re-introduces the product instead of naming the issue and constraints. State the forces and stop.
-
-## Anti-Pattern: Planning or Scope in the Decision
-
-The Decision states the choice — nothing else. It does not carry rationale, implementation planning ("automated via CI, pipeline TBD"), or product scope (feature lists, tier/plan allocation). Rationale belongs in Context, planning belongs in the tracker or Design Doc, and product scope belongs in the PRD. If the Decision reads like a build plan or a requirements table, lift that content out and leave only the decision.
-
-## Output
-
-Save to: `docs/adr/<NNN>-<slug>.md`
-
-Create a new numbered ADR for a new decision.
+- One decision per ADR. A draft with several "We will..." statements on distinct concerns splits into several ADRs.
+- The title and the slug name the decision with the same words.
+- Context states the forces and stops: it never argues for the outcome, re-introduces the product, or lists the alternatives.
+- The Decision never carries rationale, implementation planning, or product scope: rationale belongs in Context, planning in the tracker or the Design Doc, scope in the PRD.
+- Monitoring criteria, confirmation steps, and follow-up actions belong in the issue tracker.
+- External facts such as vendor pricing or provider capabilities carry the date they were valid for and stay verifiable.
+- A replaced decision gets a new ADR; an existing ADR is updated only to correct or clarify its record.

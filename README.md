@@ -54,7 +54,7 @@ npx skills add adeonir/agent-skills/<skill-name>
 | **[epic-tracker](skills/product/epic-tracker)** | Epics, tasks, spikes, and bugs — tracked in Linear or GitHub |
 | **[research](skills/product/research)** | Sourced evidence on a product or code question: findings, implications, unknowns, and open questions |
 | **[storytelling](skills/product/storytelling)** | Story and experience direction for a site: thesis, tension, arc, pacing, and the role of interaction and movement |
-| **[write-docs](skills/product/write-docs)** | Structured docs: PRD and Design Doc for a project or a feature, plus ADR |
+| **[write-docs](skills/product/write-docs)** | Product and technical documents through guided discovery, from requirements to decisions |
 
 ### Productivity
 
@@ -144,10 +144,8 @@ spec-driven discovers gap (missing entity, orphan flow, NFR drift)
 ```
 .artifacts/
 ├── archive/
-│   ├── features/   # write-docs: feature PRD/design doc folders archived manually
 │   └── specs/      # spec-driven: specs archived manually
 ├── design/         # design-md-builder: tune session events · craft-ui: structure.yaml + wireframes/ + mockups/ + experiments/
-├── features/       # write-docs: feature PRD and design doc per feature
 ├── implement/      # implement: exploration notes and worktrees per spec
 ├── research/       # research: <topic>.md reports · spec-driven: research cache
 └── specs/          # spec-driven: per-feature artifacts and state
@@ -155,9 +153,9 @@ spec-driven discovers gap (missing entity, orphan flow, NFR drift)
 docs/
 ├── adr/            # write-docs: append-only decision log
 ├── design/         # design-md-builder: locked direction (moodboard.md) · craft-ui: chosen mockup · storytelling: storytelling.md
+├── features/       # write-docs: feature PRD and design doc per feature
 ├── intents/        # state-intents: <id>-<slug>.md per intent
-├── product/        # brief: brief-<work>.md · brainstorm: brainstorm-<work>.md · write-docs: project PRD · copywriting: copy.yaml · app-flow: FLOWS.md
-└── tech/           # write-docs: design-doc
+└── product/        # brief: brief-<work>.md · brainstorm: brainstorm-<work>.md · write-docs: project PRD and design-doc · copywriting: copy.yaml · app-flow: FLOWS.md
 
 DESIGN.md           # design-md-builder: visual identity tokens
 GLOSSARY.md         # domain-modeling: canonical domain terms

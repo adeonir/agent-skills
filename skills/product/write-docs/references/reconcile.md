@@ -1,23 +1,23 @@
-# Update an Existing Document
+# Reconcile
 
-Read an existing PRD, PRODUCT, or Design Doc and update only the requested parts.
+The rules for updating an existing document: what to read, what the update may change, and what it keeps.
 
-## Procedure
+## Read
 
-```text
-read → scope → validate changes → write → report
-```
+Read the existing document as a project file and identify the supported content it already holds. Never ask for that information again.
 
-1. **Read.** Apply `discovery.md` `## Reading Project Files`, then read the existing documents. Identify the supported content already present. Do not ask for this information again.
-2. **Set the scope.** Identify what the user wants to change and what the change directly affects. If the request is unclear, ask for the missing detail.
-3. **Validate the changes.** Apply `discovery.md` `## Critical Review` only to the planned changes. Ask what evidence supports the change. Report conflicts with unchanged sections, such as a metric that conflicts with the scope or a requirement that contradicts an out-of-scope item.
-4. **Write.** Preserve every section outside the scope. Use the matching template only to check the existing structure; never copy a template over unchanged content. In a PRD, never renumber or reuse an `FR-N` or `NFR-N` ID; a new requirement takes the next unused number. Write the document to its path.
-5. **Report.** Report the path and, in one to three sentences, which values the reconcile moved, with any open question or TBD left. The document stays out of the reply.
+## Scope
 
-## Reading the Sibling Artifact
+Identify what the user wants to change and what the change directly affects. Ask for the missing detail when the request is unclear.
 
-If either PRD or PRODUCT is absent, read the existing document for context only. Do not copy its prose. Keep requirements in the PRD. Keep audience relationship, refused aesthetics, and differentiation in PRODUCT. Use confirmed facts from the existing document to avoid repeated questions. This rule applies only to the PRD and PRODUCT pair.
+## Validate
 
-## Metadata List on Reconcile
+Apply the critical review only to the planned changes, and ask what evidence supports each one. Never replace a supported decision without evidence that its basis changed. Report a conflict between the change and an unchanged section, such as a metric that conflicts with the scope or a requirement that contradicts an Out of Scope item.
 
-Preserve the `Created:` item and the `## Sources` section. Set `Updated:` to the current date.
+## Keep
+
+Preserve every section outside the scope, the `Created:` item, and every `## Sources` entry; add a new source to the list. Set `Updated:` to the current date. Check the existing structure against the document's Output format, and never rewrite unchanged content to match it.
+
+## IDs
+
+Never renumber or reuse an `FR-N` or `NFR-N` ID. A new requirement takes the next unused number, even when numbers run out of order.

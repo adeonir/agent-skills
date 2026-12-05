@@ -1,43 +1,47 @@
-# Product — Strategic Positioning
+# PRODUCT
 
-Author the product's strategic positioning in `PRODUCT.md`: what the product is and what it stands for, as prose. Distinct from the PRD, which captures what the product does.
+Creates or updates `PRODUCT.md`, the product's strategic positioning: what the product is and what it stands for, as prose.
 
-## Load first
+## Workflow
 
-Read [discovery.md](discovery.md) — `## Discovery or Update by Document State` decides the branch below — and [quality.md](quality.md) before writing to disk.
+Copy this checklist and tick it off:
 
-If `PRODUCT.md` is absent, write it during discovery and use confirmed PRD facts when available. If it exists, update only the requested parts by following [reconcile.md](reconcile.md). A positioning change can update PRODUCT without changing the PRD.
+```text
+Progress:
+- [ ] Step 1: Check the disk
+- [ ] Step 2: Read the context
+- [ ] Step 3: Discover
+- [ ] Step 4: Draft
+- [ ] Step 5: Write and reread
+- [ ] Step 6: Report
+```
 
-## Scope
+1. **Check the disk.** Look for `PRODUCT.md` at the repository root. Absent, the run creates it; present, the run updates the requested parts. Done when the run is named a create or an update.
 
-`PRODUCT.md` is identity, not requirements. It carries the product's posture, audience relationship, personality, what it refuses to be, and the principles that drive design and copy — all as prose. The PRD remains the specification: it records what the product does, this records what it is.
+2. **Read the context.** Load [discovery.md](discovery.md) · the reading of project files, the upstream files, the interview, and the critical review. Read `docs/product/PRD.md` when it exists: its Problem and Audience supply the purpose and the users, as relationship and posture; carry none of its requirements into PRODUCT. Find the brief and the brainstorm, and read them through `## Upstream Files` below. On an update, load [reconcile.md](reconcile.md) · what an update reads, changes, and keeps, and read `PRODUCT.md`. Done when every file found is read and what it supplies is listed.
 
-Keep three boundaries clear.
+3. **Discover.** On a create, run the topics under `## Topics` for what the files read in Step 2 do not supply. On an update, scope and validate the change per reconcile.md. Done when the quality gate in discovery.md passes, or the change is scoped and validated.
 
-Distinction test: two products with an identical feature list must have different `PRODUCT.md` files. Content that survives the same feature list is positioning; content that does not is a requirement and belongs in the PRD.
+4. **Draft.** Load [quality.md](quality.md) · the metadata and link forms, the review checklist, and the reread. Write PRODUCT in the form Output format states, checked against Rules and the review checklist. Done when every check passes; a failed check is fixed and run again.
 
-Three boundary zones to keep clean — the PRD owns the other side of each:
+5. **Write and reread.** Write `PRODUCT.md`, then reread it per quality.md. Done when the reread passes.
 
-- **Audience** — here: who the product relates to and how (posture, the relationship). PRD: the user as a requirement (job to be done).
-- **The "nots"** — here: the aesthetics and postures the product refuses (anti-references). PRD: features ruled out of scope.
-- **The "why"** — here: differentiation and positioning. PRD: the problem and its evidence.
+6. **Report.** Report the path and, in one to three sentences, the register and identity PRODUCT now states — on an update, the part that moved — with any question left open. Never paste the document. Done when the report carries the path and the summary.
 
-## Discovery
+## Upstream Files
 
-Apply [discovery.md](discovery.md) `## Reading Project Files` before reading a PRD or upstream direction. PRODUCT uses one Positioning topic. When writing PRODUCT with a new PRD, use the Users and Market & Differentiation answers instead of asking the same questions again. When writing PRODUCT alone, use confirmed PRD facts as input.
-
-Apply [discovery.md](discovery.md) `## Finding Upstream Files` to find the brainstorm for an earlier direction and the brief for the work. PRODUCT does not depend on either file. When neither is found, run discovery. When either is found, confirm its claims instead of repeating its questions.
-
-| Earlier section | Supplies | Behavior |
+| Upstream section | Supplies | Behavior |
 |---|---|---|
 | Brief: Audience | Users — the relationship, not the job to be done | confirm |
 | Brief: References | Anti-references and Design Principles — what recurs across works, never the raw list | confirm |
 | Brainstorm: Context | Product Purpose — identity, not metrics | confirm |
 | Brainstorm: Alternatives Considered + Decision | Anti-references — differentiation and rejected styles | confirm |
 
-Use the rejected directions and the reason for rejecting the strongest option to write Anti-references. Ask about register, brand personality, design principles, and audience relationship when the upstream files do not contain them. Do not copy the list of rejected options or Revision History. Write positioning prose, not requirements.
+Use the rejected directions and the reason the strongest one lost to write Anti-references.
 
-### Topic: Positioning
+## Topics
+
+### Topic 1: Positioning
 
 **Opening questions:**
 
@@ -61,35 +65,42 @@ Use the rejected directions and the reason for rejecting the strongest option to
 - Personality has three adjectives and the tone they imply
 - At least one anti-reference and one design principle are captured
 
-## Content Source
+### Topic 2: Market & Differentiation
 
-Use discovery answers to write positioning prose. When updating `PRODUCT.md`, read it as a source and change only the requested parts. Each section maps to a discovery topic:
+**Opening questions:**
 
-| Section | Discovery Source |
-|---------|-----------------|
-| Register | Positioning topic (the dominant posture) |
-| Users | Topic 2: Users (as relationship/posture, not job to be done) |
-| Product Purpose | Topic 1: Problem + Positioning topic (identity, not metrics) |
-| Brand Personality | Positioning topic |
-| Anti-references | Positioning topic + Topic 3: Market & Differentiation |
-| Design Principles | Positioning topic |
+- How do people solve this today? (existing tools, workarounds, competitors)
+- What makes your approach different or better?
+- Why hasn't this been solved yet? (timing, technology, market gap)
 
-## Template
+**Ask follow-up when:**
 
-For a new document, read `<this-skill>/assets/product.template.md`, copy its exact structure, remove every comment, and replace every square-bracket slot. For an existing document, follow [reconcile.md](reconcile.md); use the template only to check structure and never copy it over unchanged content.
+- "Nothing like this exists" → "How do people cope today? Even manual workarounds count."
+- Crowded market → "With X, Y, Z already out there, why would someone switch to this?"
+- Weak differentiator → "If a competitor copied this feature tomorrow, what would you still have?"
+- Unaware of alternatives → name known alternatives and ask how the proposal compares
 
+**Complete when:**
 
-## Guidelines
+- Clear picture of how the problem is currently solved
+- Differentiator is articulated beyond feature comparison
 
-- Write every section as prose, not symbol lists. Later design work translates this positioning into its own terms.
-- State one default register. Let later design work handle exceptions for specific surfaces.
-- Keep identity here and requirements in the PRD — when a line could pass the distinction test either way, it is positioning.
-- Omit a section with no signal from discovery rather than writing TBD.
+## Output format
 
-## Output
+PRODUCT opens with the title `# Product: <Product Name>` and the metadata list, then these sections, each written as `## <title>` in this order and in prose, never as symbol lists. A section with no signal from discovery is removed rather than written as TBD.
 
-Write to `PRODUCT.md` directly, and reread it per [quality.md](quality.md) `## Reread`.
+1. **Register:** `brand` (the experience is the product: a landing page, a campaign) or `product` (the experience serves a task: an app, a dashboard, a tool), as one default value with the reason for it.
+2. **Users:** one paragraph on who the product is for and the relationship it wants with them — posture, not jobs to be done.
+3. **Product Purpose:** one paragraph on what the product is, what it stands for, and what sets it apart from how people solve the problem today — identity, not measurable targets.
+4. **Brand Personality:** one paragraph with three adjectives and the tone they imply.
+5. **Anti-references:** the aesthetics, clichés, and postures the product rejects.
+6. **Design Principles:** the handful of commitments that drive design and copy decisions.
+7. **Sources:** the files and URLs the user supplied, and the brief and brainstorm used.
 
-## Report
+## Rules
 
-Report the path and, in one to three sentences, the register and identity `PRODUCT.md` now states — or the part an update moved — with any question left open. Never reproduce the document in the reply.
+- PRODUCT never carries requirements, scope or feature lists, success metrics, user journeys, business rules, or accessibility targets — those belong to the PRD.
+- Two products with an identical feature list have different PRODUCT files: content that survives the same feature list is positioning; content that does not is a requirement and stays out. A line that passes the test either way is positioning.
+- The audience here is the relationship and posture, never the job to be done; the "nots" are the aesthetics and postures the product refuses, never features ruled out of scope; the "why" is differentiation, never the problem and its evidence.
+- State one default register, and leave exceptions for specific surfaces to later design work.
+- The list of rejected options and the Revision History from a brainstorm stay out.

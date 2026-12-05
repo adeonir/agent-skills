@@ -1,25 +1,60 @@
 # Feature PRD
 
-Create a focused product requirements document for one feature.
+Creates or updates `docs/features/<feature-slug>/prd.md`, the focused requirements of one feature.
 
 ## Workflow
 
+Copy this checklist and tick it off:
+
 ```text
-resolve location → check feature artifact
-├ upload requested → upload → report
-├ absent → focused discovery → validation → write
-└ present → requested update → write
+Progress:
+- [ ] Step 1: Check the disk
+- [ ] Step 2: Read the context
+- [ ] Step 3: Discover
+- [ ] Step 4: Validate
+- [ ] Step 5: Draft
+- [ ] Step 6: Write and reread
+- [ ] Step 7: Report
 ```
 
-1. Load [discovery.md](discovery.md) for the interview method and trust boundary, and [feature-document.md](feature-document.md) for update, source, and archive rules. When `git config --local --get tracker.kind` returns `linear`, also load [tracker-document.md](tracker-document.md) for a document that lives on a Linear issue.
-2. Resolve the feature slug. When `tracker-document.md` is loaded, resolve the location per its `## Resolve the Location`, and when the user asks to upload the document to an issue, run its `## Upload` and stop. Otherwise the location is the local path, and an upload request reports that no Linear tracker is configured. Read the existing document from its location when it exists: the `PRD: ` document on the issue, or `.artifacts/features/<feature-slug>/prd.md`. Apply [discovery.md](discovery.md) `## Finding Upstream Files`, matching on the feature slug; confirm what the brief and brainstorm found already state instead of asking it again. Read repository documents only for context, and treat their claims as claims to verify. Do not copy roadmap, release, task, or implementation language into this document.
-3. Run focused discovery, two or three opening questions per topic, for the objective the feature serves, the problem, the requirements with a priority (P0: the feature does not ship without it; P1: it improves the feature significantly and ships in this release, though a workaround exists; P2: a low-impact improvement, the first cut when time runs short) and from most to least important to the user within a priority, what the user sees when the feature fails, comes back empty, or hits a limit (as user-visible behavior, never the mechanism), what waits for a later release and what would bring it in, what stays out of scope and why, the metric when the feature has its own and how it is measured, and the assumptions, risks, and open questions. Keep the unit of planning to one feature. When the idea does not fit one feature, propose splitting it into several feature PRDs and write the first one the user picks.
-4. Validate the scope. Group the requirements under their priority subsection. Give each one an `FR-N` ID: a new requirement takes the next unused number, and an ID is never renumbered or reused, even when numbers run out of order. Mark unknowns as assumptions or open questions instead of inventing them. Add a metric target only when the user supplies one.
-5. Run the checks in [quality.md](quality.md) before writing. Read `<this-skill>/assets/feature-prd.template.md`, use its exact structure, remove every optional section or subsection that has no content, delete comments, and replace every remaining square-bracket slot.
-6. When the document lives on the issue, write it per [tracker-document.md](tracker-document.md) `## Edit on the Issue`, then reread it per [quality.md](quality.md) `## Reread`. Otherwise populate the `## Sources` section from supplied files or URLs and the brief and brainstorm used, or write `- None` when there are none. Write `.artifacts/features/<feature-slug>/prd.md`, then reread it per [quality.md](quality.md) `## Reread`.
-7. Identify content that should become durable project knowledge. Recommend promoting stable product context to the project PRD or Design Doc, general codebase knowledge to `PROJECT.md`, and permanent architectural decisions to an ADR. Do not update those documents automatically.
-8. **Report.** Report the path or the document URL with the requirement set the feature now carries, in one to three sentences — on an update, what the edit moved — and any question left open. The report never pastes the document. The paired-document order is controlled by the entrypoint.
+1. **Check the disk.** Name the feature in a short kebab-case slug and look for `docs/features/<feature-slug>/prd.md`. Absent, the run creates it; present, the run updates the requested parts. Done when the slug is set and the run is named a create or an update.
 
-## Boundaries
+2. **Read the context.** Load [discovery.md](discovery.md) · the reading of project files, the upstream files, the interview, and the critical review. Find the brief and the brainstorm, matching on the feature slug, and confirm what they state instead of asking it again. Read the project PRD and other repository documents only for context. On an update, load [reconcile.md](reconcile.md) · what an update reads, changes, and keeps, and read the feature PRD. Done when every file found is read and what it supplies is listed.
 
-The document ends at approval.
+3. **Discover.** On a create, run focused discovery, two or three opening questions per topic, for:
+   - the objective the feature serves and the problem;
+   - the requirements, each with a priority as Output format defines it and ordered from most to least important to the user within a priority;
+   - what the user sees when the feature fails, comes back empty, or hits a limit, as user-visible behavior, never the mechanism;
+   - what waits for a later release and what would bring it in, and what stays out of scope and why;
+   - the metric, when the feature has its own, and how it is measured;
+   - the assumptions, risks, and open questions.
+
+   A topic is complete when its answer is concrete enough to write the section it feeds. When the idea does not fit one feature, propose splitting it into several feature PRDs and continue with the one the user picks. On an update, scope and validate the change per reconcile.md. Done when the quality gate in discovery.md passes, or the change is scoped and validated.
+
+4. **Validate.** Group the requirements under their priority. Mark unknowns as assumptions or open questions instead of inventing them. Done when every requirement carries a priority and an order, every Later item what would bring it in, and every Out of Scope item its reason.
+
+5. **Draft.** Load [quality.md](quality.md) · the metadata and link forms, the review checklist, and the reread. Write the feature PRD in the form Output format states, checked against Rules and the review checklist. Done when every check passes; a failed check is fixed and run again.
+
+6. **Write and reread.** Write `docs/features/<feature-slug>/prd.md`, then reread it per quality.md. Done when the reread passes.
+
+7. **Report.** Report the path and, in one to three sentences, the requirement set the feature carries — on an update, what the edit moved — with any question left open. Name the content that should become durable project knowledge, as a recommendation: stable product context for the project PRD, permanent architectural decisions for an ADR; update none of those documents. Never paste the document. Done when the report carries the path, the summary, and the recommendations.
+
+## Output format
+
+The feature PRD opens with the title `# Feature PRD: <Feature Name>` and the metadata list, then these sections, each written as `## <title>` in this order. Metric, Assumptions & Risks, and Open Questions are optional and removed when they have nothing to record; a priority subsection is removed when it has no requirements, and Later when nothing waits for a later release.
+
+1. **Context:** the product objective this feature serves, in one or two sentences.
+2. **Problem:** the pain, who has it, the evidence behind it or an explicit hypothesis, and why it is worth solving now.
+3. **Scope:** the subsections `### P0` (the feature does not ship without it), `### P1` (a significant improvement that ships in this release, though a workaround exists), and `### P2` (a low-impact improvement, the first cut when time runs short), each holding `- FR-<N>: <requirement, as user-visible behavior>` lines from most to least important to the user; then `### Later` with `- <what waits> — <what would bring it in>` lines, and `### Out of Scope` with `- <what is left out> — <why it is out>` lines. A new feature PRD numbers its requirements from `FR-1`.
+4. **Metric:** `- <the metric> — <a target the user supplied, or TBD> — <how it is measured>`, when the feature has its own measurable impact.
+5. **Assumptions & Risks:** `- Assumption: <what is taken as true; if wrong, the plan changes>` and `- Risk: <what could invalidate the feature> — <mitigation>` lines.
+6. **Open Questions:** one `- [ ] <question with no safe default>` line per question.
+7. **References:** related documents that exist, such as the project PRD.
+8. **Sources:** the files and URLs the user supplied, and the brief and brainstorm used.
+
+## Rules
+
+- The feature PRD never carries positioning, roadmap, architecture, detailed technical contracts, implementation tasks, release plans, tracker user stories, or references to another skill.
+- The unit of planning is one feature.
+- A metric carries a target only when the user supplied one.
+- The document ends at approval.
