@@ -37,7 +37,7 @@ Resolve `<this-skill>` to the directory the `SKILL.md` was read from; if the hos
    git config --get git-helpers.merge-method
    ```
 
-   If a value is returned (`squash`, `merge`, or `rebase`), use it as `{method}` and go to the record command at the end of this step.
+   If a value is returned (`squash`, `merge`, or `rebase`), use it as `{method}` and go to the instruction-file command at the end of this step.
 
    If no value is set, infer from recent merges on base:
 
@@ -57,13 +57,13 @@ Resolve `<this-skill>` to the directory the `SKILL.md` was read from; if the hos
    git config --local git-helpers.merge-method {method}
    ```
 
-   Whatever path resolved `{method}`, record the rule:
+   Whatever path resolved `{method}`, do not write the instruction file yet: ask the user whether to add the rule there, naming the file it will change (`AGENTS.md`, `CLAUDE.md`, or `.claude/CLAUDE.md`, following a `CLAUDE.md` that imports `AGENTS.md`). Run this only on approval:
 
    ```bash
    python3 <this-skill>/scripts/merge-method.py {method}
    ```
 
-   The script maintains one `## Merge method` section in the repository's instruction file: one sentence, the merge rule itself. Re-running with the resolved method changes nothing. If the script exits non-zero, surface the error; the instruction file stays untouched on failure. Done when `{method}` is one of `squash`, `merge`, or `rebase`, and the script exited zero.
+   The script maintains one `## Merge method` section in the repository's instruction file: one sentence, the merge rule itself. Re-running with the resolved method changes nothing. If the script exits non-zero, surface the error; the instruction file stays untouched on failure. Done when `{method}` is one of `squash`, `merge`, or `rebase`, and either the script exited zero or the user declined the write.
 
 3. **Sync and verify.**
 
