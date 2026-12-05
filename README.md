@@ -134,8 +134,8 @@ For a feature, a common route is:
 ```
 spec-driven discovers gap (missing entity, orphan flow, NFR drift)
     --> records the gap in PROJECT.md ## Gotchas
-    --> user reruns write-docs with update mode
-    --> write-docs re-enters the responsible phase scoped to the gap
+    --> user asks write-docs to update the affected document
+    --> write-docs updates only the parts the gap touches
     --> spec-driven resumes with updated technical doc
 ```
 
