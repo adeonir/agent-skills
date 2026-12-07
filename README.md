@@ -46,7 +46,7 @@ npx skills add adeonir/agent-skills/<skill-name>
 | ----- | ----------- |
 | **[app-flow](skills/product/app-flow)** | Plan, audit, and refine app flows for a website, a mobile app, or another product surface, one flow per task |
 | **[brainstorm](skills/product/brainstorm)** | Structured idea exploration from a blank space or an existing plan, diverge to converge |
-| **[brief](skills/product/brief)** | Work brief for one work: background, objectives, audience, scope, constraints, and gaps |
+| **[brief](skills/product/brief)** | Brief from the available materials: background, objectives, audience, scope, constraints, and gaps |
 | **[copywriting](skills/product/copywriting)** | Copy for brand, product, and UX surfaces — write, extract, refresh, revoice, sync, plus critique and audit |
 | **[craft-ui](skills/product/craft-ui)** | Wireframe the arrangement, then mockup the visual direction, and deliver the chosen one |
 | **[design-md-builder](skills/product/design-md-builder)** | Visual identity — explore a direction, assess or evolve an existing one, and author its tokens |
@@ -155,7 +155,7 @@ docs/
 ├── design/         # design-md-builder: locked direction (moodboard.md) · craft-ui: chosen mockup · storytelling: storytelling.md
 ├── features/       # write-docs: feature PRD and design doc per feature
 ├── intents/        # state-intents: <id>-<slug>.md per intent
-└── product/        # brief: brief-<work>.md · brainstorm: brainstorm-<work>.md · write-docs: project PRD and design-doc · copywriting: copy.yaml · app-flow: FLOWS.md
+└── product/        # brief: brief-<slug>.md · brainstorm: brainstorm-<work>.md · write-docs: project PRD and design-doc · copywriting: copy.yaml · app-flow: FLOWS.md
 
 DESIGN.md           # design-md-builder: visual identity tokens
 GLOSSARY.md         # domain-modeling: canonical domain terms

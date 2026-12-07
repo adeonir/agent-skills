@@ -41,7 +41,7 @@ The brief supplies the work as agreed, in one or two sentences per section; the 
 | Objectives + Success Measures | Expected Outcome | confirm |
 | Audience | Topic 2 — user profiles | confirm; ask follow-ups for use cases |
 | Scope | Topic 3 — the deliverables to turn into requirements; Out of Scope | confirm; ask for priority and order |
-| Constraints | Assumptions & Risks | confirm; ask about each `unconfirmed` line |
+| Constraints | Assumptions & Risks | confirm |
 | Gaps | Open Questions | carry |
 
 The brainstorm supplies the chosen direction:
