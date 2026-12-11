@@ -4,10 +4,10 @@ The fast, default mode: a walkthrough agent and a findings agent run in parallel
 
 ## Fan Out by Role
 
-Dispatch every active agent in a single turn, one Task call each.
+Dispatch every active agent in a single turn, one fresh sub-agent each.
 
 - **Walkthrough (fast model):** produce the `## Summary` walkthrough — a plain-language description of what the change does, grouped by area or file — and the `## Highlights`, with at least one positive observation. No findings, just orientation.
-- **Findings (reasoning model):** a single generalist pass over `ANNOTATED_DIFF` covering every scope. Code findings (security, bugs, data-loss, performance, structure) are returned in the Finding Format of `common.md`; guideline violations follow `guidelines-audit.md`. Apply the confidence gate here, since quick has no separate judge, and attach a suggested fix where non-obvious. After listing findings, re-read the diff once and name every file left uncommented, stating why it is clean.
+- **Findings (reasoning model):** a single generalist pass over `ANNOTATED_DIFF` covering every scope. Code findings (security, bugs, data-loss, performance, structure) are returned in the Finding Format of `common.md`; guideline violations follow `guidelines-audit.md`. Apply the confidence gate here, and attach a suggested fix where non-obvious. After listing findings, re-read the diff once and name every file left uncommented, stating why it is clean.
 - **Spec (reasoning model), only when a spec was found:** also receives the spec content and the implementation notes. Compares the diff against the spec per `spec-review.md`, applies the confidence gate, and returns the `## Spec Compliance` block.
 
 ## Assemble

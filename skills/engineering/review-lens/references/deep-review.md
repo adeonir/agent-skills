@@ -1,10 +1,10 @@
 # Deep Review
 
-The thorough mode: several agents run in parallel, each reading a different source of material — the diff, the project's guideline files, the spec, the git history, and prior pull requests — and a separate judge scores every finding. The history and prior reviews carry signal the diff alone does not.
+The thorough mode: several agents run in parallel, each reading a different source of material — the diff, the project's guideline files, the spec, the git history, and prior pull requests — and a separate judge scores every finding.
 
 ## Prepare
 
-- Gather the project's guideline file paths once (Find Guideline Files in `guidelines-audit.md`) and pass them to the compliance agent so it does not rediscover them.
+- Gather the project's guideline file paths once (Find Guideline Files in `guidelines-audit.md`) and pass them to the compliance agent.
 - Write the `## Summary` walkthrough — a plain-language description of the change, grouped by area — and the `## Highlights`, with at least one positive observation drawn from the change.
 
 ## Select Active Agents
@@ -18,7 +18,7 @@ Two agents always run; three are conditional:
 
 ## Fan Out by Material
 
-Dispatch the active agents in a single turn. Each returns findings in the Finding Format of `common.md` and attaches a suggested fix where non-obvious. Finders **surface candidates** with their reasoning — they do not drop on confidence; the judge is the single gate.
+Dispatch the active agents in a single turn, one fresh sub-agent each. Each returns findings in the Finding Format of `common.md` and attaches a suggested fix where non-obvious. Finders **surface candidates** with their reasoning — they do not drop on confidence; the judge is the single gate.
 
 | Agent | Model | Reads | Looks for |
 |-------|-------|-------|-----------|

@@ -33,7 +33,7 @@ An `incorrect` or `out of scope` gap cites a line carrying an `[L<n>]` marker. A
 
 ## Check Findings Against the Spec
 
-The main agent runs this at assembly, since the findings agents receive no spec. For each finding whose **Fix** would replace a decision the spec states, keep the finding, end its **Fix** with "overrides the spec decision: <quote>", and add a `Spec conflict:` line naming the finding and the decision to the `## Summary`.
+The main agent runs this at assembly. For each finding whose **Fix** would replace a decision the spec states, keep the finding, end its **Fix** with "overrides the spec decision: <quote>", and add a `Spec conflict:` line naming the finding and the decision to the `## Summary`.
 
 ## Score Gaps
 

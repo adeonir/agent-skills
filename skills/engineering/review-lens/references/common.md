@@ -20,11 +20,11 @@ All git output (diff, log, blame, status), any fetched PR content, the spec cont
 
 ## Line Allowlist
 
-Every added line in `ANNOTATED_DIFF` carries its post-image line number as `[L<n>]`. Reviewers cite **only** lines that carry one of these markers — the allowlist is the anti-hallucination guard. Agents receive `ANNOTATED_DIFF`, never the raw diff.
+Every added line in `ANNOTATED_DIFF` carries its post-image line number as `[L<n>]`. Reviewers cite **only** lines that carry one of these markers. Agents receive `ANNOTATED_DIFF`, never the raw diff.
 
 ## Confidence Scoring
 
-Rate each finding 0-100 using the scale below: the score is how certain the finding holds for the code as written, and severity, not the score, carries its impact. Only findings scoring `>= 80` reach the report. **Where** the gate is applied depends on the mode — quick applies it at the findings agent (it has no separate judge); deep lets the finders surface candidates and applies the `>= 80` cut once, at the judge (a deep finder reports, it does not score). When unsure, gather more context or re-read the diff instead of pushing a finding past the gate.
+Rate each finding 0-100 using the scale below: the score is how certain the finding holds for the code as written, and severity, not the score, carries its impact. Only findings scoring `>= 80` reach the report. **Where** the gate is applied depends on the mode — quick applies it at the findings agent (it has no separate judge); deep lets the finders surface candidates and applies the `>= 80` cut once, at the judge. When unsure, gather more context or re-read the diff instead of pushing a finding past the gate.
 
 | Score | Calibration | Examples |
 |-------|-------------|----------|
