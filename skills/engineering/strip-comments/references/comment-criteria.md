@@ -23,6 +23,7 @@ Only these comments survive, besides the constraint comments under Claims of imp
 - `// prettier-ignore`, and a lint suppression whose rule is faulty, pedantic, or style-only.
 - A doc comment that defines a public API contract.
 - An issue or RFC link that explains a constraint the code cannot express.
+- A comment that is the only content of a `catch` or `finally` block, stating why execution continues.
 
 When a keep clause might apply and the doubt remains, delete the comment. A surprise in the project's own code is not a keep: delete the comment and flag the exact symbol `MUST KILL`, so a rename, extract, type, or redesign makes the behavior obvious without prose.
 
