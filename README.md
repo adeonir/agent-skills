@@ -30,7 +30,7 @@ npx skills add adeonir/agent-skills/<skill-name>
 | ----- | ----------- |
 | **[debug-tools](skills/engineering/debug-tools)** | Evidence-led debugging, from investigation to verified fix |
 | **[git-helpers](skills/engineering/git-helpers)** | Conventional commits, pull request creation, and pull request merging |
-| **[implement](skills/engineering/implement)** | Implement a spec with each task in a fresh sub-agent integrated on one branch, or one task or request on the current branch |
+| **[implement](skills/engineering/implement)** | Implement a spec with each task in a fresh sub-agent integrated on one branch, several standalone tasks in parallel on their own branches, or one task or request on the current branch |
 | **[review-lens](skills/engineering/review-lens)** | Confidence-scored code review in quick and deep modes, checked against the spec |
 | **[spec-driven](skills/engineering/spec-driven)** | Spec-driven feature development from spec to delivery, with acceptance-criteria traceability |
 | **[specify](skills/engineering/specify)** | Turn agreed context into a behavior and technical specification tracked as an issue |
@@ -146,7 +146,7 @@ spec-driven discovers gap (missing entity, orphan flow, NFR drift)
 ├── archive/
 │   └── specs/      # spec-driven: specs archived manually
 ├── design/         # design-md-builder: tune session events · craft-ui: structure.yaml + wireframes/ + mockups/ + experiments/
-├── implement/      # implement: exploration notes and worktrees per spec
+├── implement/      # implement: exploration notes and worktrees per spec or task
 ├── research/       # research: <topic>.md reports · spec-driven: research cache
 └── specs/          # spec-driven: per-feature artifacts and state
 
