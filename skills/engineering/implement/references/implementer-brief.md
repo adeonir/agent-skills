@@ -28,7 +28,7 @@ Before reporting, merge the current tip of [base branch] into your branch, resol
 Stop and report when the task contradicts its issue, the spec, or the code, when a test is wrong against the task or the spec, or when finishing it needs a decision the issue or the spec leaves open — a security exception, a new asset, a file or behavior the task does not cover. Where a loaded skill says to wait for the user, report a blocker instead. Never ask the user.
 
 Return only:
-{task, commits, verification: [{command, exit code, commit}], notes: [observation], blockers: [reason]}
+{task, commits, verification: [{command, exit code, commit}], notes: [observation], deviations: [behavior departing from the spec], blockers: [reason]}
 
-A blocker is a reason the task could not be finished. Work that is finished, but where a criterion's check has no path you can reach (for example, input consumed by another process), is a note naming the criterion and why it could not be observed, not a blocker. Anything else you observed — a behavior no test covers, a merge with nothing to merge, a limit of the change — is a note, and a note never blocks.
+A blocker is a reason the task could not be finished. Work that is finished, but where a criterion's check has no path you can reach (for example, input consumed by another process), is a note naming the criterion and why it could not be observed, not a blocker. Anything else you observed — a behavior no test covers, a merge with nothing to merge, a limit of the change — is a note, and a note never blocks. Behavior your change brings that departs from a spec line is a deviation, and a deviation never blocks.
 ```

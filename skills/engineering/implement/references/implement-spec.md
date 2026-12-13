@@ -34,16 +34,16 @@ Progress:
 
 5. **Dispatch the ready tasks.** A task is ready when every blocker in scope is integrated and every blocker outside the scope has the tracker's done status. Load [implementer-brief.md](implementer-brief.md) and dispatch every ready task at once, with no fixed limit: create its worktree and branch from the integration branch tip with `git worktree add`, or reuse the existing ones. Set each task to the tracker's in-progress status as it is dispatched. With the first task set to in progress, set the spec to the tracker's in-progress status when it is not there yet; report a failed status update. Spawn one fresh implementer sub-agent per task on a mid-tier model at low effort, with the brief and its inputs. Done when every ready task is dispatched.
 
-6. **Integrate each finished task.** A report with blockers makes the task blocked; its notes never block and carry into Step 8. Integrate the other tasks one at a time:
+6. **Integrate each finished task.** A report with blockers makes the task blocked; its notes and deviations never block and carry into Step 8. Integrate the other tasks one at a time:
    - Read the integration branch tip. When the tip is contained in the task branch (`git merge-base --is-ancestor [integration branch] [task branch]`), fast-forward the integration branch with `git update-ref refs/heads/[integration branch] [task branch tip] [integration tip read]`. Tick its checklist line with the task branch tip sha, then set the task to the tracker's done status; report a failed status update. Then run `git worktree remove` on the task worktree and delete the task branch with `git branch -D [task branch]`.
-   - When the tip is not contained, or `git update-ref` refuses because the tip moved, load [merger-brief.md](merger-brief.md) and spawn a fresh merger sub-agent in the same worktree on a model lighter than the implementer's mid-tier one, at low effort, with the brief. Its report returns to this step.
+   - When the tip is not contained, or `git update-ref` refuses because the tip moved, load [merger-brief.md](merger-brief.md) and spawn a fresh merger sub-agent in the same worktree on a model lighter than the implementer's mid-tier one, at low effort, with the brief. Its report returns to this step. Run at most one merger at a time: while a merger is running, integrate no other task and spawn no other merger, even when other reports arrive. When a merger's report arrives, re-read the tip and finish that task's integration before handling any other report.
    - A blocked task keeps its worktree and its branch.
 
    Return to Step 5 while ready tasks remain. Done when no task is ready or running.
 
 7. **Run the full suite.** Skip this step when any task in scope is not integrated. Create the integration worktree with `git worktree add .artifacts/implement/[issue-id]/worktrees/integration [integration branch]`, after removing one an earlier run left there with `git worktree remove --force`. Run the full suite in it and record the command, its exit code, and the commit it ran on. When the suite fails, load [fixer-brief.md](fixer-brief.md) and spawn one fresh fixer sub-agent in the integration worktree on a mid-tier model at low effort, with the brief and its inputs; its commits land on the integration branch. Then run `git worktree remove` on the integration worktree. Whether the step ran or was skipped, remove `.artifacts/implement/[issue-id]/worktrees/` if it is empty. Done when the integration worktree is removed and the suite passed or the fixer reported, or when the step is skipped.
 
-8. **Write the notes.** Append to `.artifacts/implement/[issue-id]/notes.md`, creating the directory when it is missing, the `## Notes` heading when the file lacks it, and one line per observation from the implementer, merger, and fixer reports, each implementer and merger observation prefixed with its task ID: `[task-id]: [observation]`. A fixer observation, or one that spans tasks, gets a line of its own with no prefix. Done when every observation from the implementer, merger, and fixer reports is in the file.
+8. **Write the notes.** Append to `.artifacts/implement/[issue-id]/notes.md`, creating the directory when it is missing, the `## Notes` heading when the file lacks it, and one line per observation from the implementer, merger, and fixer reports, each implementer and merger observation prefixed with its task ID: `[task-id]: [observation]`, and each implementer deviation prefixed the same way. A fixer observation, or one that spans tasks, gets a line of its own with no prefix. Done when every observation from the implementer, merger, and fixer reports is in the file.
 
 9. **Report.** ALWAYS use this exact template structure:
 
@@ -54,7 +54,8 @@ Progress:
    |------|--------|---------|--------------|
 
    Blockers: [each blocked task with its reason, or none]
-   Notes: [each observation from the implementer, merger, and fixer reports, or none]
+   Deviations: [each implementer deviation with its task ID, or none]
+   Notes: [each observation other than a deviation from the implementer, merger, and fixer reports, or none]
    Not started: [each task still waiting on a blocker, or none]
    Full suite: [command, exit code, and the commit it ran on; each fix commit and each fixer blocker; or skipped, with the reason]
    ```
