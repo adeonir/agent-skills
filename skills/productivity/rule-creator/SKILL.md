@@ -35,7 +35,7 @@ Resolve `<this-skill>` to the directory this `SKILL.md` was read from; if the ho
 
    Done when the source is identified, and for an existing rule one file is read.
 
-2. **Select the sections.** Memory file only. Give each H2 and H3 the script listed a verdict as Verdicts in memory-file.md states, output the verdict list, and ask the user to confirm or amend it. Done when the user approved each verdict; an item without approval stays in the source.
+2. **Select the sections.** Memory file only. Keep the `## Rules` section that holds the `When | Read` table in `AGENTS.md`. Give each H2 and H3 the script listed a verdict as Verdicts in memory-file.md states, output the verdict list, and ask the user to confirm or amend it. Done when the user approved each verdict; an item without approval stays in the source.
 
 3. **Classify.** Load [classify-and-context.md](references/classify-and-context.md) · the classifier, the context check, and the destination decision. Classify the statement, the changed rule, or each approved section. Done when every candidate reads as a declarative rule; a rejected candidate is reported with the verdict and dropped, and the run stops when none is left.
 
@@ -47,11 +47,11 @@ Resolve `<this-skill>` to the directory this `SKILL.md` was read from; if the ho
 
 7. **Verify.** Check every rule: the explanation carries an action verb (use, prefer, validate, reject, never, always); it cites a specific tool, file pattern, or syntax, never a gesture such as "format code properly" or "write good tests"; a reviewer reading a diff could point at a line and say it violates the rule. Done when every rule passes all three; a failed check returns to Step 6.
 
-8. **Write.** Write each file. In an existing file, keep the order of the rules the change does not touch. Run `python3 <this-skill>/scripts/rules_index.py` again. Done when the index carries no note about a departure from the template for a file written now; a note returns to Step 6.
+8. **Write.** Write each rule file. In an existing file, keep the order of the rules the change does not touch. Run `python3 <this-skill>/scripts/rules_index.py` again. A template departure for a file written now returns to Step 6. For each new rule file in the agents home, update `AGENTS.md` as Home in classify-and-context.md states. Done when the rule files pass the template check and each required row exists or is recorded for Step 10.
 
 9. **Clean the source.** Memory file only. Run `python3 <this-skill>/scripts/remove_sections.py <source-file> <heading>...` with the heading of each section that has a rule file, written now or found from an earlier run, then run `resolve_memory.py` on the memory file again and check it as Cleanup in memory-file.md states. Done when every extracted heading is gone and every kept or rejected heading is still listed; a failed check restores what was lost from the source text read in Step 1 and returns to the start of this step.
 
-10. **Report.** Report three labelled fields: `Path`, one per file written; `Holds`, what the rule holds, or for an existing rule what changed, in one to three sentences; `Open items`, the link command the destination decision names, the sections removed and those already extracted for a memory file, or `none`. Done when the report carries all three fields and no rule text.
+10. **Report.** Report three labelled fields: `Path`, one per file written; `Holds`, what the rule holds, or for an existing rule what changed, in one to three sentences; `Open items`, any pending `AGENTS.md` row, the link command the destination decision names, the sections removed and those already extracted for a memory file, or `none`. Done when the report carries all three fields and no rule text.
 
 ## Output format
 

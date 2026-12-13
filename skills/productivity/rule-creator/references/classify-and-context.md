@@ -70,9 +70,11 @@ Three independent axes.
 
 ### Home
 
-**Claude signals:** the rule is Claude-specific, or the user names `.claude`. **No signal → agents home**, the neutral home every agent reads.
+**Claude signals:** the rule is Claude-specific, or the user names `.claude`. **No signal → agents home**. Register new rules in `AGENTS.md` so agents can discover them.
 
 An agents rule is always unconditional and carries no `paths:` block; a path signal still resolves the level to project. Claude Code reaches it through a link in the Claude mirror, so the report names the link to add: `ln -s ../../.agents/rules/<topic>.md .claude/rules/<topic>.md`. Never create the link unasked.
+
+Use the repository-root `AGENTS.md` for project rules and `~/.agents/AGENTS.md` for user rules. Find or create the `## Rules` section and its `| When | Read |` table. Keep one row per rule file. In `When`, name the work that triggers reading the rule. In `Read`, put the rule path in backticks, using `.agents/rules/` for project rules and `~/.agents/rules/` for user rules. Retain an existing row for the same file. If the index cannot be updated, report the `AGENTS.md` path and the proposed row under `Open items`.
 
 ### Level
 
