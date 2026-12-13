@@ -18,7 +18,7 @@ Progress:
 - [ ] Step 8: Report
 ```
 
-1. **Stage.** Load [message-sourcing.md](message-sourcing.md) · the trust boundary, where the words come from, and the diction bar. Read `git status --short` to plan staging and `git log --oneline -10 --no-merges` for Step 6, in the same turn, then stage the files of this change by name. If a file you mean to stage is ignored, stop and surface it, staging only on explicit user confirmation. If files are already staged, flag them before adding more; `git add .` is only for an explicit "stage everything". When the user says "only staged", commit the existing index as-is. Done when only the files of this change are staged.
+1. **Stage.** Load [message-sourcing.md](message-sourcing.md) · the trust boundary, where the words come from, and the diction bar. Read `git status --short` to plan staging and `git log --oneline -10 --no-merges` for Step 6, in the same turn. When the request names files or a scope, stage those files by name. When it names no scope and no files, stage every pending file by name. If a file you mean to stage is ignored, stop and surface it, staging only on explicit user confirmation. If files are already staged, flag them before adding more; `git add .` is only for an explicit "stage everything". When the user says "only staged", commit the existing index as-is. Done when every file the request covers is staged.
 
 2. **Read the staged diff.** Read `git diff --cached` in one call. If the output arrives truncated or compacted, rerun it once with truncation disabled; never page through it in slices. Done when the whole staged diff has been read.
 
@@ -80,7 +80,7 @@ The message opens with the subject line and, for most commits, ends there. Its p
 
 ## Rules
 
-- Stage by name the files that belong to this change — never a blind `git add -A`, never a file containing secrets, never `git add -f` an ignored path: ignored files (build output, local scratch, secrets) are excluded on purpose.
+- Stage by name the files the request covers — never a blind `git add -A`, never a file containing secrets, never `git add -f` an ignored path: ignored files (build output, local scratch, secrets) are excluded on purpose.
 - Never run `git diff` before staging is complete: unstaged changes and the chat pollute the message with content that will not land.
 - Never use `--no-verify`, `--no-gpg-sign`, or any bypass flag: the project's hooks (lint, tests, secret scans) are the gate. Never use `--amend` without explicit confirmation; a failed commit did not land, so after a hook failure a new commit is the only forward path.
 - Never add a `Co-Authored-By` line or any other attribution.
