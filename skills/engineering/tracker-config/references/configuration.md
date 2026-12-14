@@ -4,7 +4,7 @@ Owned keys and the persistence interface.
 
 ## Owned keys
 
-Use repository-local `git config` under `tracker.*` only. Do not store credentials. Persist a complete settings object with the unprefixed keys below; absent optional keys remove stale values from this namespace during reconfiguration.
+Use the repository-local `git config` keys listed below under `tracker.*`. Do not store credentials. Persist a complete settings object with the unprefixed keys below. Remove stale values for absent optional keys and preserve other keys such as `tracker.merge-method`.
 
 | Key | Meaning |
 |-----|---------|

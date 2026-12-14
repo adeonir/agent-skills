@@ -25,6 +25,8 @@ def read_settings(root):
         if item:
             key, value = item.split("\n", 1)
             key = key[len(PREFIX):]
+            if key not in KEYS:
+                continue
             if key in settings:
                 raise ValueError("Duplicate owned key: " + key)
             settings[key] = value

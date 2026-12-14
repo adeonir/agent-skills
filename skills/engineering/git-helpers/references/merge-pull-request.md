@@ -34,7 +34,7 @@ Progress:
 2. **Resolve the merge method.**
 
    ```bash
-   git config --get git-helpers.merge-method
+   git config --local --get tracker.merge-method
    ```
 
    If a value is returned (`squash`, `merge`, or `rebase`), use it as `{method}` and proceed to Step 3.
@@ -54,7 +54,7 @@ Progress:
    When at least 3 of the last entries agree, use that method; when the history is ambiguous or empty, ask the user. Then persist it:
 
    ```bash
-   git config --local git-helpers.merge-method {method}
+   git config --local tracker.merge-method {method}
    ```
 
    Done when `{method}` is one of `squash`, `merge`, or `rebase` and is available from Git config.
