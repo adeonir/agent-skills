@@ -1,6 +1,6 @@
 # Merge Pull Request
 
-Merges a GitHub pull request and deletes its branch locally and on the remote.
+Merges a GitHub pull request and deletes its branch locally and on the remote, with the worktree that holds it.
 
 ## Workflow
 
@@ -124,7 +124,7 @@ Progress:
 
    If the fast-forward fails, the pull request merge has not propagated; surface it and go to Step 7.
 
-   Delete `{branch}` remotely and locally without asking; only removing a worktree that holds it waits for the user. Step 5 confirmed the pull request is merged, so its work is on `{base}`. Delete the remote branch first: skip when nothing is listed, and surface the error otherwise.
+   Delete `{branch}` remotely and locally, and remove the worktree that holds it. Step 5 confirmed the pull request is merged, so its work is on `{base}`. Delete the remote branch first: skip when nothing is listed, and surface the error otherwise.
 
    ```bash
    git ls-remote --heads origin {branch}
@@ -137,13 +137,13 @@ Progress:
    git worktree list --porcelain
    ```
 
-   When an entry carries `branch refs/heads/{branch}`, keep its `worktree` path as `{worktree-path}`: `git branch -D` refuses while that worktree exists. Removing the worktree deletes its files, so ask the user before running it, naming `{worktree-path}`:
+   When an entry carries `branch refs/heads/{branch}`, keep its `worktree` path as `{worktree-path}`: `git branch -D` refuses while that worktree exists. Remove it:
 
    ```bash
    git worktree remove {worktree-path}
    ```
 
-   If the user declines, or the remove fails because the worktree has uncommitted changes, keep `{branch}` locally, surface the reason, and go to Step 7. Never pass `--force`.
+   If the remove fails because the worktree has uncommitted changes, keep `{branch}` locally, surface the reason, and go to Step 7. Never pass `--force`.
 
    Delete `{branch}` locally when it still exists. Use `-D`: after a squash or rebase merge the branch commits are not ancestors of `{base}`, and `git branch -d` refuses.
 
@@ -154,9 +154,9 @@ Progress:
 
    Skip the delete when the first command prints nothing.
 
-   Done when the local `{base}` matches `origin/{base}` and `{branch}` no longer exists on the remote, and either no longer exists locally or is kept because a worktree holds it.
+   Done when the local `{base}` matches `origin/{base}` and `{branch}` no longer exists on the remote, and either no longer exists locally or is kept because the worktree that holds it could not be removed.
 
-7. **Report.** Confirm what ran, naming the branches deleted: "Pull request #{pr-number} merged into `{base}`; local branch `{branch}` deleted", adding "and the remote branch" only when it existed on the remote. When Step 6 stops before the deletes, confirm "Pull request #{pr-number} merged into `{base}`". When a worktree kept the local branch, add "local branch `{branch}` kept: worktree `{worktree-path}` holds it" and the reason the worktree stayed. Done when the report states what ran.
+7. **Report.** Confirm what ran, naming the branches deleted: "Pull request #{pr-number} merged into `{base}`; local branch `{branch}` deleted", adding "and the remote branch" only when it existed on the remote. When Step 6 stops before the deletes, confirm "Pull request #{pr-number} merged into `{base}`". When the worktree was removed, add "worktree `{worktree-path}` removed". When a worktree kept the local branch, add "local branch `{branch}` kept: worktree `{worktree-path}` holds it" and the reason the worktree stayed. Done when the report states what ran.
 
 ## Rules
 
