@@ -1,0 +1,3 @@
+interface:
+  display_name: "OpenPencil Workflows"
+  short_description: "Batch edits, auto-layout fixes, and layout checks for OpenPencil designs"

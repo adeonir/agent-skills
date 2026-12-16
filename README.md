@@ -52,6 +52,7 @@ npx skills add adeonir/agent-skills/<skill-name>
 | **[design-md-builder](skills/product/design-md-builder)** | Visual identity — explore a direction, assess or evolve an existing one, and author its tokens |
 | **[domain-modeling](skills/product/domain-modeling)** | Canonical domain vocabulary: challenge, sharpen, and record terms as they resolve |
 | **[epic-tracker](skills/product/epic-tracker)** | Epics, tasks, spikes, and bugs — tracked in Linear or GitHub |
+| **[open-pencil-workflows](skills/product/open-pencil-workflows)** | Batch edits, auto-layout fixes, and layout checks for OpenPencil designs |
 | **[research](skills/product/research)** | Sourced evidence on a product or code question: findings, implications, unknowns, and open questions |
 | **[storytelling](skills/product/storytelling)** | Story and experience direction for a site: thesis, tension, arc, pacing, and the role of interaction and movement |
 | **[write-docs](skills/product/write-docs)** | Product and technical documents through guided discovery, from requirements to decisions |
@@ -109,6 +110,7 @@ Dotted arrows show optional handoffs. The visual path goes through `design-md-bu
 
 **debug-tools**, **rule-creator**, **domain-modeling**, **grill-me**, **take-notes**, **handoff**, **session-retro**, **skill-feedback**, and **wrap-up** run when their own jobs are needed.
 **storytelling** runs at any phase and reads whatever materials exist.
+**open-pencil-workflows** extends the official [open-pencil](https://github.com/open-pencil/open-pencil/tree/master/skills/open-pencil) skill and needs it installed.
 
 ## Using the Flow
 
