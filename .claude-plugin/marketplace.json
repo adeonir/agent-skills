@@ -1,0 +1,59 @@
+{
+  "name": "agent-skills",
+  "owner": {
+    "name": "Adeonir Kohl"
+  },
+  "plugins": [
+    {
+      "name": "engineering",
+      "source": "./",
+      "skills": [
+        "./skills/engineering/debug-tools",
+        "./skills/engineering/git-helpers",
+        "./skills/engineering/implement",
+        "./skills/engineering/review-lens",
+        "./skills/engineering/spec-driven",
+        "./skills/engineering/specify",
+        "./skills/engineering/state-intents",
+        "./skills/engineering/strip-comments",
+        "./skills/engineering/tdd",
+        "./skills/engineering/to-tasks",
+        "./skills/engineering/tracker-config"
+      ]
+    },
+    {
+      "name": "product",
+      "source": "./",
+      "skills": [
+        "./skills/product/app-flow",
+        "./skills/product/brainstorm",
+        "./skills/product/brief",
+        "./skills/product/copywriting",
+        "./skills/product/craft-ui",
+        "./skills/product/design-md-builder",
+        "./skills/product/domain-modeling",
+        "./skills/product/epic-tracker",
+        "./skills/product/open-pencil-workflows",
+        "./skills/product/research",
+        "./skills/product/storytelling",
+        "./skills/product/write-docs"
+      ]
+    },
+    {
+      "name": "productivity",
+      "source": "./",
+      "skills": [
+        "./skills/productivity/anti-slop",
+        "./skills/productivity/grill-me",
+        "./skills/productivity/handoff",
+        "./skills/productivity/plain-spoken",
+        "./skills/productivity/rule-creator",
+        "./skills/productivity/session-retro",
+        "./skills/productivity/skill-feedback",
+        "./skills/productivity/skill-reliability",
+        "./skills/productivity/take-notes",
+        "./skills/productivity/wrap-up"
+      ]
+    }
+  ]
+}
