@@ -7,7 +7,7 @@ The spec-compliance check used by both review modes. Locates the spec the change
 Stop at the first source that yields a spec:
 
 1. An issue the user passed with the request.
-2. Issue references in the commit messages of the reviewed range (`#123`, `Closes #45`, `ENG-123`) or in the branch name. Read the tracker from `git config --local --get-regexp '^tracker\.'`: `kind` names it, and `repository` or `team` scopes it. Read a GitHub issue through GitHub MCP, or with `gh issue view <number> --repo <repository>` when GitHub MCP is not available. Read a Linear issue through its MCP, discovering the fully qualified tool names from the host catalog. When the settings are missing, or no tool reaches the issue, treat the reference as unresolved.
+2. Issue references in the commit messages of the reviewed range (`#123`, `Closes #45`, `ENG-123`) or in the branch name. Read the tracker from `git config --local --get-regexp '^tracker\.'`: `kind` names it, and `repository` or `team` scopes it. Read a GitHub issue through GitHub MCP, or with `gh issue view <number> --repo <repository>` when GitHub MCP is not available. Read a Linear issue through its MCP. Before the first call to any tracker MCP tool, take its fully qualified name from the host catalog and read its argument schema; never guess either. When the settings are missing, or no tool reaches the issue, treat the reference as unresolved.
 
 When no source yields a spec, skip the spec agent and show `Spec: none` in the totals line. A skipped spec agent does not make the review partial.
 
