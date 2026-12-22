@@ -31,7 +31,7 @@ Progress:
 
    Use `base.ref` as `{base}` and `head.ref` as `{branch}` for the rest of the workflow. Done when `{pr-number}`, `{base}`, and `{branch}` are named.
 
-   When the request names more than one pull request, rehearse them before the first merge: create a temporary worktree from `origin/{base}`, merge each pull request head into it in the order the user gave, and run the build and test commands the repository's CI workflow runs. When the repository has no CI workflow, ask the user which commands to run; when the user names none, check only for merge conflicts. Report each pull request that conflicts and each check that fails, ask the user for the merge order, and remove the worktree. Then run Steps 2 to 7 once per pull request, in that order.
+   When the request names more than one pull request, take the merge order from the request, or from the blocking links between their issues when the session already holds those issues. Ask the user for the order only when neither gives one. Rehearse them before the first merge: create a temporary worktree from `origin/{base}`, merge each pull request head into it in that order, and run the build and test commands the repository's CI workflow runs. When the repository has no CI workflow, ask the user which commands to run; when the user names none, check only for merge conflicts. Remove the worktree. When a pull request conflicts or a check fails, report it and stop. Otherwise run Steps 2 to 7 once per pull request, in that order.
 
 2. **Resolve the merge method.**
 
