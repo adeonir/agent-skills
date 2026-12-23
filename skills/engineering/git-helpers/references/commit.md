@@ -13,12 +13,11 @@ Progress:
 - [ ] Step 3: Check one type
 - [ ] Step 4: Write the subject
 - [ ] Step 5: Decide the body
-- [ ] Step 6: Match the project's form
-- [ ] Step 7: Commit
-- [ ] Step 8: Report
+- [ ] Step 6: Commit
+- [ ] Step 7: Report
 ```
 
-1. **Stage.** Load [message-sourcing.md](message-sourcing.md) · the trust boundary, where the words come from, and the diction bar. Read `git status --short` to plan staging and `git log --oneline -10 --no-merges` for Step 6, in the same turn. When the request names files or a scope, stage those files by name. When it names no scope and no files, stage every pending file by name. If a file you mean to stage is ignored, stop and surface it, staging only on explicit user confirmation. If files are already staged, flag them before adding more; `git add .` is only for an explicit "stage everything". When the user says "only staged", commit the existing index as-is. Done when every file the request covers is staged.
+1. **Stage.** Load [message-sourcing.md](message-sourcing.md) · the trust boundary, where the words come from, and the diction bar. Read `git status --short` to plan staging and `git log --oneline -10 --no-merges` for Step 4, in the same turn. When the request names files or a scope, stage those files by name. When it names no scope and no files, stage every pending file by name. If a file you mean to stage is ignored, stop and surface it, staging only on explicit user confirmation. If files are already staged, flag them before adding more; `git add .` is only for an explicit "stage everything". When the user says "only staged", commit the existing index as-is. Done when every file the request covers is staged.
 
 2. **Read the staged diff.** Read `git diff --cached` in one call. If the output arrives truncated or compacted, rerun it once with truncation disabled; never page through it in slices. Done when the whole staged diff has been read.
 
@@ -37,7 +36,7 @@ Progress:
    3. **The subject carries the whole *what*:** it names the user-observable effect and is the only place the *what* lives. Keep out *where* and *how* as the loaded reference sets out. This holds even when a single file is the whole change: name what the edit does (`docs: document the install steps`), not the file it lands in. When the diff holds several related changes, name their shared effect at topic altitude; the subject never lists each change, and a change left unnamed is not a gap. The first names the shared effect; the second lists the changes:
       - `feat(implement): harden resume and integration checks`
       - `feat(implement): find branches by ID and tie verification to the task tip`
-   4. **Follow project conventions:** documented rules (AGENTS.md / CLAUDE.md) win over everything here. Otherwise match the log, as Step 6 sets out. The user can override (e.g. "add scope `auth`", "drop the scope").
+   4. **Follow project conventions:** documented rules (AGENTS.md / CLAUDE.md) win over everything here. Otherwise take the form from the log read at Step 1 — scope usage (`type(scope):` vs `type:`) and which scopes exist, subject casing, the type vocabulary in use, the language the messages are written in, and any trailing reference the merge style appends (`(#42)`). The log sets form only, never what the subject says. The user can override (e.g. "add scope `auth`", "drop the scope").
    5. **Breaking changes:** use a breaking marker only when the diff makes an existing consumer incompatible with an established, observable contract. Identify the affected consumer and the concrete incompatibility. A changed internal artifact format or documentation example alone does not establish a breaking change; check whether existing consumers still work with the new form.
 
       If the evidence supports a breaking classification, state the affected contract and proposed marker, then ask whether to proceed with that classification or use another one. Wait for the user's answer before committing. If the diff does not show a concrete incompatibility, do not propose a breaking marker or interrupt the commit. Do not ask about ordinary type or scope choices. Skip confirmation when the user explicitly specifies the breaking marker.
@@ -65,11 +64,9 @@ Progress:
 
    Done when the commit is subject-only or carries one sentence that passed both tests.
 
-6. **Match the project's form.** With the message drafted, take the log read at Step 1 and adjust the draft to the form the log establishes: scope usage (`type(scope):` vs `type:`) and which scopes exist, subject casing, the type vocabulary in use, the language the messages are written in, and any trailing reference the merge style appends (`(#42)`). Never add or strip a form element against it. The log sets form only. It never sets what the subject says. Done when the draft matches the log's form.
+6. **Commit.** Run the commit. If a hook fails, fix the cause, return to Step 1, and make a new commit. Confirm the commit landed — if the files still show as pending, stop and tell the user. Done when `git status --short` no longer lists the staged files.
 
-7. **Commit.** Run the commit. If a hook fails, fix the cause, return to Step 1, and make a new commit. Confirm the commit landed — if the files still show as pending, stop and tell the user. Done when `git status --short` no longer lists the staged files.
-
-8. **Report.** Report the subject and body in chat, not the diff. Never comment on changes the subject does not name. Done when the report carries the subject and body.
+7. **Report.** Report the subject and body in chat, not the diff. Never comment on changes the subject does not name. Done when the report carries the subject and body.
 
 ## Output format
 
