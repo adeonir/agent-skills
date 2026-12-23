@@ -1,6 +1,6 @@
 # Merge Pull Request
 
-Merges a GitHub pull request and deletes its branch locally and on the remote, with the worktree that holds it.
+Merges a GitHub pull request and, unless its branch is permanent, deletes the branch locally and on the remote, with the worktree that holds it.
 
 ## Workflow
 
@@ -19,7 +19,7 @@ Progress:
 
 `{owner}/{repo}` comes from `git remote get-url origin`.
 
-1. **Identify the pull request.** Load [message-sourcing.md](message-sourcing.md) · the trust boundary, where the words come from, and the diction bar. Run this first — it identifies the pull request for the current branch:
+1. **Identify the pull request.** Load [message-sourcing.md](message-sourcing.md) · the trust boundary, where the words come from, and the diction bar. When the request gives one or more pull request numbers, call `GitHub:pull_request_read` with `method: "get"` for each and skip the branch lookup. Otherwise, look up the pull request of the current branch:
 
    ```bash
    git branch --show-current
@@ -107,7 +107,15 @@ Progress:
 
    If the fast-forward fails, the pull request merge has not propagated; surface it and go to Step 7.
 
-   Delete `{branch}` remotely and locally, and remove the worktree that holds it. Step 5 confirmed the pull request is merged, so its work is on `{base}`. Delete the remote branch first: skip when nothing is listed, and surface the error otherwise.
+   Check whether `{branch}` is permanent: it is the repository's default branch, which the `ref:` line below names, or the project's documented branch rules keep it after a merge.
+
+   ```bash
+   git ls-remote --symref origin HEAD
+   ```
+
+   Keep a permanent `{branch}` locally and on the remote, with any worktree that holds it, and go to Step 7.
+
+   Delete any other `{branch}` remotely and locally, and remove the worktree that holds it. Step 5 confirmed the pull request is merged, so its work is on `{base}`. Delete the remote branch first: skip when nothing is listed, and surface the error otherwise.
 
    ```bash
    git ls-remote --heads origin {branch}
@@ -137,9 +145,9 @@ Progress:
 
    Skip the delete when the first command prints nothing.
 
-   Done when the local `{base}` matches `origin/{base}` and `{branch}` no longer exists on the remote, and either no longer exists locally or is kept because the worktree that holds it could not be removed.
+   Done when the local `{base}` matches `origin/{base}` and a permanent `{branch}` is kept, or any other `{branch}` no longer exists on the remote and either no longer exists locally or is kept because the worktree that holds it could not be removed.
 
-7. **Report.** Confirm what ran, naming the branches deleted: "Pull request #{pr-number} merged into `{base}`; local branch `{branch}` deleted", adding "and the remote branch" only when it existed on the remote. When Step 6 stops before the deletes, confirm "Pull request #{pr-number} merged into `{base}`". When the worktree was removed, add "worktree `{worktree-path}` removed". When a worktree kept the local branch, add "local branch `{branch}` kept: worktree `{worktree-path}` holds it" and the reason the worktree stayed. Done when the report states what ran.
+7. **Report.** Confirm what ran, naming the branches deleted: "Pull request #{pr-number} merged into `{base}`; local branch `{branch}` deleted", adding "and the remote branch" only when it existed on the remote. When Step 6 stops before the deletes, confirm "Pull request #{pr-number} merged into `{base}`". When `{branch}` is permanent, add "branch `{branch}` kept:" and whether it is the default branch or the documented rule that keeps it. When the worktree was removed, add "worktree `{worktree-path}` removed". When a worktree kept the local branch, add "local branch `{branch}` kept: worktree `{worktree-path}` holds it" and the reason the worktree stayed. Done when the report states what ran.
 
 ## Rules
 

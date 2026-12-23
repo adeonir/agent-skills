@@ -14,7 +14,7 @@ flowchart LR
 |-----------|--------|
 | Commit | Conventional commit message based on the staged diff, subject-only unless one sentence earns a body |
 | Create PR | Opened pull request with a Summary and its smallest useful visual, plus Merge risk and a closing reference when they apply, via GitHub MCP or `gh` CLI |
-| Merge PR | Merged pull request via GitHub MCP or `gh` CLI, followed by cleanup with Git that deletes the merged branch locally and on the remote |
+| Merge PR | Merged pull request via GitHub MCP or `gh` CLI, followed by cleanup with Git that deletes the merged branch locally and on the remote, unless the branch is permanent |
 
 Each operation runs on its own; chain them when you need more than one.
 
@@ -51,6 +51,6 @@ The repository instruction file carries one `## Merge method` section.
 
 **Q: Can I use this without `gh` CLI?** A: Yes. The skill uses GitHub MCP, and `gh` only when GitHub MCP is not available.
 
-**Q: Does "merge pull request" run start to finish on its own?** A: Yes. It merges once the merge state is clean, with no confirmation, and deletes the merged branch. It stops and asks only when the merge state is not clean.
+**Q: Does "merge pull request" run start to finish on its own?** A: Yes. It merges once the merge state is clean, with no confirmation, and deletes the merged branch unless it is permanent. It stops and asks only when the merge state is not clean.
 
-**Q: Does the skill delete branches?** A: Yes, in the same cleanup pass, with no confirmation: switch to the base branch, pull the merge, then delete the merged branch locally and on the remote. Deleting happens only after the merge is confirmed as MERGED.
+**Q: Does the skill delete branches?** A: Yes, in the same cleanup pass, with no confirmation: switch to the base branch, pull the merge, then delete the merged branch locally and on the remote. Deleting happens only after the merge is confirmed as MERGED. A permanent branch is kept: the repository's default branch, or one the project's documented branch rules keep after a merge.
