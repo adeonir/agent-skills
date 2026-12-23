@@ -148,7 +148,7 @@ spec-driven discovers gap (missing entity, orphan flow, NFR drift)
 ├── archive/
 │   └── specs/      # spec-driven: specs archived manually
 ├── design/         # design-md-builder: tune session events · craft-ui: structure.yaml + wireframes/ + mockups/ + experiments/
-├── implement/      # implement: exploration notes and worktrees per spec or task
+├── implement/      # implement: checklist and notes per spec
 ├── research/       # research: <topic>.md reports · spec-driven: research cache
 └── specs/          # spec-driven: per-feature artifacts and state
 
