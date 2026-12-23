@@ -29,7 +29,7 @@ Progress:
 
    Call `GitHub:list_pull_requests` with `head: "{owner}:{branch}"`, `state: "open"`, and `fields: ["number", "html_url"]`.
 
-   Stop when `{branch}` is `{base}`: a pull request needs a separate head branch. If the branch already has an open pull request, do not open a second one — surface it and ask whether to update it. Done when `{branch}` differs from `{base}` and has no open pull request.
+   Stop when `{branch}` is `{base}`: a pull request needs a separate head branch. If the branch already has an open pull request, do not open a second one: keep its number as `{number}` for Step 6 to update. Done when `{branch}` differs from `{base}` and either has no open pull request or `{number}` is named.
 
 3. **Push.**
 
@@ -50,7 +50,7 @@ Progress:
 
 5. **Write the title and body.** Write them in the form Output format states, checked against Rules. Source the change from the branch diff and commit log against the base; use explicit user directives for a title override, an issue to close, or the stated reason for the change. Use the project's glossary terms when available; surface a conflict with the diff instead of silently inheriting a source claim. Read the tracker with `git config --local --get tracker.kind` for the closing reference. Done when each claim about the change maps to a hunk read in Step 4 and every optional part is either earned or left out.
 
-6. **Open the pull request.** Call `GitHub:create_pull_request` with `head: "{branch}"` and the base, title, and body above. Pass a multiline body as a structured tool argument, or write it to a file and pass the path; never pass it through stdin, which saves an empty body when nothing reaches it. If the call fails because the remote lacks `{branch}`, return to Step 3. Read the pull request back and check its body. An empty body means the description did not arrive: set it with `GitHub:update_pull_request`, or `gh pr edit {number} --body-file <path>`, and read it back again. Done when the call returns the pull request URL and the read-back body is not empty.
+6. **Open the pull request.** Call `GitHub:create_pull_request` with `head: "{branch}"` and the base, title, and body above, and keep the number it returns as `{number}`. When Step 2 named `{number}`, call `GitHub:update_pull_request` on it with the title and body instead. Pass a multiline body as a structured tool argument, or write it to a file and pass the path; never pass it through stdin, which saves an empty body when nothing reaches it. If the call fails because the remote lacks `{branch}`, return to Step 3. Read the pull request back and check its body. An empty body means the description did not arrive: set it with `GitHub:update_pull_request`, or `gh pr edit {number} --body-file <path>`, and read it back again. Done when the call returns the pull request URL and the read-back body is not empty.
 
 7. **Report.** Report the pull request title and URL in chat — not the full body. Name the base in the report so a wrong base is visible right away. Done when the report carries the title, the URL, and the base.
 
