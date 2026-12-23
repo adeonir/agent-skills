@@ -31,12 +31,11 @@ merge pull request
 
 ## Output
 
-The repository instruction file carries one `## Merge method` section.
+The repository's local git config stores the merge method under `tracker.merge-method`.
 
 ## Requirements
 
 - Git
-- Python 3 (maintains the `## Merge method` section)
 - GitHub MCP or `gh` CLI (for PR operations)
 
 ## FAQ
