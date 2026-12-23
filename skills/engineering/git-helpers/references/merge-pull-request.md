@@ -31,7 +31,7 @@ Progress:
 
    Use `base.ref` as `{base}` and `head.ref` as `{branch}` for the rest of the workflow. Done when `{pr-number}`, `{base}`, and `{branch}` are named.
 
-   When the request names more than one pull request, take the merge order from the request, or from the blocking links between their issues when the session already holds those issues. Ask the user for the order only when neither gives one. Rehearse them before the first merge: create a temporary worktree from `origin/{base}`, merge each pull request head into it in that order, and run the build and test commands the repository's CI workflow runs. When the repository has no CI workflow, ask the user which commands to run; when the user names none, check only for merge conflicts. Remove the worktree. When a pull request conflicts or a check fails, report it and stop. Otherwise run Steps 2 to 7 once per pull request, in that order.
+   When the request names more than one pull request, take the merge order from the request, or from the blocking links between their issues when the session already holds those issues. Ask the user for the order only when neither gives one. Run Steps 2 to 7 once per pull request, in that order.
 
 2. **Resolve the merge method.**
 
@@ -68,25 +68,6 @@ Progress:
    ```
 
    Call `GitHub:pull_request_read` with `method: "get"` and read `mergeable_state`.
-
-   If the value is `dirty`, rebase. The rebase rewrites the branch commits and overwrites the remote branch, so rebase only on explicit user confirmation; on decline, stop here. Any other value: skip the rebase.
-
-   ```bash
-   git fetch origin {branch}
-   git switch {branch}
-   git merge --ff-only origin/{branch}
-   git rebase origin/{base}
-   ```
-
-   If the fast-forward fails, the local and remote branch diverged; surface it and stop.
-
-   Resolve each conflict with the user, then continue the rebase. If a conflict cannot be resolved, abort and stop.
-
-   After a successful rebase, refresh the remote branch:
-
-   ```bash
-   git push --force-with-lease
-   ```
 
    Gather branch context for Step 4 with `GitHub:pull_request_read`, methods `get_commits` and `get_diff`.
 
