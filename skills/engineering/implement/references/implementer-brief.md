@@ -32,5 +32,5 @@ Stop and report when the task contradicts its issue, the spec, or the code, when
 Return only:
 {task, commits, verification: [{command, exit code, commit}], notes: [observation], deviations: [behavior departing from the spec], blockers: [reason]}
 
-A blocker is a reason the task could not be finished. Work that is finished, but where a criterion's check has no path you can reach (for example, input consumed by another process), is a note naming the criterion and why it could not be observed, not a blocker. Anything else you observed — a behavior no test covers, a merge with nothing to merge, a limit of the change — is a note, and a note never blocks. Behavior your change brings that departs from a spec line is a deviation, and a deviation never blocks.
+A blocker is a reason the task could not be finished. Work that is finished, but where a criterion's check has no path you can reach (for example, input consumed by another process), is a note naming the criterion and why it could not be observed, not a blocker. Anything else you observed — a behavior no test covers, slow setup repeated across tests, a check covered by a faster test, a merge with nothing to merge, a limit of the change — is a note, and a note never blocks. Behavior your change brings that departs from a spec line is a deviation, and a deviation never blocks.
 ```
