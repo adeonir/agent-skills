@@ -28,15 +28,19 @@ def annotate(lines):
     old_path = None
     for raw in lines:
         text = raw.rstrip("\n")
-        if text.startswith("--- "):
-            old_path = text[4:].removeprefix("a/")
+        # Inside a hunk every content line opens with "+", "-", " " or "\", so a
+        # bare "diff --git" ends it, and "--- " or "+++ " there is content.
+        if text.startswith("diff --git "):
             line = None
             out.append(text)
             continue
-        if text.startswith("+++ "):
+        if line is None and text.startswith("--- "):
+            old_path = text[4:].removeprefix("a/")
+            out.append(text)
+            continue
+        if line is None and text.startswith("+++ "):
             new_path = text[4:].removeprefix("b/")
             files.append(old_path if new_path == "/dev/null" else new_path)
-            line = None
             out.append(text)
             continue
         match = HUNK.match(text)

@@ -1,7 +1,8 @@
 ---
 name: review-lens
-description: "Code review in quick and deep modes, with confidence-scored findings and a check of the change against its spec or issue. Use for diff review, guideline audits, spec compliance review, re-reviewing fixes, or applying findings before a pull request. Not for markdown or prose review, manual acceptance testing, visual design review, or commit and branch mechanics."
-compatibility: Requires git and python3 3.9 or newer. Reads a referenced spec issue through GitHub MCP, gh, or Linear MCP; gh also serves the deep review's prior-PRs pass.
+description: "Code review of local changes, a branch, or a pull request, in quick and deep modes, with confidence-scored findings and a check of the change against its spec, task, or other issue. Use for diff review, pull request review, guideline audits, issue compliance review, re-reviewing fixes, or applying findings. Not for markdown or prose review, manual acceptance testing, visual design review, or commit and branch mechanics."
+argument-hint: "[pull request | issue] [deep]"
+compatibility: Requires git and python3 3.9 or newer. Reads a pull request through GitHub MCP or gh, and a referenced issue through GitHub MCP, gh, or Linear MCP; gh also serves the deep review's prior-PRs pass.
 allowed-tools: Bash(git:*) Bash(gh:*) Bash(find:*) Bash(python3:*) Read Write Edit Task
 ---
 
@@ -18,42 +19,54 @@ Copy this checklist and tick it off:
 ```text
 Progress:
 - [ ] Step 1: Set up
-- [ ] Step 2: Locate the spec
+- [ ] Step 2: Locate the issue
 - [ ] Step 3: Run the mode. If the merge script exits 1, fix its input and run it again
 - [ ] Step 4: Report
-- [ ] Step 5: Apply the confirmed fixes
+- [ ] Step 5: Ask which fixes to apply, and apply them
 ```
 
 Resolve `<this-skill>` to the directory the `SKILL.md` was read from; if the host does not expose that directory, stop and report an environment problem.
 
-1. **Set up.** Run `git status --porcelain`. With uncommitted changes, the range is the working tree (`git diff HEAD`); otherwise it is the current branch against the base the user names, else `main` (`git diff <base>...HEAD`). With no base branch found, ask which branch to compare against. When the range has no changes, tell the user there is nothing to review and stop. Run `git diff <range> | python3 <this-skill>/scripts/annotate_diff.py | tee ${TMPDIR:-/tmp}/review-lens-annotated.diff`: its output above `CHANGED_FILES:` is `ANNOTATED_DIFF`, and the paths below it are `CHANGED_FILES`. Done when the script exits `0`; exit `1` means the range produced no hunk, so check the range and run it again.
+1. **Set up.** Run `git status --porcelain`. When the user names a pull request, load [pull-request.md](references/pull-request.md) · the temporary worktree, the range, and what never runs in it, and work its Open section. A bare number is a pull request when one has it, and otherwise an issue. With no pull request and with uncommitted changes, the range is the working tree (`git diff HEAD`); otherwise it is the current branch against the base the user names, else `main` (`git diff <base>...HEAD`). With no base branch found, ask which branch to compare against. When the range has no changes, tell the user there is nothing to review, close the worktree if there is one, and stop. Run `git diff <range> | python3 <this-skill>/scripts/annotate_diff.py | tee ${TMPDIR:-/tmp}/review-lens-annotated.diff`: its output above `CHANGED_FILES:` is `ANNOTATED_DIFF`, and the paths below it are `CHANGED_FILES`. Done when the script exits `0`; exit `1` means the range produced no hunk, so check the range and run it again.
 
-2. **Locate the spec.** Load [spec-review.md](references/spec-review.md) · the spec sources, the implementation notes, and the spec check, and work its Locate the Spec section. Done when the spec content is in hand, or the totals line will show `Spec: none`.
+2. **Locate the issue.** Load [issue-review.md](references/issue-review.md) · the issue sources, what each kind of issue puts under check, the implementation notes, and the issue check, and work its Locate the Issue section. Done when the issue content is in hand, or the totals line will show `Issue: none`.
 
-3. **Run the mode.** Load [common.md](references/common.md) · the trust boundary, the line allowlist, the confidence rubric, and the finding format, and [guidelines-audit.md](references/guidelines-audit.md) · the standards check. Every agent receives both, with `ANNOTATED_DIFF` and `CHANGED_FILES`. Run every agent as a fresh sub-agent with no conversation context, so the review stays independent of the session that wrote the change. Invoking this skill is the user's request for those sub-agents. Only when the host cannot start a sub-agent, run the agents inline in this session and mark it in the totals line. Then pick the mode:
+3. **Run the mode.** Load [common.md](references/common.md) · the trust boundary, the line allowlist, the confidence rubric, and the finding format, and [guidelines-audit.md](references/guidelines-audit.md) · the standards check. Every agent receives both, with `ANNOTATED_DIFF` and `CHANGED_FILES`. Load [concerns.md](references/concerns.md) · the concern checklist, and [smells.md](references/smells.md) · the code smells, for the agent that reviews the diff. On a pull request, brief every agent as the Read section of `pull-request.md` states. Run every agent as a fresh sub-agent with no conversation context, so the review stays independent of the session that wrote the change. Invoking this skill is the user's request for those sub-agents. Only when the host cannot start a sub-agent, run the agents inline in this session and mark it in the totals line. Then pick the mode:
 
    - **Quick** is the default ("review", "check my diff"): load [quick-review.md](references/quick-review.md) · the walkthrough and findings pass.
    - **Deep** runs when the user asks for depth ("deep review", "full review") or the change is risky or wide-reaching: load [deep-review.md](references/deep-review.md) · the fan-out by material and the judge, at higher cost.
 
-   On a re-review ("check fixes", "are the issues resolved"), reload the prior findings from `CODE_REVIEW.md` or the chat, and constrain the mode to the previously flagged `file:line` set plus newly changed lines; the spec agent re-checks the requirements behind prior spec gaps, with or without a line. With no prior findings, run the mode in full.
+   On a re-review ("check fixes", "are the issues resolved"), reload the prior findings from `CODE_REVIEW.md` or the chat, and constrain the mode to the previously flagged `file:line` set plus newly changed lines; the issue agent re-checks the requirements behind prior issue gaps, with or without a line. With no prior findings, run the mode in full.
 
-   Run the mode through its Assemble section. When an agent fails, continue with the rest and mark the review partial. Write every returned item under its `## Findings`, `## Guidelines Compliance`, or `## Spec Compliance` heading, each with its `- confidence: N` line, and pipe that text into `python3 <this-skill>/scripts/merge_findings.py ${TMPDIR:-/tmp}/review-lens-annotated.diff`. The script drops an item with an unknown severity, a missing or sub-80 confidence, or a line with no `[L<n>]` marker, dedups, and sorts each section by severity. Done when it exits `0` and its sections and `COUNTS:` line are in hand; exit `1` names the input it could not read, so fix it and run it again.
+   Run the mode through its Assemble section. When an agent fails, continue with the rest and mark the review partial. On a pull request, work the Close section of `pull-request.md`. Write every returned item under its `## Findings`, `## Guidelines Compliance`, or `## Issue Compliance` heading, each with its `- confidence: N` line, and pipe that text into `python3 <this-skill>/scripts/merge_findings.py ${TMPDIR:-/tmp}/review-lens-annotated.diff`. The script drops an item with an unknown severity, a missing or too low confidence, or a location the diff does not support, moves the critical items to confirm to their own section, dedups, sorts each section by severity, numbers the items, and computes the verdict. Done when it exits `0` and its sections and its `COUNTS:` and `VERDICT:` lines are in hand; exit `1` names the input it could not read, so fix it and run it again.
 
-4. **Report.** Render the report in the form Output format states, from the script's sections and its `COUNTS:` line, and print it to the chat. Save it to `CODE_REVIEW.md` only when the user asks. Never post it to a pull request. Then offer to apply the suggested fixes. Done when the report is printed and the offer is made.
+4. **Report.** Render the report in the form Output format states, from the script's sections and its `COUNTS:` and `VERDICT:` lines, and print it to the chat. Save it to `CODE_REVIEW.md` only when the user asks. Never post it to a pull request. Done when the report is printed.
 
-5. **Apply the confirmed fixes.** Apply only the fixes the user explicitly confirms after the offer; never write to a code file without that confirmation. Then report what changed. Done when every confirmed fix is applied and reported; when the user declines, the step is skipped.
+5. **Ask which fixes to apply, and apply them.** Skip this step when no item is numbered outside `## To Confirm`, or when the review is of a pull request whose `<head sha>` is not the commit checked out here. Otherwise ask the user which fixes to apply, through the host's question tool when it has one, and accept item numbers as an answer:
+
+   - **Needed:** every `critical` and `warning` item. Offer it, as the recommended option, only when there is one.
+   - **All:** every item.
+   - **None.**
+
+   Neither option includes an item under `## To Confirm` or a fix that overrides a decision of the issue: those need their number. Never write to a code file without this answer.
+
+   Apply the chosen fixes one at a time. After each, run the tests that cover the changed code, and the lint and the build for that code. When a check that passed before the fix fails and correcting the fix does not settle it, undo that fix's own edits, record the failure, and continue with the next. When Step 1 found no uncommitted changes, commit each fix on its own, by the repository's commit convention; otherwise leave every fix uncommitted, because a commit would take the user's changes with it. Never push.
+
+   Then report each chosen fix with its number, its commit or `not committed`, and the checks that ran with their results, and each fix undone with its reason. Done when every chosen fix is applied or undone, and reported; when the user chooses none, the step ends.
 
 ## Output format
 
-On a re-review, the report opens with a status table with the columns `Finding`, `Status`, and `Notes`: one row per prior finding, with its `file:line` and title, its status `fixed`, `persisting`, or `regressed`, and a short detail. Then comes the title `# Code Review: <branch or working tree>` and the line `` Reviewed against `<base>` | <date> ``, followed by these sections, each written as `## <title>`, in this order. An optional section with nothing to show is left out.
+On a re-review, the report opens with a status table with the columns `Finding`, `Status`, and `Notes`: one row per prior finding, with its `file:line` and title, its status `fixed`, `persisting`, or `regressed`, and a short detail. Then comes the title `# Code Review: <branch, pull request, or working tree>` and the line `` Reviewed against `<base>` | <date> ``, followed by these sections, each written as `## <title>`, in this order. An optional section with nothing to show is left out. Every item keeps the number the script gave it.
 
-1. **Summary:** a plain-language walkthrough of what the change does, grouped by area or file, in two to five sentences; then every `Spec conflict:` line, every skipped binary file, every `Anomaly:` line, and the `No guideline files found.` line when the audit returned it.
+1. **Summary:** a plain-language walkthrough of what the change does, grouped by area or file, in two to five sentences; then every `Issue conflict:` line, every skipped binary file, every `Anomaly:` line, and the `No guideline files found.` line when the audit returned it.
 2. **Findings:** the script's `## Findings` items.
 3. **Guidelines Compliance:** the script's `## Guidelines Compliance` items.
-4. **Spec Compliance:** the script's `## Spec Compliance` items; left out when the spec agent was skipped.
-5. **Highlights:** at least one positive observation drawn from the change.
-6. **Files With No Findings:** the changed files that received no item; optional.
-7. **Totals:** the line `<X> files | <Y> findings | <Z> guideline violations | <W> spec gaps`, with the counts from `COUNTS:`. With no spec, `| Spec: none` replaces `| <W> spec gaps`. When a reviewing pass was skipped or failed, append `| Partial review (<N> of <M> agents)`. With inline agents, append `| Inline review`.
+4. **Issue Compliance:** the script's `## Issue Compliance` items; left out when the issue agent was skipped.
+5. **To Confirm:** the script's `## To Confirm` items, each with what to check; optional.
+6. **Highlights:** at least one positive observation drawn from the change.
+7. **Files With No Findings:** the changed files that received no item; optional.
+8. **Totals:** the line `<X> files | <Y> findings | <Z> guideline violations | <W> issue gaps`, with the counts from `COUNTS:`. With no issue, `| Issue: none` replaces `| <W> issue gaps`. When a reviewing pass was skipped or failed, append `| Partial review (<N> of <M> agents)`. With inline agents, append `| Inline review`.
+9. **Verdict:** the script's `VERDICT:` text as it stands, `Ready` or `Changes needed`, with the number of items to confirm when there are any. On a partial review, append `, on a partial review`.
 
 ## Rules
 

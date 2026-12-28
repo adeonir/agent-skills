@@ -4,7 +4,7 @@ The guideline-compliance check used by both review modes. Discovers the project'
 
 ## Find Guideline Files
 
-If the caller already supplies the guideline file paths (the deep review's Prepare section does), use them and skip discovery. Otherwise, search from the git repository root, not the current directory:
+If the caller already supplies the guideline files, as paths or as content, use them and skip discovery. Otherwise, search from the git repository root, not the current directory:
 
 ```bash
 find "$(git rev-parse --show-toplevel)" \
@@ -42,7 +42,8 @@ Return the violations under the heading `## Guidelines Compliance`, each as one 
 2. **Guideline:** `- **Guideline**: "<exact quote from the guideline file>"`.
 3. **Violation:** `- **Violation**: <what the code does wrong>`.
 4. **Fix:** `- **Fix**: <how to comply>`.
-5. **Confidence:** `- confidence: <0-100>`.
+5. **To confirm:** only on a `critical` violation scored 60 to 79, as in `common.md`.
+6. **Confidence:** `- confidence: <0-100>`.
 
 ## Error Handling
 
