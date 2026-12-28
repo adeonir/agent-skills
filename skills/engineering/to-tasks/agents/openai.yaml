@@ -1,3 +1,3 @@
 interface:
   display_name: "To Tasks"
-  short_description: "Break a spec issue into implementation tasks"
+  short_description: "Break a plan, spec, or conversation into implementation tasks"
