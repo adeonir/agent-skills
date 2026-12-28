@@ -35,7 +35,7 @@ flowchart TD
 
 ## Output
 
-One issue per task, with the `task` label and its blocking tasks. When the source is an issue, each task is its sub-issue.
+One issue per task, with the `task` label and its blocking tasks. Work only a person can do, such as issuing a credential, gets its own task, which also has the `human` label. When the source is an issue, each task is its sub-issue.
 
 ## Requirements
 
