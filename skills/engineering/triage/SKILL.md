@@ -4,9 +4,6 @@ description: "Sizes an input S, M, L, or XL and names the next skill to run, or,
 argument-hint: "[idea | document | intent | issue | error]"
 compatibility: Requires git. Reads issues and intents through the Linear MCP, or issues through GitHub MCP or gh, which also read the pull request.
 disable-model-invocation: true
-metadata:
-  inspired-by:
-    - "triage — https://github.com/helderberto/agent-skills/blob/main/skills/triage/SKILL.md"
 ---
 
 # Triage
