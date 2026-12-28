@@ -34,7 +34,7 @@ npx skills add adeonir/agent-skills/<skill-name>
 | **[review-lens](skills/engineering/review-lens)** | Confidence-scored code review in quick and deep modes, checked against the spec |
 | **[spec-driven](skills/engineering/spec-driven)** | Spec-driven feature development from spec to delivery, with acceptance-criteria traceability |
 | **[specify](skills/engineering/specify)** | Turn agreed context into a behavior and technical specification tracked as an issue |
-| **[state-intents](skills/engineering/state-intents)** | Turn inputs into concrete intents with the user |
+| **[state-intents](skills/engineering/state-intents)** | Turn inputs into concrete intents with the user, saved as Linear documents or local files |
 | **[strip-comments](skills/engineering/strip-comments)** | Delete narrating and excusing comments and fix the code they were covering |
 | **[tdd](skills/engineering/tdd)** | Build a change test-first, with tests anchored to the spec, issue, or request at confirmed seams |
 | **[to-tasks](skills/engineering/to-tasks)** | Break a plan, a spec, or the conversation into tasks with their blocking tasks, registered in the tracker |
@@ -149,6 +149,7 @@ spec-driven discovers gap (missing entity, orphan flow, NFR drift)
 │   └── specs/      # spec-driven: specs archived manually
 ├── design/         # design-md-builder: tune session events · craft-ui: structure.yaml + wireframes/ + mockups/ + experiments/
 ├── implement/      # implement: checklist and notes per spec
+├── intents/        # state-intents: <id>-<slug>.md per intent, when not saved in Linear
 ├── research/       # research: <topic>.md reports · spec-driven: research cache
 └── specs/          # spec-driven: per-feature artifacts and state
 
@@ -156,7 +157,6 @@ docs/
 ├── adr/            # write-docs: append-only decision log
 ├── design/         # design-md-builder: locked direction (moodboard.md) · craft-ui: chosen mockup · storytelling: storytelling.md
 ├── features/       # write-docs: feature PRD and design doc per feature
-├── intents/        # state-intents: <id>-<slug>.md per intent
 └── product/        # brief: brief-<slug>.md · brainstorm: brainstorm-<work>.md · write-docs: project PRD and design-doc · copywriting: copy.yaml · app-flow: FLOWS.md
 
 DESIGN.md           # design-md-builder: visual identity tokens

@@ -6,7 +6,7 @@ Turn an input into concrete intents with the user.
 
 ```mermaid
 flowchart TD
-    A[Receive input] --> B[Calibrate deliverables]
+    A[Resolve destination and receive input] --> B[Calibrate deliverables]
     B --> C[Make concrete]
     C -->|Cut changes| B
     C --> D[Write intents]
@@ -17,11 +17,11 @@ flowchart TD
 
 | Phase | Output |
 |-------|--------|
-| Receive | Input understood |
+| Receive | Destination resolved and input understood |
 | Calibrate | One intent per deliverable |
 | Make concrete | Template fields filled per intent; unknowns kept explicit |
-| Write | Intent files, each with a stable ID |
-| Review | Intent files corrected with the user |
+| Write | One Linear document or local file per intent |
+| Review | Intents corrected with the user |
 
 ## Usage
 
@@ -33,4 +33,10 @@ flowchart TD
 
 ## Output
 
-One `docs/intents/<id>-<slug>.md` per intent, for example `docs/intents/003-claim-status-portal.md`. The three-digit `id` grows with each new intent, and is never reused or renumbered.
+One document per intent, titled `Intent: <Outcome>`, in the Linear project configured with `tracker-config`.
+
+When the tracker is GitHub, no tracker is configured, or you ask for files, each intent is a local file instead, kept out of git: `.artifacts/intents/<id>-<slug>.md`, for example `.artifacts/intents/003-claim-status-portal.md`. The three-digit `id` grows with each new intent, and is never reused or renumbered.
+
+## Requirements
+
+A connected Linear MCP, when intents are saved in Linear.
