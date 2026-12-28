@@ -40,7 +40,7 @@ The frontmatter carries the fields the specification defines:
 |-------|------|
 | `name` | Same as the folder: 1 to 64 characters, lowercase letters, digits, and single hyphens, beginning and ending with a letter or digit. Unique across the library and distinct from a host's built-in command. |
 | `description` | Third person, plain text, at or below 1024 characters. Primary use case first, then the skill's scope and its boundary against adjacent work, in the words a user types. |
-| `metadata` | Additional properties, such as `inspired-by`. See [Attribution](#attribution). |
+| `metadata` | Additional properties. |
 | `compatibility` | Environment requirements: runtime, packages, network. Required when the skill has any. |
 | `allowed-tools` | Optional. Every step runs when a host withholds these tools. |
 
@@ -182,16 +182,6 @@ Keep one value per concept: `display_name` is the page H1 and the label in the i
 Keep each fact in a machine-readable field so the page mirrors it: requirements from `compatibility` and `dependencies`, integration from the skills the description and triggers name, output from the paths the steps declare. Installation lives in `skills.sh`.
 
 ## Attribution
-
-Record an inspiration in `metadata.inspired-by`, one entry per origin, in the form `<skill name> — <url>`:
-
-```yaml
-metadata:
-  inspired-by:
-    - "<skill name> — <url>"
-```
-
-Attribution is a courtesy and fits in the frontmatter.
 
 A copied passage creates a license obligation, recorded in `license` or in a `LICENSE` file when the notice must travel with the text.
 
