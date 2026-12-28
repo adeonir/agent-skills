@@ -1,4 +1,4 @@
-# Domain Modeling
+# Domain Language
 
 Keep one canonical term per domain concept and write each resolution into `GLOSSARY.md`.
 

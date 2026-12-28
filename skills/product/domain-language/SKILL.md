@@ -1,9 +1,9 @@
 ---
-name: domain-modeling
+name: domain-language
 description: "Builds and sharpens a project's domain vocabulary in GLOSSARY.md. Use when a domain term is ambiguous, renamed, merged, or newly named, when two words mean one concept, when code and documents disagree on a term, or when writing or editing a glossary. Not for recording architecture decisions, writing requirements, or documenting code."
 ---
 
-# Domain Modeling
+# Domain Language
 
 Keep one canonical term per domain concept and write each resolution into `GLOSSARY.md` the moment it is settled.
 

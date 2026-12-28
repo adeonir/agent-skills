@@ -42,7 +42,7 @@ agent-skills/
 | Directory | Usage |
 |-----------|-------|
 | engineering | Debugging, specs, system design, code review, git tooling |
-| product | Brainstorming, design, documentation, domain modeling, epic tracking |
+| product | Brainstorming, design, documentation, domain language, epic tracking |
 | productivity | Session notes, vault sync, end-of-session wrap-up, plan interviews |
 
 ## Canonical Workflow

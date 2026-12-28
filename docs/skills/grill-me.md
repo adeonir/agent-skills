@@ -39,11 +39,11 @@ grill me on the requirements only, with no implementation questions
 
 ## Output
 
-The interview writes nothing to the repository. From the second round on, it keeps the decision tree in a JSON ledger in a temporary directory. It closes with a brief summary of the settled decisions, confirmed defaults, decisions left to the agent, glossary terms, decisions that need an ADR, and decisions left outside the stated focus. Once the summary is confirmed, it asks whether to record the terms through `domain-modeling` and the ADRs through `write-docs`.
+The interview writes nothing to the repository. From the second round on, it keeps the decision tree in a JSON ledger in a temporary directory. It closes with a brief summary of the settled decisions, confirmed defaults, decisions left to the agent, glossary terms, decisions that need an ADR, and decisions left outside the stated focus. Once the summary is confirmed, it asks whether to record the terms through `domain-language` and the ADRs through `write-docs`.
 
 ## Requirements
 
-Uses the harness question tool when available and falls back to a numbered list in chat. Uses subagents for wide searches when available and falls back to a bounded lookup in the main thread. A repository is optional. Python 3, standard library only, for the bundled ledger script. `domain-modeling` and `write-docs` are optional, for recording terms and ADRs.
+Uses the harness question tool when available and falls back to a numbered list in chat. Uses subagents for wide searches when available and falls back to a bounded lookup in the main thread. A repository is optional. Python 3, standard library only, for the bundled ledger script. `domain-language` and `write-docs` are optional, for recording terms and ADRs.
 
 ## FAQ
 
