@@ -1,0 +1,5 @@
+interface:
+  display_name: "Triage"
+  short_description: "Size an input or locate the work, and name the next skill"
+policy:
+  allow_implicit_invocation: false

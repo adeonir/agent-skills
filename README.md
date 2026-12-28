@@ -39,6 +39,7 @@ npx skills add adeonir/agent-skills/<skill-name>
 | **[tdd](skills/engineering/tdd)** | Build a change test-first, with tests anchored to the spec, issue, or request at confirmed seams |
 | **[to-tasks](skills/engineering/to-tasks)** | Break a plan, a spec, or the conversation into tasks with their blocking tasks, registered in the tracker |
 | **[tracker-config](skills/engineering/tracker-config)** | Configure the project's issue tracker, Linear or GitHub, in the repository's local git config |
+| **[triage](skills/engineering/triage)** | Size an input or locate the work, and name the next skill |
 
 ### Product
 

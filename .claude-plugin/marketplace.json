@@ -18,7 +18,8 @@
         "./skills/engineering/strip-comments",
         "./skills/engineering/tdd",
         "./skills/engineering/to-tasks",
-        "./skills/engineering/tracker-config"
+        "./skills/engineering/tracker-config",
+        "./skills/engineering/triage"
       ]
     },
     {
