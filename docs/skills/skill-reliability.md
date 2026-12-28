@@ -28,7 +28,7 @@ flowchart LR
 ## Usage
 
 ```text
-/skill-reliability git-helpers
+/skill-reliability pull-request
 analyze the reliability of spec-driven
 check whether epic-tracker fires on the right requests
 ```

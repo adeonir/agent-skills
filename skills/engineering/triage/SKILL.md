@@ -60,11 +60,11 @@ An S, M, or L with an open decision keeps its size and goes to `/grill-me <input
 | The pull request has a failing check | `/debug-tools <check>` |
 | The pull request has requested changes or unresolved comments | `/implement task <requested change>` |
 | The pull request has a running check or waits for a required review | `none`; name what it waits for |
-| The pull request is open and no row above matches | `/git-helpers merge the pull request` |
+| The pull request is open and no row above matches | `/pull-request merge <number>` |
 | The issue is a spec with no sub-issues | `/to-tasks <issue>` |
 | The issue is a spec with an open sub-issue | `/implement spec <issue>` |
 | There are uncommitted changes | `/code-review` when the user confirms the work is finished, otherwise `/implement task <issue>`, with the request in place of an issue that is missing or has sub-issues |
-| There are commits, and this conversation holds a review with no finding left to fix | `/git-helpers create the pull request` |
+| There are commits, and this conversation holds a review with no finding left to fix | `/pull-request create` |
 | There are commits | `/code-review` |
 | The issue is open, has no sub-issues, and has no commits | `/implement task <issue>` |
 | No row above matches | `none`; ask the user what they want to start |
