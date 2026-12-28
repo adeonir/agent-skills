@@ -55,6 +55,8 @@ Attack the chosen direction before capture. The challenge always runs; the `deep
 - **Standard:** attack the key assumption, the one thing that must hold for the direction to work. State the strongest realistic scenario where it breaks and let the direction answer.
 - **Deep:** attack every assumption and dependency, demand evidence per claim, state an explicit failure criterion ("what result would prove this direction wrong?"), and invert the decision ("argue the strongest rejected alternative over the chosen one").
 
+When reasoning alone cannot settle a decisive assumption, write one Open Questions item naming the smallest disposable experiment, what it would test, and which observation would rule out the direction. Leave the assumption open. Do not run the experiment or count the prototype as a deliverable.
+
 The direction either survives and goes to capture, or the challenge finds a hole: name the hole, then loop back — to diverge when new alternatives could close it, to discovery when the hole is in the motivation or the constraints.
 
 ## Error Handling
