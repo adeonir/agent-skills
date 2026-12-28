@@ -1,6 +1,10 @@
 # Test Quality
 
-The anti-patterns a test avoids while the loop writes it.
+How to choose test inputs and avoid weak tests.
+
+## Test inputs
+
+Use concrete examples by default. When a criterion or contract defines a property across many input combinations, generate valid inputs and check the property for each. Make failures reproducible with the failing input or seed. Keep a minimal counterexample that exposes a bug as a regression case.
 
 ## Anti-patterns
 
