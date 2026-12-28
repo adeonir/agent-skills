@@ -16,7 +16,7 @@ flowchart TD
 |------|--------------|------|
 | S | One commit | `implement` |
 | M | One task that takes several commits | `implement` |
-| L | One deliverable that takes several tasks | `specify` |
+| L | One deliverable that takes several tasks | `to-spec` |
 | XL | More than one deliverable | `state-intents` |
 
 An S, M, or L with an open decision goes to `grill-me` first. Each intent that `state-intents` writes can come back as an input and gets its own size. A bug with an unknown cause goes to `debug-tools`.
@@ -36,7 +36,7 @@ Two lines in chat: the size and its reason, or where the work stands, then the n
 
 ```text
 L · one deliverable across the portal and the claims API, with no open decision
-Next: /specify let customers check claim status in the portal
+Next: /to-spec let customers check claim status in the portal
 ```
 
 ## Requirements

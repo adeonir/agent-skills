@@ -13,10 +13,10 @@
         "./skills/engineering/implement",
         "./skills/engineering/review-lens",
         "./skills/engineering/spec-driven",
-        "./skills/engineering/specify",
         "./skills/engineering/state-intents",
         "./skills/engineering/strip-comments",
         "./skills/engineering/tdd",
+        "./skills/engineering/to-spec",
         "./skills/engineering/to-tasks",
         "./skills/engineering/tracker-config",
         "./skills/engineering/triage"

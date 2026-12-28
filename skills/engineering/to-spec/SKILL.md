@@ -1,11 +1,11 @@
 ---
-name: specify
+name: to-spec
 description: "Turns agreed context from the conversation or supplied materials into a lightweight specification of behavior, technical decisions, and testing. Use when turning an agreed intent, discussion, meeting notes, or supplied documents into a spec, or updating that spec with revised decisions. Not for feature specs or PRDs started from scratch, discovery interviews, traceable requirements or task plans, issue decomposition, or implementation."
 argument-hint: "[context]"
 compatibility: Requires a Linear or GitHub tracker.
 ---
 
-# Specify
+# To Spec
 
 Produce one spec for a unit of work.
 

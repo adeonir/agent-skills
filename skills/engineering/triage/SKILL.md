@@ -43,7 +43,7 @@ Inspect the code the input touches before sizing it, far enough to tell how many
 | Size | The input is | Next |
 |------|--------------|------|
 | **XL** | more than one deliverable | `/state-intents <input>` |
-| **L** | one deliverable that takes several tasks | `/specify <input>` |
+| **L** | one deliverable that takes several tasks | `/to-spec <input>` |
 | **M** | one task that takes several commits | `/implement task <input>` |
 | **S** | one commit | `/implement task <input>` |
 
