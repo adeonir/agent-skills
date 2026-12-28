@@ -8,20 +8,19 @@ Turn agreed context into a specification of behavior, technical decisions, and t
 flowchart TD
     A[Read context] --> B[Investigate code]
     B --> C[Settle open decisions]
-    C --> D[Draft spec]
+    C -->|Answers open new decisions| G[Stop and name grill-me]
+    C -->|Settled| D[Draft and self-check]
     D --> E[Save draft]
-    E --> F[Review saved spec]
-    F -->|Corrections| D
+    E --> F[Ask whether to record new glossary terms]
 ```
 
 | Phase | Output |
 |-------|--------|
 | Context | Intended outcome and constraints |
-| Investigation | Grounded decisions, unverified claims marked, and a recommended test boundary |
-| Open decisions | Each open decision answered, delegated by the user, or recorded in Notes |
-| Specification | Draft spec with problem, current state, decision, behavior, out of scope, implementation and testing decisions, notes, and references |
-| Save | One tracker issue with the `spec` label |
-| Review | User-approved spec, with the test boundary confirmed |
+| Investigation | Grounded decisions, unverified claims marked, and the chosen test boundary |
+| Open decisions | One round of questions on what changes user-visible behavior or scope, and on the test boundary when there is a choice; a decision the user cannot answer goes to Further notes |
+| Specification | Draft with problem statement, solution, expected behavior, out of scope, implementation decisions, testing decisions, further notes, and reference, checked against the context and the code |
+| Save | One tracker issue with the `spec` label, returned with the numbers and test boundaries chosen without asking |
 
 ## Usage
 
@@ -33,8 +32,8 @@ flowchart TD
 
 ## Output
 
-One tracker issue per spec, with the `spec` label, reviewed in the tracker.
+One tracker issue per spec, with the `spec` label. When the spec settles a term the glossary does not hold, it asks whether to record it through `domain-modeling`.
 
 ## Requirements
 
-A connected tracker tool or authenticated CLI.
+A configured Linear or GitHub tracker, reached through a connected tool or authenticated CLI. `domain-modeling` is optional, for recording terms.
