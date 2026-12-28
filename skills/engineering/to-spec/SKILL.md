@@ -38,7 +38,7 @@ Progress:
 
 Every spec has all eight sections, each written as `## <title>` in this order. A section with nothing to say reads `None.`
 
-1. **Problem statement:** the problem, who has it, and why the outcome matters.
+1. **Problem statement:** the problem, who has it, and why the outcome matters. When the project has a glossary per context, name the context of this work.
 2. **Solution:** what was agreed, stated plainly.
 3. **Expected behavior:** one numbered block per behavior, each with a short title and numbered acceptance lines, such as `2.3` for the third line of the second block. Write one outcome per line, with the condition that triggers it and concrete values. State a test condition by what it must allow; give it a number only when the user, the project, or the code supplies one. For each case the project decides, state the result. Give each business rule that must always hold its own block, such as "a paid order never changes its amount", with one line per operation of this work that could break it, stating what happens instead.
 4. **Out of scope:** what is explicitly left out of this work.

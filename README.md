@@ -158,6 +158,7 @@ docs/
 ├── adr/            # write-docs: append-only decision log
 ├── design/         # design-md-builder: locked direction (moodboard.md) · craft-ui: chosen mockup · storytelling: storytelling.md
 ├── features/       # write-docs: feature PRD and design doc per feature
+├── glossaries/     # domain-language: <context>.md per context, when the glossary is split
 └── product/        # brief: brief-<slug>.md · brainstorm: brainstorm-<work>.md · write-docs: project PRD and design-doc · copywriting: copy.yaml · app-flow: FLOWS.md
 
 DESIGN.md           # design-md-builder: visual identity tokens
