@@ -29,7 +29,7 @@ Progress:
 
 2. **Calibrate the intents.** List the titles of the existing intents: every sub-document of `Intents`, through the last page of the listing, or every file in `.artifacts/intents/`.
 
-   Cut the input into deliverables, one intent each. A deliverable is an outcome that can be released on its own and still deliver value. Keep together the outcomes that deliver no value apart, such as registering a payment method and charging with it. Two deliverables that solve the same problem are two intents. Do not split by technical layer, implementation step, or individual behavior. Set each boundary by the deliverable, never by the work that follows the intent.
+   Cut the input into deliverables, one intent each. A deliverable is an outcome that can be released on its own and still deliver value. Keep together the outcomes that deliver no value apart, such as registering a payment method and charging with it. Two deliverables that solve the same problem are two intents. When the input covers a process with several stages, list its events in the order they happen, such as order placed, payment confirmed, and order shipped, and test each point between two events as a cut: it holds only when each side is a deliverable. Do not split by technical layer, implementation step, or individual behavior. Set each boundary by the deliverable, never by the work that follows the intent.
 
    Compare each planned intent with the listed titles by meaning, and read the content of each one that looks alike. An existing intent with the same problem and proposed outcome is a repeat.
 
