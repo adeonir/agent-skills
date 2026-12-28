@@ -27,8 +27,8 @@ Progress:
 3. **Work the term.**
 
    - **Conflict.** Name the glossary definition next to the meaning the user is using, and ask which one holds.
-   - **Fuzzy or overloaded.** Propose one canonical term and the words it replaces.
-   - **Edge cases.** Test a relationship between concepts with a concrete scenario that probes the boundary.
+   - **Fuzzy or overloaded.** Check whether the name still fits the current concept. When one word has distinct meanings across contexts, qualify each by context. Propose one canonical term per concept and the words it replaces.
+   - **Edge cases.** Test a relationship between concepts with a concrete scenario that probes the boundary. Before merging terms, try to find a case where their identities, lifecycles, or rules differ. Keep them separate when the distinction holds.
    - **Code.** When the user states how something works, check the code. Surface a contradiction as a question.
 
    Done when the term has one resolved meaning, or stays open on a named question.

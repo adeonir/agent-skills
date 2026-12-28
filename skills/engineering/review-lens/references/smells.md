@@ -10,7 +10,7 @@ The code smells from Fowler's *Refactoring* that the agent that reviews the diff
 Each entry reads: what it is → how to fix it.
 
 - **Mysterious Name:** a name that does not say what the thing does or holds → rename it, and give the new name.
-- **Duplicated Code:** the same logic in more than one place → extract it and call it from each.
+- **Duplicated Code:** one rule encoded in several places, even in different forms → name the change to that rule that would require updating each place and give it one owner. Keep similar code separate when the rules can change independently.
 - **Long Function:** a function that does several separable things → extract each into a function named for its purpose.
 - **Long Parameter List:** more parameters than a caller can follow, or a flag that selects a behavior → pass an object, or split the function.
 - **Global Data:** data that any part of the code can change → put it behind functions that control access.
