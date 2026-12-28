@@ -32,6 +32,8 @@ Eliminate the alternatives that violate a hard constraint identified in discover
 
 Use the success criteria from discovery as the evaluation dimensions. Build a table with one row per surviving alternative and one column per criterion, each cell `strong`, `adequate`, or `weak`. On plan entry, the baseline plan is evaluated in the same columns as every challenger, with no incumbency bonus.
 
+When an alternative has several parts, name the part that sets the work apart from what already exists and the parts that only support it. Propose an existing product or the simplest form for each supporting part, unless a hard constraint rules it out, and count effort spent on a supporting part as a cost.
+
 ## Trade-offs
 
 For each surviving alternative, state four lines under its name in bold: `Gain:` what you get, `Give up:` what you lose, `Risk:` what could go wrong, and `Assumption:` what must hold. Surface tensions explicitly: "Alternative A is best for speed but worst for flexibility."

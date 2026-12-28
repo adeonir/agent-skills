@@ -55,6 +55,7 @@ Progress:
 **Ask follow-up when:**
 
 - Components ungrouped → "What does this own?"
+- A component built in-house does not set the product apart → "Would an existing product or library do this?"
 - The design is a list of tech with no shape → "How do the pieces relate?"
 - An external service is named → "What happens when it fails?"
 
@@ -81,7 +82,7 @@ The Design Doc opens with the title `# Design Doc: <Project Name>` and the metad
 
 1. **Overview:** one paragraph on the system and what it does, then a system-context or component diagram.
 2. **Stack:** one `- **<Layer>:** <technology> — <one-line justification>` line per layer, ending in ` (ADR-NNN)` when an ADR records the choice.
-3. **Architecture:** the modules or layers, how they communicate, and where each responsibility lives, with an ER or sequence diagram when relationships or flows are non-trivial.
+3. **Architecture:** the modules or layers, how they communicate, and where each responsibility lives, and why a component is built in-house when an existing product would do its job, with an ER or sequence diagram when relationships or flows are non-trivial.
 4. **Data Model:** the main entities and their relationships.
 5. **External Integrations:** one `- **<Service>:** <use, and behavior on failure>` line per service.
 6. **Infra & Deploy:** the lines `- **Hosting:**`, `- **Environments:**`, and `- **CI/CD:**`.
