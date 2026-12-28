@@ -39,6 +39,10 @@ flowchart TD
 
 In `spec` mode: local commits on the integration branch `[issue-id]-[slug]`, one branch per task until it is integrated, each task set to in progress on dispatch and to done on integration, the spec set to in progress with its first task, and the checklist and investigation notes in `.artifacts/implement/[issue-id]/`; the main checkout is never switched. In `task` mode: local commits on the current branch, with a task issue set to in progress. Nothing is pushed.
 
+A task labelled `human` is work only a person can do, so no mode implements it. In `spec` mode, the tasks that depend on it wait until it is done in the tracker, and the report lists it.
+
+When a task finishes, the acceptance criteria that a test or command proves are ticked in its issue. In `spec` mode, once no task is ready or running, the decisions the blocked tasks need are asked in one message, and the tasks you answer for run again.
+
 ## Requirements
 
 Git. For `spec` mode, a connected tracker tool or authenticated CLI with sub-issues and blocking links, git worktree support, sub-agents, and a spec whose testing decisions name a test boundary. For `task` mode with an issue, a connected tracker tool or authenticated CLI.
