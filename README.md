@@ -29,6 +29,7 @@ npx skills add adeonir/agent-skills/<skill-name>
 | Skill | Description |
 | ----- | ----------- |
 | **[code-review](skills/engineering/code-review)** | Confidence-scored review of local changes, a branch, or a pull request, in quick and deep modes, checked against its issue |
+| **[commit](skills/engineering/commit)** | Conventional commits, one per subject, with messages written from the staged diff |
 | **[debug-tools](skills/engineering/debug-tools)** | Evidence-led debugging, from investigation to verified fix |
 | **[git-helpers](skills/engineering/git-helpers)** | Conventional commits, pull request creation, and pull request merging |
 | **[implement](skills/engineering/implement)** | Implement a spec with each task in a fresh sub-agent integrated on one branch, several standalone tasks in parallel on their own branches, or one task or request on the current branch or a new one |
