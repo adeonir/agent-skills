@@ -1,6 +1,6 @@
 ---
 name: commit
-description: "Commits local changes as conventional commits, one per subject, with messages written from the staged diff. Use when committing pending or staged changes, or when another skill reaches its commit step. Not for pushing, opening or merging a pull request, rewriting history, or reviewing code."
+description: "Commits local changes as conventional commits, one per subject, with messages written from the staged diff. Use when committing pending or staged changes. Not for pushing, opening or merging a pull request, rewriting history, or reviewing code."
 argument-hint: "[files or subject] | only staged"
 compatibility: Requires git.
 allowed-tools: Bash(git status:*) Bash(git diff:*) Bash(git log:*) Bash(git add:*) Bash(git commit:*) Read
@@ -23,12 +23,11 @@ Progress:
 ```
 
 1. **Set the scope.** Read `git status --short`, `git log --oneline -10 --no-merges`, and the project's commit rules. Take the first case that matches:
-   - **Another skill called this one:** only the files changed by its work. Leave out a file that already had changes before that work, and report it.
-   - **The user said "only staged":** the index as it is, as one commit.
-   - **The user named files or a subject:** only those files.
+   - **"Only staged":** the index as it is, as one commit.
+   - **Files or a subject were named:** only those files.
    - **Otherwise:** every pending file.
 
-   Never include a file that holds secrets or that git ignores. Report a file with secrets always, and an ignored file only when the user named it. When "only staged" covers such a file, stop and report it without committing. Done when every file in scope is listed.
+   Never include a file that holds secrets or that git ignores. Report a file with secrets always, and an ignored file only when it was named. When "only staged" covers such a file, stop and report it without committing. Done when every file in scope is listed.
 
 2. **Group by subject.** Put files in one group when one would be broken or incomplete without the other, and a test with the code it tests. Never ask whether to split. Never split one file between commits: put it in the group of its main change. "Only staged" is always one group. Done when every file in scope belongs to one group.
 
@@ -40,7 +39,7 @@ Progress:
 
    When a hook fails, fix the cause if it is in the files in scope, stage the fixed files by name, and repeat from the staged diff. Otherwise, stop and report the failure. Done when `git status --short` no longer lists the group's files, or, for "only staged", `git diff --cached` is empty.
 
-4. **Report.** Give the hash and message of each commit, and each file left out with the reason. When a diff removes, renames, or changes a public name, endpoint, field, or format, name what breaks and for whom. When another skill called this one, continue that skill's workflow with this report. Done when every file in scope is committed or reported.
+4. **Report.** Give the hash and message of each commit, and each file left out with the reason. When a diff removes, renames, or changes a public name, endpoint, field, or format, name what breaks and for whom. Done when every file in scope is committed or reported.
 
 ## Message
 

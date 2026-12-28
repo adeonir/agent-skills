@@ -11,12 +11,11 @@ flowchart LR
     C --> D[Report]
 ```
 
-| Who asks | What is committed |
-|----------|-------------------|
-| You, with no files named | Every pending file |
-| You, naming files or a subject | Only those files |
-| You, with "only staged" | The index as it is, in one commit |
-| Another skill | Only the files its work changed |
+| Request | What is committed |
+|---------|-------------------|
+| No files named | Every pending file |
+| Files or a subject named | Only those files |
+| "Only staged" | The index as it is, in one commit |
 
 ## Usage
 
