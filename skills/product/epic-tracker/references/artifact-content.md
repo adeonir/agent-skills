@@ -27,7 +27,7 @@ Naming the temporary state as where the evidence came from is allowed; the body 
 A title is a short human-readable phrase, slug-safe. No commands, flags, file paths, parentheses, brackets, or pipes — it becomes a branch name slug downstream. It is declarative:
 
 - **Epic** — names what users get (`User authentication`), never a narrative outcome (`Users can sign in securely`).
-- **Task** — names the deliverable (`Reset password flow`), never a narrative outcome (`User can reset their password to regain access`).
+- **Story** — names the deliverable (`Reset password flow`), never a narrative outcome (`User can reset their password to regain access`).
 - **Spike** — names the subject of the question (`Queue provider choice`), never the question itself (`Which queue provider should we use?`) and never an answer.
 - **Bug** — names the defect (`Login fails with expired token`), never a narrative of the fix or its outcome (`Users stay logged in after token refresh`).
 
@@ -35,8 +35,8 @@ The name is translated, not copied — see `Translate, don't replicate`: a borro
 
 ## Every line traces to a source
 
-A constraint or a criterion is written only when it traces to a source — a file in the repository, a linked doc, the parent epic, pasted context, or what the user stated.
+A constraint, a user story, or a criterion is written only when it traces to a source — a file in the repository, a linked doc, the parent epic, pasted context, or what the user stated.
 
-Filling an acceptance criterion, a success criterion, or an open question with generic best-practice lore — "a slow pre-commit hook trains the developer to skip it", "this will not scale", "cache invalidation gets tricky here" — states a concern the project never reported. It reads as a finding and behaves as scope: the invented concern pulls an implementation decision nobody asked for, and the reader cannot tell it apart from the constraints that came from the repository.
+Filling a user story, an acceptance criterion, a success criterion, or an open question with generic best-practice lore — "a slow pre-commit hook trains the developer to skip it", "this will not scale", "cache invalidation gets tricky here" — states a concern the project never reported. It reads as a finding and behaves as scope: the invented concern pulls an implementation decision nobody asked for, and the reader cannot tell it apart from the constraints that came from the repository.
 
 When one feels real but has no source, ask instead of asserting. The answer either becomes a sourced line or does not enter the artifact.

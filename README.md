@@ -51,7 +51,7 @@ npx skills add adeonir/agent-skills/<skill-name>
 | **[craft-ui](skills/product/craft-ui)** | Wireframe the arrangement, then mockup the visual direction, and deliver the chosen one |
 | **[design-md-builder](skills/product/design-md-builder)** | Visual identity — explore a direction, assess or evolve an existing one, and author its tokens |
 | **[domain-modeling](skills/product/domain-modeling)** | Canonical domain vocabulary: challenge, sharpen, and record terms as they resolve |
-| **[epic-tracker](skills/product/epic-tracker)** | Epics, tasks, spikes, and bugs — tracked in Linear or GitHub |
+| **[epic-tracker](skills/product/epic-tracker)** | Epics, stories, spikes, and bugs — tracked in Linear or GitHub |
 | **[open-pencil-workflows](skills/product/open-pencil-workflows)** | Batch edits, auto-layout fixes, and layout checks for OpenPencil designs |
 | **[research](skills/product/research)** | Sourced evidence on a product or code question: findings, implications, unknowns, and open questions |
 | **[storytelling](skills/product/storytelling)** | Story and experience direction for a site: thesis, tension, arc, pacing, and the role of interaction and movement |

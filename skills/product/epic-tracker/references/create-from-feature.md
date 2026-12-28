@@ -1,6 +1,6 @@
 # Create From Feature
 
-Turn a feature PRD or feature design doc into the delivery artifact it warrants: an epic, or a standalone task, spike, or bug.
+Turn a feature PRD or feature design doc into the delivery artifact it warrants: an epic, or a standalone story, spike, or bug.
 
 ## Rules for every run
 
@@ -36,7 +36,7 @@ Progress:
 3. **Size it.** Read [derivation.md](derivation.md) · the seams and the boundary rule, and cut the source's outcome and boundary along its seams, user outcomes first and cross-cutting quality targets after, then count what falls out:
 
    - **Two or more units**: an epic, which groups the children.
-   - **One unit**: a standalone task; a bug when the unit fixes behavior that already exists and is broken; a spike when the unit answers a question and builds nothing.
+   - **One unit**: a standalone story; a bug when the unit fixes behavior that already exists and is broken; a spike when the unit answers a question and builds nothing.
 
    The seams decide the count. A feature that reads as one configuration change, one defect class, or one enabling move is one unit however long its document is: document length is not a seam. Done when the count and the type are set.
 
@@ -47,15 +47,15 @@ Progress:
    | Type | Load |
    |---|---|
    | Epic | [create-epic.md](create-epic.md) · the discovery, the requirement statements, and the provenance gate; [epic.md](../assets/epic.md) · the template |
-   | Standalone task | [create-task.md](create-task.md) · the dispatch inputs and the requirement rule on a sizing run; [task.md](../assets/task.md) · the template |
+   | Standalone story | [create-story.md](create-story.md) · the dispatch inputs and the requirement rule on a sizing run; [story.md](../assets/story.md) · the template |
    | Standalone spike | [create-spike.md](create-spike.md) · the one-question rule and the dispatch inputs; [spike.md](../assets/spike.md) · the template |
    | Standalone bug | [create-bug.md](create-bug.md) · the signals, the severity, and the reproduction; [bug.md](../assets/bug.md) · the template |
 
-   On a task, spike, or bug, also read [ac-validation.md](ac-validation.md) · the condition contract and the validator. A standalone artifact carries no epic id, so the mode file's parent question does not run; run the rest of its discovery against the feature source. Done when the mode file and the template have been read and the mode file's discovery is complete.
+   On a story, spike, or bug, also read [ac-validation.md](ac-validation.md) · the condition contract and the validator. A standalone artifact carries no epic id, so the mode file's parent question does not run; run the rest of its discovery against the feature source. Done when the mode file and the template have been read and the mode file's discovery is complete.
 
 6. **Draft.** Fill the template as written: each section its Output format lists, under its Rules, with the dispatch inputs the mode file lists. When the feature source enumerates requirements and the artifact is standalone, no epic declares them: the statements enter as conditions, translated in form but never in norm, so the modal, the actor, the object, and every bound survive. Done when every section is written or removed as the Output format allows.
 
-7. **Pass the gates and validate.** Apply each gate the mode file states. On a task, spike, or bug, run the validation the mode file states. Done when every gate and rule passes; a failure returns to Step 6.
+7. **Pass the gates and validate.** Apply each gate the mode file states. On a story, spike, or bug, run the validation the mode file states. Done when every gate and rule passes; a failure returns to Step 6.
 
 8. **Dispatch.** Dispatch the draft through the Create section of `tracker.md`. Done when the tracker returns the artifact's id and URL.
 

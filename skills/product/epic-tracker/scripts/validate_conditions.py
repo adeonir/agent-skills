@@ -4,7 +4,7 @@ import argparse
 import re
 import sys
 
-HEADINGS = {"task": "Acceptance Criteria", "bug": "Acceptance Criteria", "spike": "Exit Criteria"}
+HEADINGS = {"story": "Acceptance Criteria", "bug": "Acceptance Criteria", "spike": "Exit Criteria"}
 MARKER = re.compile(r"^\s*[-*]\s+\\?\[\s*[xX]?\s*\\?\]\s*(.*)$")
 
 

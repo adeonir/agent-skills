@@ -1,6 +1,6 @@
 # AC Validation
 
-The condition contract for tasks, spikes, and bugs, the validator that enforces its shape, and the requirement check a task runs against the menu its epic supplies. Each condition is one checklist line; a well-formed line keeps each condition testable and parseable, and a malformed one is ambiguous to anything that consumes it.
+The condition contract for stories, spikes, and bugs, the validator that enforces its shape, and the requirement check a story runs against the menu its epic supplies. Each condition is one checklist line; a well-formed line keeps each condition testable and parseable, and a malformed one is ambiguous to anything that consumes it.
 
 ## Contents
 
@@ -35,7 +35,7 @@ Rules:
 Resolve `<this-skill>` to the directory the `SKILL.md` was read from. Pass the whole body on stdin through a quoted heredoc, so the shell expands nothing in it:
 
 ```bash
-python3 <this-skill>/scripts/validate_conditions.py --type <task|spike|bug>
+python3 <this-skill>/scripts/validate_conditions.py --type <story|spike|bug>
 ```
 
 The script reads the section under `## Acceptance Criteria`, or `## Exit Criteria` on a spike, up to the next `## ` heading. Every line opening with a checklist marker begins a new condition, and a following line with no marker continues it. It tolerates tracker normalization: trailing whitespace, blank lines between items, `*` for `-`, a checked box `[x]` for `[ ]`, escaped brackets, and items rewrapped across lines.
@@ -66,15 +66,15 @@ Condition 3 fails V3: duplicate of condition 1. Remove or differentiate one of t
 
 ## Requirement Check
 
-A task with a requirement menu runs this check after the validator, with the epic in hand. The validator reads the section in isolation and cannot run it. The check answers two questions:
+A story with a requirement menu runs this check after the validator, with the epic in hand. The validator reads the section in isolation and cannot run it. The check answers two questions:
 
-- **Every bound in a condition has a source.** Find the requirement on the menu the condition demonstrates. A condition that asserts more than that statement asks (a timing, a count, a threshold, a mechanism, or an outcome beyond the one it names) promises something nobody requested: the task now owes more than the requirement demands, and the extra strength forbids implementations the requirement would have accepted. A condition that demonstrates no requirement on the menu has no statement at all, so any bound in it is unsourced.
-- **Every assigned requirement is demonstrated.** When a breakdown assigned this task requirements, each one reaches some condition. An assigned requirement no condition demonstrates is the task silently dropping work the epic's coverage counts on: surface it, and add the condition or settle with the user that it belongs to a sibling. A direct create has no assignment, so nothing is owed and this question does not run.
+- **Every bound in a condition has a source.** Find the requirement on the menu the condition demonstrates. A condition that asserts more than that statement asks (a timing, a count, a threshold, a mechanism, or an outcome beyond the one it names) promises something nobody requested: the story now owes more than the requirement demands, and the extra strength forbids implementations the requirement would have accepted. A condition that demonstrates no requirement on the menu has no statement at all, so any bound in it is unsourced.
+- **Every assigned requirement is demonstrated.** When a breakdown assigned this story requirements, each one reaches some condition. An assigned requirement no condition demonstrates is the story silently dropping work the epic's coverage counts on: surface it, and add the condition or settle with the user that it belongs to a sibling. A direct create has no assignment, so nothing is owed and this question does not run.
 
-A bound with no source is a confirm, not a hard failure, because the task may be tightening the requirement on purpose:
+A bound with no source is a confirm, not a hard failure, because the story may be tightening the requirement on purpose:
 
 ```text
-Condition {n} asserts "{bound}", which no requirement on the menu asks for. Drop the bound, or confirm the task owes it. [drop/keep]
+Condition {n} asserts "{bound}", which no requirement on the menu asks for. Drop the bound, or confirm the story owes it. [drop/keep]
 ```
 
 Default keep. A `keep` records the extra scope as deliberate.
@@ -85,7 +85,7 @@ A condition may demonstrate no requirement: it may be implied quality with no ba
 
 Read paths never validate:
 
-- A task, spike, or bug fetched to be read, or fetched as the first step of an edit, is not validated on arrival. A fetched body may carry conditions in any shape; the consumer decides how to handle it.
+- A story, spike, or bug fetched to be read, or fetched as the first step of an edit, is not validated on arrival. A fetched body may carry conditions in any shape; the consumer decides how to handle it.
 - Status and overview reads inspect no body.
 
 An edit that does not change a condition skips validation: validation fires on the write path, when a condition changed, never on the read that precedes it.

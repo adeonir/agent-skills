@@ -1,6 +1,6 @@
 # Sync State
 
-Change status, read delivery state, reparent an artifact, or edit its dependencies.
+Change status, read delivery state, reparent an artifact, or edit its dependencies. A task in the tracker is an artifact here like any other.
 
 ## Rules for every run
 
@@ -24,21 +24,21 @@ Progress:
 
 3. **Run the operation.**
 
-   **List** ("list epics", "what's in progress", "show the tasks in this epic"). Reading delivery state is a tracker query, not a stored report: `list_artifacts` with the matching filter. Present the results; write nothing.
+   **List** ("list epics", "what's in progress", "show the stories in this epic"). Reading delivery state is a tracker query, not a stored report: `list_artifacts` with the matching filter. Present the results; write nothing.
 
    **Status change** ("mark done", "cancel this", "won't fix", "move to in-progress"). A bare status change is an update like any other, and takes the same guard:
 
    1. `fetch_artifact` to read the current status, and the artifact's type.
    2. When the tracker's status already differs from what the user expects, surface it and confirm before proceeding: someone moved it.
-   3. Closing an **epic** (`done` or `cancelled`) is a claim about its whole subtree, so read the subtree first: `list_artifacts` filtered to that epic. When any child is not closed, surface how many and in which status, and confirm before proceeding. Never close or cancel a child to make the epic's status true; each child is its own decision, taken on its own artifact. A task, spike, or bug closes without this read.
+   3. Closing an **epic** or a **story** (`done` or `cancelled`) is a claim about its whole subtree, so read the subtree first: `list_artifacts` filtered to that parent. When any child is not closed, surface how many and in which status, and confirm before proceeding. Never close or cancel a child to make the parent's status true; each child is its own decision, taken on its own artifact. Every other artifact closes without this read.
    4. Call `update_status` with the new value.
 
-   **Reparent** ("move this to epic X", "reparent this task"). Settle the milestone guard **before** moving: `set_parent` replaces the parent link, so once it runs the artifact no longer points at the epic the guard compares against.
+   **Reparent** ("move this to epic X", "reparent this story"). Settle the milestone guard **before** moving: `set_parent` replaces the parent link, so once it runs the artifact no longer points at the parent the guard compares against.
 
    1. `fetch_artifact` on the artifact: its current parent and its current milestone. This is the refetch every write already owes.
-   2. When it has a parent, `fetch_artifact` on that epic for the milestone the artifact should be carrying. A match is ordinary inheritance. Anything else (a different milestone, or one on an artifact that was standalone) is state the skill did not put there, so confirm it before replacing it.
-   3. `set_parent` with the target `epic_id`, resolved through the parent-epic resolution when the request names an epic by title or names none.
-   4. `fetch_artifact` on the target epic and dispatch `set_milestone` with the milestone it carries (none clears the artifact's milestone), so the artifact follows its epic under the milestone grouping.
+   2. When it has a parent, `fetch_artifact` on that parent for the milestone the artifact should be carrying. A match is ordinary inheritance. Anything else (a different milestone, or one on an artifact that was standalone) is state the skill did not put there, so confirm it before replacing it.
+   3. `set_parent` with the target `parent_id`: the id or URL the user names, or an epic resolved through the parent-epic resolution when the request names an epic by title or names none.
+   4. `fetch_artifact` on the target parent and dispatch `set_milestone` with the milestone it carries (none clears the artifact's milestone), so the artifact follows its parent under the milestone grouping.
 
    **Dependency change** ("block this on ENG-42", "unblock this", "this depends on X"). `set_dependencies` with the artifact's full `blocked_by` list, under the Dependencies rules and the same refetch guard as any other write. The relation is the record, and no body is written.
 

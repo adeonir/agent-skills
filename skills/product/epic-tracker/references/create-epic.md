@@ -1,6 +1,6 @@
 # Epic
 
-The Epic mode: a thematic container that groups related tasks, spikes, and bugs around one outcome.
+The Epic mode: a thematic container that groups related stories, spikes, and bugs around one outcome.
 
 ## Rules
 
@@ -41,7 +41,7 @@ Structured fields, never body prose; all but the requirements travel to the trac
 
 ## Gates
 
-> **Resumption gate**: could a fresh session derive this epic's tasks and scope from it and its references, with no chat history? If no, add the missing piece (link, scope boundary, decision).
+> **Resumption gate**: could a fresh session derive this epic's stories and scope from it and its references, with no chat history? If no, add the missing piece (link, scope boundary, decision).
 
 > **Provenance gate**: when the epic has no feature source and the project has a PRD (`docs/product/PRD.md`), does `## References` point to the PRD this epic derives from? Add it if missing, or confirm with the user that the epic is independent of it.
 

@@ -5,7 +5,7 @@ The Spike mode: an investigation that answers one question, closed by the answer
 ## Rules
 
 1. Keep to one question per spike. A request that holds two questions becomes two spikes: split it and confirm the split with the user.
-2. Never build the outcome the answer unblocks inside the spike; that is a task.
+2. Never build the outcome the answer unblocks inside the spike; that is a story.
 
 ## Discovery
 
