@@ -33,9 +33,9 @@ npx skills add adeonir/agent-skills/<skill-name>
 | **[implement](skills/engineering/implement)** | Implement a spec with each task in a fresh sub-agent integrated on one branch, several standalone tasks in parallel on their own branches, or one task or request on the current branch or a new one |
 | **[review-lens](skills/engineering/review-lens)** | Confidence-scored code review in quick and deep modes, checked against the spec |
 | **[spec-driven](skills/engineering/spec-driven)** | Spec-driven feature development from spec to delivery, with acceptance-criteria traceability |
-| **[state-intents](skills/engineering/state-intents)** | Turn inputs into concrete intents with the user, saved as Linear documents or local files |
 | **[strip-comments](skills/engineering/strip-comments)** | Delete narrating and excusing comments and fix the code they were covering |
 | **[tdd](skills/engineering/tdd)** | Build a change test-first, with tests anchored to the spec, issue, or request at confirmed seams |
+| **[to-intents](skills/engineering/to-intents)** | Turn inputs into concrete intents with the user, saved as Linear documents or local files |
 | **[to-spec](skills/engineering/to-spec)** | Turn agreed context into a behavior and technical specification tracked as an issue |
 | **[to-tasks](skills/engineering/to-tasks)** | Break a plan, a spec, or the conversation into tasks with their blocking tasks, registered in the tracker |
 | **[tracker-config](skills/engineering/tracker-config)** | Configure the project's issue tracker, Linear or GitHub, in the repository's local git config |
@@ -150,7 +150,7 @@ spec-driven discovers gap (missing entity, orphan flow, NFR drift)
 │   └── specs/      # spec-driven: specs archived manually
 ├── design/         # design-md-builder: tune session events · craft-ui: structure.yaml + wireframes/ + mockups/ + experiments/
 ├── implement/      # implement: checklist and notes per spec
-├── intents/        # state-intents: <id>-<slug>.md per intent, when not saved in Linear
+├── intents/        # to-intents: <id>-<slug>.md per intent, when not saved in Linear
 ├── research/       # research: <topic>.md reports · spec-driven: research cache
 └── specs/          # spec-driven: per-feature artifacts and state
 
