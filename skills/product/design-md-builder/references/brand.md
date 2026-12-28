@@ -9,9 +9,7 @@ When design IS the product: brand sites, landing and campaign pages, marketing s
 | Question | "Would someone say AI made this?" |
 | Bar | Distinctiveness — a clear point of view |
 | Failure | Safe, average, undifferentiated |
-| Permission | Committed color, distinctive type, art direction per section |
-
-Restraint without purpose reads as generic, not refined. A move that is voice on a brand surface (a drenched hero, a full-bleed color field) would be noise on a product surface — author tokens for this register, not the other.
+| Permission | Committed color, distinctive type, distinctive imagery |
 
 ## The brand slop test
 
@@ -21,13 +19,13 @@ If someone could look at it and say "AI made that" without hesitation, the ident
 
 What brand can author that product can't:
 
-- **Color** — Committed, Full palette, and Drenched are all on the table. A single saturated color across a hero is voice, not excess. Unnamed ambition collapses into beige; name a real reference before picking a strategy.
+- **Color** — Committed, Full palette, and Drenched are all on the table. Unnamed ambition collapses into beige; name a real reference before picking a strategy.
 - **Typography** — a characterful display paired with a refined body; real weight and size contrast (display ≥3× body); fluid `clamp()` headings. Reflex defaults (Inter, Roboto, system) are a tell on a brand surface. Typical roles: `display`, `title`, `subtitle`, `tagline`, `lead`, `eyebrow` — expressive voice — on top of the shared core `body` / `caption` / `code` / `label` / `button`. The pool is open, not exclusive: any role a surface needs is available (a brand form uses `label`), a functional variant is a suffixed entry (`-emphasis` / `-muted`), and a role that renders at several sizes may carry the size in its key (`display-sm`), additive to the vocabulary.
 - **Depth & shape** — expressive elevation and corner language as part of the voice.
 
 ## Brand bans (on top of `anti-slop.md`)
 
-- Timid palettes and average layouts — safe is invisible.
+- Timid palettes — safe is invisible.
 - Reflex-default fonts picked for safety, not voice.
 - Defaulting to editorial-magazine aesthetics on briefs that aren't magazine-shaped.
 - Monospace as lazy shorthand for "technical" when the brand isn't.

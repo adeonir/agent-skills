@@ -38,7 +38,7 @@ The shape every rule below follows:
 **Category:** Scope
 **Surface:** DESIGN.md
 **Severity:** warning
-**Check:** Prose or token keys contain product copy, feature or entity names, audience pitches, requirement IDs, milestones, roadmap language, the section order of a product page, or screen flow.
+**Check:** Prose or token keys contain product copy, feature or entity names, audience pitches, requirement IDs, milestones, roadmap language, page or screen composition, or screen flow.
 **Fix:** Keep identity reasoning and structural roles; replace strings with placeholders and product-domain keys with design roles.
 **Example fail:**
 ```markdown
@@ -48,7 +48,7 @@ The Refund Center hero reads “Recover revenue today” in display type.
 **Example pass:**
 ```markdown
 ## Components
-The hero carries one display-type headline over the surface color.
+Use display type for high-emphasis headings.
 ```
 
 ### library-name-leakage

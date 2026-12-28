@@ -1,6 +1,6 @@
 ---
 name: design-md-builder
-description: "Visual identity development and validation through the official `DESIGN.md` schema and CLI. Use when creating, refreshing, syncing, previewing, exporting, or diffing design tokens. Not for page layout, rendered variants, product copy, feature specs, production code, or code review."
+description: "Develops visual identities and documents them in `DESIGN.md`. Use when exploring a visual direction, auditing an existing identity, extracting design tokens from a reference or codebase, or creating, updating, validating, previewing, exporting, or comparing `DESIGN.md` tokens. Not for page layout, rendered variants, product copy, feature specs, production code, or code review."
 compatibility: Requires bun, npx, and python3.
 allowed-tools: Bash(bun:*) Bash(npx:*) Bash(python3:*) Read Write Edit Grep Glob WebFetch
 ---

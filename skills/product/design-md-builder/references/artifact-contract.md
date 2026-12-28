@@ -28,7 +28,7 @@ The body carries these sections in this order. Sections 1 to 8 are the official 
 6. `## Shapes` — the corner hierarchy, border widths, stroke posture, and shape language, in prose.
 7. `## Components` — the usage, states, sizing, and relationships for the component tokens. One line per component for what the properties cannot carry: border width, tracking, stroke, and the hover, active, and focus states.
 8. `## Do's and Don'ts` — one specific enforceable identity rule to follow, and one specific failure this identity is prone to.
-9. `## Imagery` — the photographic genre, color grade, framing and corner treatment, share of the page, and illustration style with stroke weight. The treatment, never the subject.
+9. `## Imagery` — the photographic genre, color grade, framing and corner treatment, and illustration style with stroke weight. The treatment, never the subject.
 10. `## Motion` — the animated properties, durations, easing, stagger, and what never animates.
 
 Write every heading in its official form. Read these aliases as the same section when a source file uses one:

@@ -13,9 +13,9 @@ Explore and lock a named visual direction without authoring tokens.
 
 1. **Load the context.** Read [discovery.md](discovery.md) · the available context, the field, and the register this job must respect. Read [brand.md](brand.md) or [product.md](product.md) · the posture for that register. Load [aesthetics.md](aesthetics.md), [style-directions.md](style-directions.md), and [anti-slop.md](anti-slop.md) · the catalog and the visual discipline.
 
-2. **Gather the inputs.** From product documents, use purpose, audience, usage conditions, stated register, taste, anti-references, and hard constraints. Strip document IDs, feature names, milestones, and roadmap language from the moodboard. Gather only the missing inputs that change the choice: what the product is, who uses it under what conditions, the decision this direction must unblock, the desired first-second feeling, light/dark needs, hard constraints, anti-references, and visual work the user already likes. When the user cannot name the feeling, propose two or three candidate feelings tied to the product and let the user pick one.
+2. **Gather the inputs.** From product documents, use purpose, audience, usage conditions, stated register, taste, anti-references, and hard constraints. Strip document IDs, feature names, milestones, and roadmap language from the moodboard. Carry forward known constraints and ask only about gaps that could change the shortlist: what the product is, who uses it under what conditions, the decision this direction must unblock, the desired first-second feeling, light/dark needs, hard constraints, anti-references, and visual work the user already likes. When the feeling affects the shortlist and the user cannot name it, offer candidate feelings tied to the product. Stop gathering when the brief supports a shortlist.
 
-3. **Shortlist three named catalog directions.** Unless the user requests another count. Choose directions that fit the product, surfaces, and register; never present a random sample. Each direction differs from the others in organizing principle, never only in palette: a reader with no design background can tell them apart from the descriptions alone.
+3. **Shortlist catalog directions.** Choose directions that satisfy the brief and differ in visual principle. Make the difference clear to a reader with no design background.
 
 4. **Present each direction.** With its lineage, visual rules, fit, failure condition, explicit trade-off, one signature move, and a one-line `reads as` in plain language for a reader with no design background. Explain its Style Axes mapping without reducing the direction to the axes.
 
@@ -43,7 +43,7 @@ Every moodboard opens with the frontmatter `direction` (the locked name), `opera
 
 1. **Point of View:** the visual thesis, the dominant direction, and the sacrifice it accepts.
 2. **Reads As:** one or two sentences in plain language for a reader with no design background.
-3. **Visual Rules:** one rule each for the structure, the texture and depth, the atmosphere, the color and contrast, the typography, the imagery, and the motion.
+3. **Visual Rules:** one rule for reusable layout guidance (spacing, density, alignment, and grid behavior), plus one rule each for texture and depth, atmosphere, color and contrast, typography, imagery, and motion.
 4. **Signature:** one memorable identity move.
 5. **Fit and Failure:** what makes the direction fit, tied to purpose, conditions, surface, or register, and the condition that would invalidate it.
 6. **Touchstones:** the real references behind it.

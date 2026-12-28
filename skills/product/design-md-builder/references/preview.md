@@ -19,7 +19,7 @@ Render document and styleguide views from one DESIGN.md, collect feedback in bat
    - `design.html` — a readable document view of the frontmatter and body. Escape embedded HTML so source content cannot execute.
    - `styleguide.html` — a visual identity view for colors, typography, spacing, radii, components, depth, shape, imagery, and motion.
 
-   Use the frontmatter as the normative value source. Render every specimen through CSS custom properties rather than literals. A literal token value may appear only as its label. Show a quiet placeholder when an official group is omitted deliberately.
+   Use the frontmatter as the normative value source. Bind each specimen through CSS custom properties to its source token or to the exact prose value when the schema cannot carry it. A literal token value may appear only as its label. Show a quiet placeholder when an official group is omitted deliberately.
 
    Render in `styleguide.html` what the frontmatter alone cannot show, from the exact values the prose carries:
 
@@ -52,7 +52,7 @@ Render document and styleguide views from one DESIGN.md, collect feedback in bat
 
    Conversational tweaks follow the same flow from this step. No interaction in the served views writes the identity.
 
-8. **Regenerate and re-gate.** Regenerate both transient views, run the component contrast, then run the full gate. Errors block completion; warnings remain visible.
+8. **Regenerate and re-gate.** Regenerate both transient views and run the full gate. Errors block completion; warnings remain visible.
 
 9. **Export on request.** Do not create persistent HTML during normal preview. When the user explicitly requests export, write the current views to `docs/design/design.html` and `docs/design/styleguide.html`, or to a user-supplied destination. Exported files contain no feedback chrome, event client, or server dependency. Report the paths, what the exported views hold in one to three sentences, and any open item they carry. Never paste the HTML.
 

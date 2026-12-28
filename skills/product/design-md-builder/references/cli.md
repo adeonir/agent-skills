@@ -30,7 +30,7 @@ If the project already provides the CLI, its project command is the invocation i
 
 The lint result is one state:
 
-- `clean` — zero CLI errors, zero CLI warnings, and no supplemental error.
+- `clean` — zero errors and zero warnings across the CLI and supplemental checks.
 - `passed with warnings` — zero CLI errors, one or more CLI or supplemental warnings, and no supplemental error.
 - `failed` — one or more CLI or supplemental errors.
 - `not audited` — the official CLI could not run.

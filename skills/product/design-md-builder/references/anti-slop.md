@@ -4,14 +4,13 @@ A field guide to the specific defaults that make a design read as machine-genera
 
 ## Scope
 
-Apply the color, typography, shape, surface, and elevation guidance to identity and tokens. Imagery entries guide the treatment recorded in `## Imagery`. Layout, iconography, and language entries provide context only: do not author page composition, product copy, or another concern's artifact from this skill. A tell never becomes a lint finding solely because it appears in this catalog.
+Apply the color, typography, shape, surface, and elevation guidance to identity and tokens. Imagery entries guide the treatment recorded in `## Imagery`. Iconography and language entries provide context only: do not author page composition, product copy, or another concern's artifact from this skill. A tell never becomes a lint finding solely because it appears in this catalog.
 
 **Contents**
 - [The mechanism](#the-mechanism)
 - [Color](#color)
 - [Typography](#typography)
 - [Shape, surface, and elevation](#shape-surface-and-elevation)
-- [Layout](#layout)
 - [Iconography and imagery](#iconography-and-imagery)
 - [Language](#language)
 - [The three legitimate exceptions](#the-three-legitimate-exceptions)
@@ -71,8 +70,6 @@ The reliable test for any token: **can you finish the sentence "this value is wh
 
 **Framework-default metrics.** Tracking untouched at every size; line-height left at the framework default across the whole scale; a size ramp that's just `text-sm` through `text-6xl` with nothing considered in between.
 
-**The hero configuration**: `text-6xl font-bold tracking-tight` centered, subhead in `text-xl text-slate-400` centered beneath, max-width around 2xl. This exact block appears in an enormous fraction of generated pages.
-
 **Centered body copy** at any length past a sentence.
 
 **Uppercase everything** without added tracking — uppercase needs breathing room; set solid, it looks broken rather than emphatic.
@@ -105,34 +102,6 @@ Load `typography.md` when the run does type work: it sets the inverse of every t
 **If you use shadows, give them physics.** A consistent light direction (usually top-down: y-offset positive, x near zero), a color sampled from the palette's dark end rather than neutral black, and at most two or three levels that mean genuinely different things. Ambient + direct layering (one tight dark shadow, one wide soft one) reads far more real than a single blur.
 
 **Reserve elevation for things that are actually above other things.** Modals, dropdowns, drag states. A static card is not floating.
-
----
-
-## Layout
-
-### The tells
-
-**The landing page template**, in this exact order: centered hero → three-column feature grid with icons in tinted rounded squares → "trusted by" logo strip → three-tier pricing with a ringed "Most Popular" middle → FAQ accordion → full-width CTA band → four-column footer. Any two or three of these in sequence is recognizable.
-
-**Everything centered.** `max-w-7xl mx-auto` with symmetric padding and center-aligned text at every level.
-
-**Uniform grids** — three equal columns, equal gutters, equal card heights, nothing spanning or breaking.
-
-**Uniform density** across the whole page, so nothing is emphasized by contrast.
-
-**Equal vertical rhythm** — every section separated by the same `py-24`, producing a page with no phrasing.
-
-### What to do instead
-
-**Commit to asymmetry, if the direction supports it.** Flush-left with a wide right margin. A 2/3–1/3 split. Content that breaks the grid deliberately. Asymmetry has to be a system-level commitment, though — sprinkled randomly it reads as a bug.
-
-**Vary density on purpose.** A dense block next to a sparse one creates emphasis for free and costs nothing. Uniform generosity is as monotonous as uniform crowding.
-
-**Vary section rhythm.** Sections that belong together sit closer. Spacing is the cheapest and most-ignored hierarchy tool available.
-
-**Question the card.** Cards are for genuinely discrete, comparable objects. For a list of features, a plain list with strong typographic hierarchy is usually better and always less generic.
-
-**Let structure follow content type.** Editorial content wants columns and rules. Data wants tables and alignment. Marketing wants a few large gestures. Copying a template designed for a different content type is how pages end up feeling arbitrary.
 
 ---
 
@@ -196,10 +165,6 @@ Run this against the finished DESIGN.md before handing off. Every hit needs a fi
 - [ ] Shadows have a light direction and a palette-derived color — or aren't used
 - [ ] No glassmorphism unless it's the stated direction
 - [ ] Elevation reserved for things actually above other things
-
-**Layout**
-- [ ] Layout structure follows the content type, not a landing-page template
-- [ ] Density and section rhythm vary purposefully
 
 **Overall**
 - [ ] Every token can complete "this is what it is because ___"

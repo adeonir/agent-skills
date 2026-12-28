@@ -30,7 +30,7 @@ Author or patch the root `DESIGN.md` from a confirmed direction or brownfield mo
 
    On brownfield, this job runs only after the identity assessment confirmed the mode. Done when one mode is chosen and its rules apply.
 
-3. **Plan the delta.** State the interpreted surfaces, register, source, direction, field, and confirmed mode. A locked moodboard already settles the direction. Read an existing root `DESIGN.md` before patching. On brownfield, write a delta the user stated directly; present a delta the agent proposed and write it only after the user accepts it.
+3. **Plan the delta.** State the interpreted surfaces, register, source, direction, field, and confirmed mode. A locked moodboard already settles the direction. Read an existing root `DESIGN.md` before patching. On brownfield, plan the patch from the confirmed delta.
 
 4. **Build the patch list.** Split it by frontmatter group and prose section, and write it down before touching the file.
 
@@ -174,7 +174,7 @@ components:
 
 The body carries the canonical sections, in the order and with the content the contract states.
 
-For a new file, copy this frontmatter and the sections the contract states, remove every comment, and replace every slot. For an existing file, keep its values and patch only the delta.
+For a new file, copy this frontmatter and the sections the contract states and replace every slot. For an existing file, keep its values and patch only the delta.
 
 ## Source handling
 
@@ -206,7 +206,7 @@ For codebases, follow available sources from declared themes and token files thr
 
 ## Content boundaries
 
-`DESIGN.md` describes identity and tokens only. It never contains product copy, feature names, audience pitches, requirement IDs, milestones, roadmap language, the section order of a product page, screen flow, framework classes, or UI-library components. It may describe layout identity, density, grid behavior, structural patterns without content (a full-bleed hero with the mark in the top-left corner), component roles, the icon set, and the font source.
+`DESIGN.md` describes identity and tokens only. It never contains product copy, feature names, audience pitches, requirement IDs, milestones, roadmap language, page or screen composition, screen flow, framework classes, or UI-library components. It may describe spacing scale, density, alignment, reading width, grid behavior, component roles, the icon set, and the font source.
 
 Copy is text the product shows: labels, headings, calls to action, and sample data. The case, tracking, and format of that text are style and stay (uppercase, `dd.mm.yyyy`).
 
