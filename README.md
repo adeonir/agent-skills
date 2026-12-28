@@ -33,6 +33,7 @@ npx skills add adeonir/agent-skills/<skill-name>
 | **[debug-tools](skills/engineering/debug-tools)** | Evidence-led debugging, from investigation to verified fix |
 | **[git-helpers](skills/engineering/git-helpers)** | Conventional commits, pull request creation, and pull request merging |
 | **[implement](skills/engineering/implement)** | Implement a spec with each task in a fresh sub-agent integrated on one branch, several standalone tasks in parallel on their own branches, or one task or request on the current branch or a new one |
+| **[pull-request](skills/engineering/pull-request)** | Open a pull request with evidence and follow its CI, or merge one that is ready |
 | **[spec-driven](skills/engineering/spec-driven)** | Spec-driven feature development from spec to delivery, with acceptance-criteria traceability |
 | **[strip-comments](skills/engineering/strip-comments)** | Delete narrating and excusing comments and fix the code they were covering |
 | **[tdd](skills/engineering/tdd)** | Build a change test-first, with tests anchored to the spec, issue, or request at confirmed seams |
