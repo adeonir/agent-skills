@@ -1,12 +1,12 @@
 ---
-name: review-lens
+name: code-review
 description: "Code review of local changes, a branch, or a pull request, in quick and deep modes, with confidence-scored findings and a check of the change against its spec, task, or other issue. Use for diff review, pull request review, guideline audits, issue compliance review, re-reviewing fixes, or applying findings. Not for markdown or prose review, manual acceptance testing, visual design review, or commit and branch mechanics."
 argument-hint: "[pull request | issue] [deep]"
 compatibility: Requires git and python3 3.9 or newer. Reads a pull request through GitHub MCP or gh, and a referenced issue through GitHub MCP, gh, or Linear MCP; gh also serves the deep review's prior-PRs pass.
 allowed-tools: Bash(git:*) Bash(gh:*) Bash(find:*) Bash(python3:*) Read Write Edit Task
 ---
 
-# Review Lens
+# Code Review
 
 Review code in quick or deep mode, annotating the diff against hallucination and scoring each finding by confidence.
 
@@ -27,7 +27,7 @@ Progress:
 
 Resolve `<this-skill>` to the directory the `SKILL.md` was read from; if the host does not expose that directory, stop and report an environment problem.
 
-1. **Set up.** Run `git status --porcelain`. When the user names a pull request, load [pull-request.md](references/pull-request.md) · the temporary worktree, the range, and what never runs in it, and work its Open section. A bare number is a pull request when one has it, and otherwise an issue. With no pull request and with uncommitted changes, the range is the working tree (`git diff HEAD`); otherwise it is the current branch against the base the user names, else `main` (`git diff <base>...HEAD`). With no base branch found, ask which branch to compare against. When the range has no changes, tell the user there is nothing to review, close the worktree if there is one, and stop. Run `git diff <range> | python3 <this-skill>/scripts/annotate_diff.py | tee ${TMPDIR:-/tmp}/review-lens-annotated.diff`: its output above `CHANGED_FILES:` is `ANNOTATED_DIFF`, and the paths below it are `CHANGED_FILES`. Done when the script exits `0`; exit `1` means the range produced no hunk, so check the range and run it again.
+1. **Set up.** Run `git status --porcelain`. When the user names a pull request, load [pull-request.md](references/pull-request.md) · the temporary worktree, the range, and what never runs in it, and work its Open section. A bare number is a pull request when one has it, and otherwise an issue. With no pull request and with uncommitted changes, the range is the working tree (`git diff HEAD`); otherwise it is the current branch against the base the user names, else `main` (`git diff <base>...HEAD`). With no base branch found, ask which branch to compare against. When the range has no changes, tell the user there is nothing to review, close the worktree if there is one, and stop. Run `git diff <range> | python3 <this-skill>/scripts/annotate_diff.py | tee ${TMPDIR:-/tmp}/code-review-annotated.diff`: its output above `CHANGED_FILES:` is `ANNOTATED_DIFF`, and the paths below it are `CHANGED_FILES`. Done when the script exits `0`; exit `1` means the range produced no hunk, so check the range and run it again.
 
 2. **Locate the issue.** Load [issue-review.md](references/issue-review.md) · the issue sources, what each kind of issue puts under check, the implementation notes, and the issue check, and work its Locate the Issue section. Done when the issue content is in hand, or the totals line will show `Issue: none`.
 
@@ -38,7 +38,7 @@ Resolve `<this-skill>` to the directory the `SKILL.md` was read from; if the hos
 
    On a re-review ("check fixes", "are the issues resolved"), reload the prior findings from `CODE_REVIEW.md` or the chat, and constrain the mode to the previously flagged `file:line` set plus newly changed lines; the issue agent re-checks the requirements behind prior issue gaps, with or without a line. With no prior findings, run the mode in full.
 
-   Run the mode through its Assemble section. When an agent fails, continue with the rest and mark the review partial. On a pull request, work the Close section of `pull-request.md`. Write every returned item under its `## Findings`, `## Guidelines Compliance`, or `## Issue Compliance` heading, each with its `- confidence: N` line, and pipe that text into `python3 <this-skill>/scripts/merge_findings.py ${TMPDIR:-/tmp}/review-lens-annotated.diff`. The script drops an item with an unknown severity, a missing or too low confidence, or a location the diff does not support, moves the critical items to confirm to their own section, dedups, sorts each section by severity, numbers the items, and computes the verdict. Done when it exits `0` and its sections and its `COUNTS:` and `VERDICT:` lines are in hand; exit `1` names the input it could not read, so fix it and run it again.
+   Run the mode through its Assemble section. When an agent fails, continue with the rest and mark the review partial. On a pull request, work the Close section of `pull-request.md`. Write every returned item under its `## Findings`, `## Guidelines Compliance`, or `## Issue Compliance` heading, each with its `- confidence: N` line, and pipe that text into `python3 <this-skill>/scripts/merge_findings.py ${TMPDIR:-/tmp}/code-review-annotated.diff`. The script drops an item with an unknown severity, a missing or too low confidence, or a location the diff does not support, moves the critical items to confirm to their own section, dedups, sorts each section by severity, numbers the items, and computes the verdict. Done when it exits `0` and its sections and its `COUNTS:` and `VERDICT:` lines are in hand; exit `1` names the input it could not read, so fix it and run it again.
 
 4. **Report.** Render the report in the form Output format states, from the script's sections and its `COUNTS:` and `VERDICT:` lines, and print it to the chat. Save it to `CODE_REVIEW.md` only when the user asks. Never post it to a pull request. Done when the report is printed.
 

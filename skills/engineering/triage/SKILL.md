@@ -31,7 +31,7 @@ Only read: change no file, branch, issue, or pull request, and never run the ski
 | Input | Next |
 |-------|------|
 | A defect or slowdown whose cause is unknown | `/debug-tools <symptom>` |
-| Finished changes to assess | `/review-lens` |
+| Finished changes to assess | `/code-review` |
 | A spec or task issue | Position |
 | An idea, a document, an intent, any other issue, or a defect whose cause is known | Sizes |
 | Anything else | the installed skill that owns the job, or `none` |
@@ -63,9 +63,9 @@ An S, M, or L with an open decision keeps its size and goes to `/grill-me <input
 | The pull request is open and no row above matches | `/git-helpers merge the pull request` |
 | The issue is a spec with no sub-issues | `/to-tasks <issue>` |
 | The issue is a spec with an open sub-issue | `/implement spec <issue>` |
-| There are uncommitted changes | `/review-lens` when the user confirms the work is finished, otherwise `/implement task <issue>`, with the request in place of an issue that is missing or has sub-issues |
+| There are uncommitted changes | `/code-review` when the user confirms the work is finished, otherwise `/implement task <issue>`, with the request in place of an issue that is missing or has sub-issues |
 | There are commits, and this conversation holds a review with no finding left to fix | `/git-helpers create the pull request` |
-| There are commits | `/review-lens` |
+| There are commits | `/code-review` |
 | The issue is open, has no sub-issues, and has no commits | `/implement task <issue>` |
 | No row above matches | `none`; ask the user what they want to start |
 

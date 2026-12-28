@@ -6,7 +6,7 @@ How to read a pull request into a temporary worktree, without touching the user'
 
 1. Read the pull request's number, title, description, base branch, head branch, and head commit through GitHub MCP, or with `gh pr view <number or URL> --json number,title,body,baseRefName,headRefName,headRefOid` when GitHub MCP is not available. With neither, report that the pull request cannot be read and stop. `<remote>` is the git remote that points to the pull request's repository; when none does, report that the review has to run in a clone of that repository and stop.
 2. Fetch the base with `git fetch <remote> <base branch>`, and read `<base sha>` with `git rev-parse FETCH_HEAD`. Then fetch the head with `git fetch <remote> refs/pull/<number>/head`, and read `<head sha>` the same way. This creates no local branch.
-3. Open the worktree at `<worktree>`, the absolute path of `${TMPDIR:-/tmp}/review-lens-pr-<number>`, with `git -c core.hooksPath=/dev/null worktree add --detach <worktree> <head sha>`. When an earlier review left one there, remove it first as Close states.
+3. Open the worktree at `<worktree>`, the absolute path of `${TMPDIR:-/tmp}/code-review-pr-<number>`, with `git -c core.hooksPath=/dev/null worktree add --detach <worktree> <head sha>`. When an earlier review left one there, remove it first as Close states.
 
 The range is `<base sha>...<head sha>`.
 

@@ -8,10 +8,10 @@
       "name": "engineering",
       "source": "./",
       "skills": [
+        "./skills/engineering/code-review",
         "./skills/engineering/debug-tools",
         "./skills/engineering/git-helpers",
         "./skills/engineering/implement",
-        "./skills/engineering/review-lens",
         "./skills/engineering/spec-driven",
         "./skills/engineering/strip-comments",
         "./skills/engineering/tdd",

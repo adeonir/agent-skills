@@ -28,10 +28,10 @@ npx skills add adeonir/agent-skills/<skill-name>
 
 | Skill | Description |
 | ----- | ----------- |
+| **[code-review](skills/engineering/code-review)** | Confidence-scored review of local changes, a branch, or a pull request, in quick and deep modes, checked against its issue |
 | **[debug-tools](skills/engineering/debug-tools)** | Evidence-led debugging, from investigation to verified fix |
 | **[git-helpers](skills/engineering/git-helpers)** | Conventional commits, pull request creation, and pull request merging |
 | **[implement](skills/engineering/implement)** | Implement a spec with each task in a fresh sub-agent integrated on one branch, several standalone tasks in parallel on their own branches, or one task or request on the current branch or a new one |
-| **[review-lens](skills/engineering/review-lens)** | Confidence-scored review of local changes, a branch, or a pull request, in quick and deep modes, checked against its issue |
 | **[spec-driven](skills/engineering/spec-driven)** | Spec-driven feature development from spec to delivery, with acceptance-criteria traceability |
 | **[strip-comments](skills/engineering/strip-comments)** | Delete narrating and excusing comments and fix the code they were covering |
 | **[tdd](skills/engineering/tdd)** | Build a change test-first, with tests anchored to the spec, issue, or request at confirmed seams |
@@ -101,13 +101,13 @@ flowchart TD
     CU -.->|mockup| SD
     CW -.->|final copy| SD
 
-    SD -.->|review changes| RL[review-lens]
+    SD -.->|review changes| RL[code-review]
     SD -.->|commit or pull-request| GH[git-helpers]
     RL -.->|review findings resolved| GH
     classDef plain fill:transparent,stroke:transparent
 ```
 
-Dotted arrows show optional handoffs. The visual path goes through `design-md-builder` to `craft-ui`. `copywriting` can supply final copy after it. `review-lens` and `git-helpers` act after implementation when needed.
+Dotted arrows show optional handoffs. The visual path goes through `design-md-builder` to `craft-ui`. `copywriting` can supply final copy after it. `code-review` and `git-helpers` act after implementation when needed.
 
 **debug-tools**, **rule-creator**, **domain-modeling**, **grill-me**, **take-notes**, **handoff**, **session-retro**, **skill-feedback**, and **wrap-up** run when their own jobs are needed.
 **storytelling** runs at any phase and reads whatever materials exist.
@@ -127,7 +127,7 @@ For a feature, a common route is:
 8. `craft-ui` -> wireframes and mockups when this visual path is used.
 9. `copywriting` -> final copy when needed, including after the visual path.
 10. `spec-driven` -> feature specification and implementation.
-11. `review-lens` -> review of the changes when needed.
+11. `code-review` -> review of the changes when needed.
 12. `git-helpers` -> commits and pull requests when needed.
 
 ### Feedback loop

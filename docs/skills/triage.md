@@ -45,4 +45,4 @@ Git. Issues and intents are read through the Linear MCP, and GitHub issues and p
 
 ## FAQ
 
-**Q: Does it know whether the review already ran?** A: Only when the review happened in the same conversation, because `review-lens` leaves no record by default.
+**Q: Does it know whether the review already ran?** A: Only when the review happened in the same conversation, because `code-review` leaves no record by default.

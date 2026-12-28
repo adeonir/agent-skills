@@ -1,4 +1,4 @@
-# Review Lens
+# Code Review
 
 Confidence-scored code review in quick and deep modes, for local changes, a branch, or a pull request, checked against its issue.
 
