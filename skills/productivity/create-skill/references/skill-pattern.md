@@ -5,10 +5,11 @@ The files of a skill and the form of each one, built on the [Agent Skills](https
 ## Contents
 
 - The skill directory
-- SKILL.md: frontmatter, opening, index, length
+- SKILL.md: frontmatter, opening, index, injected commands, length
 - references/: header, procedure, material, naming
 - scripts/: interface, invocation
 - assets/
+- MCP tools
 - Host metadata
 
 ## The skill directory
@@ -67,6 +68,10 @@ For example:
 ```
 
 State a situation, not a topic, so the agent can choose from the entry alone. Material has no entry.
+
+### Injected commands
+
+A `` !`<command>` `` placeholder is replaced by the output of its command before the agent reads the file. Use it only in `SKILL.md`, because a reference reaches the agent with the placeholder unreplaced, and only with a command that reads state, because it runs on every invocation. A step that needs the output also carries the command, for a host that does not replace placeholders.
 
 ### Length
 
@@ -143,6 +148,10 @@ An asset is data that a procedure reads or fills.
 - Keep a template in `assets/` only when several jobs fill it, named for the artifact it produces, such as `design.template.md`. A template that one job fills stays in that job's procedure, under `## Output format`.
 - Write a template in prose: one opening sentence with the title, the fixed lines, and the rule for an empty or optional section, then a numbered list of the sections in order, each as `**<Section>:**` followed by what it carries, with every literal form in code. Put what the output must not carry under `## Rules`. Use no `{{slots}}` and no `{notes}`.
 - Have the step say whether it reads or fills the asset, and whether to fill it as written or adapt it.
+
+## MCP tools
+
+Name every MCP tool as `Server:tool_name`. Have the step check that the server is available before it calls the tool, and say what to do when it is not: the alternative to use, or that the run stops. State in `compatibility` whether the server is required or optional.
 
 ## Host metadata
 
