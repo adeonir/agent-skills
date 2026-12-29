@@ -50,9 +50,9 @@ Resolve `<this-skill>` to the directory the `SKILL.md` was read from; if the hos
 
    Neither option includes an item under `## To Confirm` or a fix that overrides a decision of the issue: those need their number. Never write to a code file without this answer.
 
-   Apply the chosen fixes one at a time. After each, run the tests that cover the changed code, and the lint and the build for that code. When a check that passed before the fix fails and correcting the fix does not settle it, undo that fix's own edits, record the failure, and continue with the next. When Step 1 found no uncommitted changes, commit each fix on its own, by the repository's commit convention; otherwise leave every fix uncommitted, because a commit would take the user's changes with it. Never push.
+   Apply the chosen fixes one at a time. After each, run the tests that cover the changed code, and the lint and the build for that code. When a check that passed before the fix fails and correcting the fix does not settle it, undo that fix's own edits, record the failure, and continue with the next. When Step 1 found no uncommitted changes, load the `commit` skill after each fix and name that fix's files, so each fix has its own commit; otherwise leave every fix uncommitted, because a commit would take the user's changes with it. Never push.
 
-   Then report each chosen fix with its number, its commit or `not committed`, and the checks that ran with their results, and each fix undone with its reason. Done when every chosen fix is applied or undone, and reported; when the user chooses none, the step ends.
+   Then report each chosen fix with its number, its commit or `not committed`, and the checks that ran with their results, each compatibility break the `commit` skill reported, and each fix undone with its reason. Done when every chosen fix is applied or undone, and reported; when the user chooses none, the step ends.
 
 ## Output format
 

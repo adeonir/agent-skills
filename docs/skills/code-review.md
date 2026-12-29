@@ -62,6 +62,7 @@ A pull request is read in a temporary worktree, which is removed after the revie
 
 - Git
 - Python 3.9 or newer, standard library only — annotates the diff and validates, dedups, and sorts the findings
+- The `commit` skill — to commit each fix
 - GitHub MCP or `gh` CLI — to review a pull request
 - GitHub MCP, `gh` CLI, or Linear MCP — optional, to read an issue the change references
 - `gh` CLI — optional, for the deep review's prior-PRs pass; it is skipped gracefully when `gh` or a GitHub remote is absent
