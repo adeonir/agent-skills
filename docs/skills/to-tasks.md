@@ -21,7 +21,7 @@ flowchart TD
 | Source | Requirements, decisions, and exclusions from a plan, a spec, or the conversation, plus any existing sub-issues |
 | Investigation | Prefactor candidates, wide mechanical changes, and open questions whose answers change the tasks |
 | Breakdown | Tasks cut as vertical slices that together cover the requirements, each with its blocking tasks |
-| Breakdown review | User-approved titles, one-line summaries, and blocking tasks, plus the questions still unanswered |
+| Breakdown review | User-approved titles, one-line summaries, blocking tasks, and labels, plus the questions still unanswered |
 | Registration | One issue per task, with its blocking tasks |
 | Return | Task links, and the unanswered questions with the requirements they leave uncovered |
 
@@ -35,7 +35,15 @@ flowchart TD
 
 ## Output
 
-One issue per task, with the `task` label and its blocking tasks. Work only a person can do, such as issuing a credential, gets its own task, which also has the `human` label. When the source is an issue, each task is its sub-issue.
+One issue per task, with the `task` label and its blocking tasks. When the source is an issue, each task is its sub-issue. Two more labels say who does the work:
+
+| Labels | Who does it |
+|--------|-------------|
+| `agent` | An agent does the whole task |
+| `human` | Only a person can do it, such as issuing a credential |
+| `agent` and `human` | An agent does most of it, and a person does the criteria marked `(human)`, such as typing an administrator password |
+
+No task waits for a published release or a deployed environment. A requirement that needs one is named in the breakdown review.
 
 ## Requirements
 

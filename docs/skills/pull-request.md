@@ -29,7 +29,7 @@ Each operation runs on its own.
 
 ## Output
 
-The body follows the repository's pull request template. Without one, it has a Summary, then Evidence, Merge risk, and `Closes #N` when each applies.
+The body follows the repository's pull request template. Without one, it has a Summary, then Evidence, Merge risk, and `Closes #N` when each applies. It writes `Refs #N` instead while the issue or one of its sub-issues still has a person's work open, so the merge does not close it.
 
 The repository's local git config stores the merge method under `tracker.merge-method`.
 

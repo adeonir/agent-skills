@@ -41,7 +41,7 @@ Progress:
 
    Never ask the user for evidence, and never state a result that did not run. Done when the evidence is in hand or ruled out.
 
-6. **Write the title and body.** Write the title as Output format states. For the body, use the repository's pull request template when its root, `.github/`, or `docs/` has one, and fill it from the diff, the commits, and the evidence, never stating something that has no source there. Otherwise, write the body as Output format states. Done when each claim about the change maps to a hunk read in Step 4.
+6. **Write the title and body.** When the tracker is GitHub, read each issue the closing reference names, with its labels, its criteria, and its sub-issues. Write the title as Output format states. For the body, use the repository's pull request template when its root, `.github/`, or `docs/` has one, and fill it from the diff, the commits, and the evidence, never stating something that has no source there. Otherwise, write the body as Output format states. Done when each claim about the change maps to a hunk read in Step 4.
 
 7. **Open the pull request.** Call `GitHub:create_pull_request` with the head `{branch}`, the base, the title, and the body, and keep the number it returns as `{number}`. When Step 1 found `{number}`, call `GitHub:update_pull_request` instead: start from its current body, keep what is still true, and change only what the branch made wrong or left out. Read the pull request back: when its body is empty, set it again. Then attach each image from Step 5 with `gh pr edit {number} --attach '<file>#<what the image shows>'`; when `gh` is not available, leave the images out and report it. Done when the pull request has its body and its images, or the report names what is missing.
 
@@ -63,7 +63,7 @@ Progress:
 1. **Summary:** what the branch does and why, in one to three short sentences, with the smallest visual that makes the point clear: a shaped diff for a change inside an existing structure, Mermaid for an interaction, or a short file tree for ownership.
 2. **Evidence:** `**Before:**` and `**After:**`, each with its command and output, or a line that says what the image shows. Never list passing tests: the CI shows them.
 3. **Merge risk:** what a revert does not undo, such as a migration, deleted data, or a changed public contract, and what it affects. Always present when the title carries `!`.
-4. **Closing reference:** one `Closes #N` line per issue that the user, the branch name, or the commits name, only when `git config --local --get tracker.kind` returns `github`. When closing a parent, omit its sub-issues. Add it to a template's body too.
+4. **Closing reference:** one `Closes #N` line per issue that the user, the branch name, or the commits name, only when `git config --local --get tracker.kind` returns `github`. When closing a parent, omit its sub-issues. Write `Refs #N` instead when the issue or one of its sub-issues has an unticked criterion marked `(human)`, or when an open sub-issue is labelled `human` without `agent`, because the merge would close it before the person's part is done. Add it to a template's body too.
 
 ## Rules
 

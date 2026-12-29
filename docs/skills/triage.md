@@ -32,7 +32,7 @@ An S, M, or L with an open decision goes to `grill-me` first. Each intent that `
 
 ## Output
 
-Two lines in chat: the size and its reason, or where the work stands, then the next command. It changes nothing and does not run the command.
+Two lines in chat: the size and its reason, or where the work stands, then the next command. When only a person's work is left, it names that work instead of a command. It changes nothing and does not run the command.
 
 ```text
 L · one deliverable across the portal and the claims API, with no open decision

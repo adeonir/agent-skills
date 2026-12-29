@@ -18,7 +18,7 @@ Only read: change no file, branch, issue, or pull request, and never run the ski
 
    - **With an input:** read it in full. An intent is a sub-document of the project's `Intents` document, or a file in an `intents` folder. For an issue, include its parent; when it is a spec or a task, also read the state below, for the branch whose name starts with `<issue id>-` when there is one. When the input cannot be reached, ask the user to paste it.
    - **With no input:** choose the branch, then read the state below for it. Use the current branch when it is not the default one, or when it has uncommitted changes. Otherwise, list the local branches whose name opens with an issue ID and the open spec issues, counting a branch and its issue as one: use the only one there is, and ask the user which one when there are several.
-   - **The state:** the branch's commits ahead of the default branch, the uncommitted changes in the checkout or worktree that holds it, the issue its name opens with, with its status, its sub-issues and their status, and its pull request with the state, the checks, the review decision, and the unresolved comments. When the tracker or GitHub cannot be reached, continue with the rest.
+   - **The state:** the branch's commits ahead of the default branch, the uncommitted changes in the checkout or worktree that holds it, the issue its name opens with, with its status, labels, and unticked criteria, the same for its sub-issues, and its pull request with the state, the checks, the review decision, and the unresolved comments. When the tracker or GitHub cannot be reached, continue with the rest.
 
    Done when the input is read, or the state is read and each source that could not be reached is known.
 
@@ -53,6 +53,8 @@ An S, M, or L with an open decision keeps its size and goes to `/grill-me <input
 
 ## Position
 
+An open issue waits for a person when it is labelled `human` without `agent`, or when it has unticked criteria and all of them are marked `(human)`.
+
 | State | Next |
 |-------|------|
 | The pull request is merged | `/retro` when the work ran in this session, otherwise `/retro <issue or branch>` |
@@ -62,10 +64,11 @@ An S, M, or L with an open decision keeps its size and goes to `/grill-me <input
 | The pull request has a running check or waits for a required review | `none`; name what it waits for |
 | The pull request is open and no row above matches | `/pull-request merge <number>` |
 | The issue is a spec with no sub-issues | `/to-tasks <issue>` |
-| The issue is a spec with an open sub-issue | `/implement spec <issue>` |
+| The issue is a spec with an open sub-issue that does not wait for a person | `/implement spec <issue>` |
 | There are uncommitted changes | `/code-review` when the user confirms the work is finished, otherwise `/implement task <issue>`, with the request in place of an issue that is missing or has sub-issues |
 | There are commits, and this conversation holds a review with no finding left to fix | `/pull-request create` |
 | There are commits | `/code-review` |
+| The issue waits for a person, or is a spec whose open sub-issues all do | `none`; name what the person has to do |
 | The issue is open, has no sub-issues, and has no commits | `/implement task <issue>` |
 | No row above matches | `none`; ask the user what they want to start |
 
@@ -73,5 +76,5 @@ An S, M, or L with an open decision keeps its size and goes to `/grill-me <input
 
 The reply is two lines, with every placeholder filled in:
 
-1. **Reading:** for a sized input, `<size> · <reason>`, where the reason names the open decision when there is one. For a row of Position, `<branch or none> · <issue or none> · tasks <done>/<total> · PR <number and state, or none>`, without the tasks part when the issue has no sub-issues, and with ` · not read: <source>` at the end for each source that could not be reached. For any other row of Entry, the reason alone. Write the reason in the glossary's terms when the project has a glossary.
+1. **Reading:** for a sized input, `<size> · <reason>`, where the reason names the open decision when there is one. For a row of Position, `<branch or none> · <issue or none> · tasks <done>/<total> · PR <number and state, or none>`, without the tasks part when the issue has no sub-issues, with ` · waiting for a person: <issues>` when the issue or a sub-issue waits for one, and with ` · not read: <source>` at the end for each source that could not be reached. For any other row of Entry, the reason alone. Write the reason in the glossary's terms when the project has a glossary.
 2. **Next:** `Next: <command>`, or `Next: none` followed by what the work waits for or the question to the user.

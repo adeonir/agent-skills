@@ -28,12 +28,14 @@ When the spec is not none, load the `tdd` skill and build test-first through a b
 
 Never run an action that `git revert` cannot undo outside a local or test environment, such as a destructive migration, a payment, a deletion in an external service, or a deploy. Write the code for it, verify it locally, and name in the notes the action left for a person to run. When the task cannot be finished without the action, report a blocker.
 
+A criterion marked `(human)` is a person's: never attempt it. Prepare the state it needs in the worktree from your final commit, as the last step before reporting, return it with proof none, and put in the notes what the person does. It is never a blocker. Do every other criterion yourself, including one that needs the running app observed.
+
 Before reporting, merge the current tip of [base branch] into your branch, resolve any conflict, and finish the merge with `git commit --no-edit`. Then run the tests your change affects on that commit and record the commit SHA they ran on. [full suite line] Fix a failure your change causes, wherever the fix is. A failure that also happens on [base branch] without your change is not yours: leave it untouched and report it as a note. When the same check still fails after three attempts to fix it, stop and report it as a blocker, with the last error and what you tried.
 
 Stop and report when the task contradicts its issue, the spec, or the code, when a test is wrong against the task or the spec, or when finishing it needs a decision that the issue, the spec, and the decisions above leave open — a security exception, a new asset, a file or behavior the task does not cover. Where a loaded skill says to wait for the user, report a blocker instead. Never ask the user.
 
 Return only:
-{task, commits, verification: [{command, exit code, commit}], criteria: [{criterion, proof: the test or command that proves it, or none}], notes: [observation], deviations: [behavior departing from the spec], blockers: [reason]}
+{task, commits, verification: [{command, exit code, commit}], criteria: [{criterion, proof: the test, command, or observation of the running app that proves it, or none}], notes: [observation], deviations: [behavior departing from the spec], blockers: [reason]}
 
 List every acceptance criterion of the task issue under criteria. A blocker is a reason the task could not be finished. Work that is finished, but where a criterion's check has no path you can reach (for example, input consumed by another process), is a note naming the criterion and why it could not be observed, not a blocker. Anything else you observed — a behavior no test covers, slow setup repeated across tests, a check covered by a faster test, a merge with nothing to merge, a limit of the change — is a note, and a note never blocks. Behavior your change brings that departs from a spec line is a deviation, and a deviation never blocks.
 ```

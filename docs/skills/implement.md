@@ -37,11 +37,13 @@ flowchart TD
 
 ## Output
 
-In `spec` mode: local commits on the integration branch `[issue-id]-[slug]`, one branch per task until it is integrated, each task set to in progress on dispatch and to done on integration, the spec set to in progress with its first task, and the checklist and investigation notes in `.artifacts/implement/[issue-id]/`; the main checkout is never switched. In `task` mode: local commits on the current branch, with a task issue set to in progress. Nothing is pushed.
+In `spec` mode: local commits on the integration branch `[issue-id]-[slug]`, one branch per task until it is integrated, each task set to in progress on dispatch and to done once it is integrated with every criterion ticked, the spec set to in progress with its first task, and the checklist and investigation notes in `.artifacts/implement/[issue-id]/`; the main checkout is never switched. In `task` mode: local commits on the current branch, with a task issue set to in progress. Nothing is pushed.
 
-A task labelled `human` is work only a person can do, so no mode implements it. In `spec` mode, the tasks that depend on it wait until it is done in the tracker, and the report lists it.
+A task labelled only `human` is work only a person can do, so no mode implements it. In `spec` mode, the tasks that depend on it wait until it is done in the tracker, and the report lists it.
 
-When a task finishes, the acceptance criteria that a test or command proves are ticked in its issue. In `spec` mode, once no task is ready or running, the decisions the blocked tasks need are asked in one message, and the tasks you answer for run again.
+In a task labelled `agent` and `human`, the agent does everything except the criteria marked `(human)`. In `task` mode with one task, it asks you to do them at the end. In the other runs, the report lists them, the task stays in progress, and its worktree is kept for you. Once you tick them, the next `spec` run closes the task and removes the worktree. A task that needs the result of one of those criteria waits for it.
+
+When a task finishes, the acceptance criteria that a test, a command, or an observation of the running app proves are ticked in its issue. In `spec` mode, once no task is ready or running, the decisions the blocked tasks need are asked in one message, and the tasks you answer for run again.
 
 ## Requirements
 
