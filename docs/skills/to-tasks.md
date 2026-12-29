@@ -43,6 +43,8 @@ One issue per task, with the `task` label and its blocking tasks. When the sourc
 | `human` | Only a person can do it, such as issuing a credential |
 | `agent` and `human` | An agent does most of it, and a person does the criteria marked `human`, such as typing an administrator password |
 
+Each criterion is in one task, where it can be proved. When the proof needs an environment that no task delivers, such as two signed builds and a local update feed, a separate verification task prepares it and proves those criteria.
+
 No task waits for a published release or a deployed environment. A requirement that needs one is named in the breakdown review.
 
 ## Requirements
