@@ -1,4 +1,4 @@
-# Session Retro
+# Retro
 
 Proposes changes to the agent's environment from what went wrong in a session, and applies the ones you pick.
 
@@ -24,7 +24,7 @@ flowchart LR
 
 ```text
 run a retro on this session
-/session-retro the implementation of ENG-42
+/retro the implementation of ENG-42
 what should we change in the setup so the agent does not make this mistake again
 review this implementation session and propose environment improvements
 ```

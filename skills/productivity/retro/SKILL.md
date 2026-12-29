@@ -1,11 +1,11 @@
 ---
-name: session-retro
+name: retro
 description: 'Reviews a finished coding session, the current one or an earlier one the user names, and, from the evidence in it, proposes changes to the environment the agent works in, and applies the ones the user picks, so the same lost time and mistakes do not recur: `AGENTS.md` files, rules, automated checks, navigation, tool use, and information access. Use when the user asks for a retro or retrospective on a coding session, to improve the agent setup after a session, or says "what should we change so this does not happen again". Not for writing or trimming an AGENTS.md or rule with no session behind it, a standalone defect report on one skill, session handoffs, end-of-session notes, or code review.'
 argument-hint: "[session]"
 disable-model-invocation: true
 ---
 
-# Session Retro
+# Retro
 
 Find where a session lost time or went wrong, and propose changes to the environment the agent works in. Print the candidates in chat, and apply only the ones the user picks.
 
@@ -51,7 +51,7 @@ Find where a session lost time or went wrong, and propose changes to the environ
 
 ## Output format
 
-The reply opens with the title `# Session retro: <session task in one line>`, then one section per candidate, in the order Step 4 sets, each headed `## <number>. <Category>: <the change, in one short sentence>` and carrying these lines in this order, each written as `- **<Label>:** <value>`:
+The reply opens with the title `# Retro: <session task in one line>`, then one section per candidate, in the order Step 4 sets, each headed `## <number>. <Category>: <the change, in one short sentence>` and carrying these lines in this order, each written as `- **<Label>:** <value>`:
 
 1. **Evidence:** what happened and where: the turn, the log, or the file and line. Quote only when the exact words matter, such as an error message.
 2. **Cause:** `lacked a fact`, `unclear or contradictory instruction`, `instruction ignored`, `nothing checked the result`, or `needless or misplaced instruction`.
