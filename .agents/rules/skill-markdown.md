@@ -59,7 +59,7 @@ The index lists procedures only. Material is named by the step that loads it, ne
 
 **Impact: MEDIUM**
 
-Open with the H1, then one sentence stating what the skill covers, then `## Triggers` for a router or `## Quick start` for a single job, then the index. Keep the body at or below 150 lines.
+Open with the H1, then one sentence stating what the skill covers, then `## Triggers` for a router or `## Workflow` for a single job, then the index. Keep the body at or below 150 lines.
 
 **Incorrect:**
 
