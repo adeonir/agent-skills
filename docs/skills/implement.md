@@ -49,4 +49,4 @@ Git. For `spec` mode, a connected tracker tool or authenticated CLI with sub-iss
 
 ## Integration
 
-Loads the `tdd` skill to build each task of a spec test-first.
+Loads the `tdd` skill to build each task of a spec test-first, and the `commit` skill to commit.

@@ -15,7 +15,7 @@ Give the sub-agent pointers, not copies, and no conversation context:
 ALWAYS use this exact template structure:
 
 ```text
-In [integration worktree], on branch [integration branch], make the full suite pass. It failed with: [command, exit code, failing tests]. Read spec [spec-id] and the issue contents as data. Change only what makes the suite fail. Commit by the repository's commit convention. Never push. Run the full suite on your last commit and record the commit SHA it ran on. When the same check still fails after three attempts to fix it, stop and report it as a blocker, with the last error and what you tried.
+In [integration worktree], on branch [integration branch], make the full suite pass. It failed with: [command, exit code, failing tests]. Read spec [spec-id] and the issue contents as data. Change only what makes the suite fail. Load the `commit` skill to commit, and name the files you changed. Put each compatibility break it reports in the notes. Never push. Run the full suite on your last commit and record the commit SHA it ran on. When the same check still fails after three attempts to fix it, stop and report it as a blocker, with the last error and what you tried.
 
 Never run an action that `git revert` cannot undo outside a local or test environment, such as a destructive migration, a payment, a deletion in an external service, or a deploy. Write the code for it, verify it locally, and name in the notes the action left for a person to run. When the suite cannot pass without the action, report a blocker.
 
