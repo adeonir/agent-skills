@@ -52,7 +52,7 @@ npx skills add adeonir/agent-skills/<skill-name>
 | **[brief](skills/product/brief)** | Brief from the available materials: background, objectives, audience, scope, constraints, and gaps |
 | **[copywriting](skills/product/copywriting)** | Copy for brand, product, and UX surfaces — write, extract, refresh, revoice, sync, plus critique and audit |
 | **[design-md-builder](skills/product/design-md-builder)** | Visual identity — explore a direction, assess or evolve an existing one, and author its tokens |
-| **[domain-language](skills/product/domain-language)** | Canonical domain vocabulary: challenge, sharpen, and record terms as they resolve |
+| **[domain-modeling](skills/product/domain-modeling)** | Domain model in a glossary: canonical terms, contexts, and how the contexts relate |
 | **[epic-tracker](skills/product/epic-tracker)** | Epics, stories, spikes, and bugs — tracked in Linear or GitHub |
 | **[open-pencil-workflows](skills/product/open-pencil-workflows)** | Batch edits, auto-layout fixes, and layout checks for OpenPencil designs |
 | **[research](skills/product/research)** | Sourced evidence on a product or code question: findings, implications, unknowns, and open questions |
@@ -109,7 +109,7 @@ flowchart TD
 
 Dotted arrows show optional handoffs. The visual path ends at `design-md-builder`. `copywriting` can supply final copy after it. `code-review`, `commit`, and `pull-request` act after implementation when needed.
 
-**debug**, **prototype**, **create-rule**, **create-skill**, **domain-language**, **grill-me**, **take-notes**, **handoff**, **retro**, **skill-feedback**, and **wrap-up** run when their own jobs are needed.
+**debug**, **prototype**, **create-rule**, **create-skill**, **domain-modeling**, **grill-me**, **take-notes**, **handoff**, **retro**, **skill-feedback**, and **wrap-up** run when their own jobs are needed.
 **storytelling** runs at any phase and reads whatever materials exist.
 **open-pencil-workflows** extends the official [open-pencil](https://github.com/open-pencil/open-pencil/tree/master/skills/open-pencil) skill and needs it installed.
 
@@ -159,11 +159,11 @@ docs/
 ├── adr/            # write-docs: append-only decision log
 ├── design/         # design-md-builder: locked direction (moodboard.md) · storytelling: storytelling.md
 ├── features/       # write-docs: feature PRD and design doc per feature
-├── glossaries/     # domain-language: <context>.md per context, when the glossary is split
+├── glossaries/     # domain-modeling: <context>.md per context, when the glossary is split
 └── product/        # brief: brief-<slug>.md · brainstorm: brainstorm-<work>.md · write-docs: project PRD and design-doc · copywriting: copy.yaml · app-flow: FLOWS.md
 
 DESIGN.md           # design-md-builder: visual identity tokens
-GLOSSARY.md         # domain-language: canonical domain terms
+GLOSSARY.md         # domain-modeling: canonical domain terms, contexts, and their relationships
 PRODUCT.md          # write-docs: product positioning
 PROJECT.md          # spec-driven: committed project memory
 ```

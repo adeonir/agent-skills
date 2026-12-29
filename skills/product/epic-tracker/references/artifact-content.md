@@ -16,6 +16,10 @@ A resolved decision enters as fact (`Reset links expire in 15 minutes`), never a
 
 Upstream sources — a project PRD, feature PRD, feature design doc, design doc, ADR, parent epic, pasted log or advisory — stay read-only. Extract only what maps to this artifact, then say it in the artifact's own language: strip section numbers, reference and ticket codes, code identifiers, and document or sibling-artifact names. The artifact carries the facts, not the source's tokens. Where a stripped token still has to survive, the mode file names the field that holds it.
 
+## Use the project's terms
+
+When the project has a glossary, read the root `GLOSSARY.md` and, when it has a `## Contexts` section, the glossary of each listed context the artifact concerns, and use its terms in the title and the body text this run writes. Quoted interface text, error messages, logs, and a requirement kept verbatim stay as they are.
+
 ## Anchor to where the work lands
 
 The session's working tree is input, like the conversation. A pointer or an identifier resolves on the mainline, never on the temporary state the session stands on: a branch name, a pull request head, a preview deployment, a local path, and a line number in a pending change all move or disappear at merge.

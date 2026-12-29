@@ -77,6 +77,8 @@ A pull request is read in a temporary worktree, which is removed after the revie
 
 **Q: What guideline files does it read?** A: `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`, `.editorconfig`, `.claude/rules/*.md`, and `.agents/rules/*.md` inside the repository root, taken from the base branch when it reviews a pull request. Personal global settings (e.g. `~/.claude/`) are excluded.
 
+**Q: Does it read the glossary?** A: Yes, when the project has a `GLOSSARY.md`. It suggests the glossary's term when new code uses a rejected word. When the glossary lists contexts, it also points out code that changes another context's data directly or uses its terms untranslated.
+
 **Q: Where does the issue come from?** A: An issue you name in the request, else the one in the branch name, the commit messages, or the pull request. A spec is checked in full; a task of a spec is checked against its own criteria, with the spec as context. With no issue, the check is skipped and the totals line shows `Issue: none`.
 
 **Q: Why are some issues not reported?** A: Conservative confidence scoring (≥ 80) in both modes, plus a separate judge in deep. Code smells and simplification are reported as `suggestion` or `nit` when they come with a concrete rewrite; style preferences and hypotheticals are intentionally skipped.

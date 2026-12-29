@@ -41,6 +41,7 @@ Before writing a document to disk, verify:
 - [ ] No contradictions: read each statement that excludes or limits (an Out of Scope item) against each statement that requires (a requirement). A pair that cannot both hold is a contradiction — resolve it with the user.
 - [ ] No unresolved TBD blocks the document's purpose
 - [ ] The document has one purpose
+- [ ] When the project has a glossary, each domain concept in the text this run wrote carries its glossary term
 - [ ] Every claim that another document says something was checked against that document: read the passage and cite it as file:line
 - [ ] Requirements are concrete and carry no invented numbers
 - [ ] In a document with requirements, every requirement serves the stated problem; resolve one that does not with the user, by cutting it or moving it to Later or Out of Scope

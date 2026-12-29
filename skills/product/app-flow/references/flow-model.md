@@ -54,6 +54,7 @@ flowchart LR
 4. Flows connect through named hand-offs — the terminal node of one names the flow that receives it (signup → onboarding, browse → product). A flow that ends anywhere but its success exit with no named receiver is a gap, not a shortcut.
 5. Detail by priority — the 1–2 flows of highest value get full branch coverage; the rest get drafted happy-path only, and stay consistent with the same rules.
 6. Fix readability in the source — when a rendered diagram reads poorly, drop labels the notation does not require, merge repeated conditions into a diamond, and reorder declarations; never rely on placing labels by hand.
+7. Use the glossary's terms — when the project has a glossary, read it and name flows, state changes, and business rules with its terms; a screen keeps the name the product shows.
 
 ## Well-formed flow
 

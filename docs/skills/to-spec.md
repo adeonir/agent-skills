@@ -32,8 +32,8 @@ flowchart TD
 
 ## Output
 
-One tracker issue per spec, with the `spec` label. When the spec settles a term the glossary does not hold, it asks whether to record it through `domain-language`.
+One tracker issue per spec, with the `spec` label. When the spec settles a term the glossary does not hold, it asks whether to record it through `domain-modeling`.
 
 ## Requirements
 
-A configured Linear or GitHub tracker, reached through a connected tool or authenticated CLI. `domain-language` is optional, for recording terms.
+A configured Linear or GitHub tracker, reached through a connected tool or authenticated CLI. `domain-modeling` is optional, for recording terms.

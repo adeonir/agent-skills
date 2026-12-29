@@ -65,6 +65,8 @@ docs/features/<feature-slug>/design-doc.md
 
 **Q: Can a feature have a PRD, a design doc, or both?** A: Yes. When both are requested, the feature PRD is written first and the design doc references it without duplicating its content.
 
+**Q: How do the documents use the glossary?** A: When the project has a `GLOSSARY.md`, every document uses its terms. When the glossary lists contexts, the Design Doc also records which modules implement each one, how they communicate, and where terms are translated.
+
 **Q: What if there is no PRD when starting a Design Doc?** A: Design Doc discovery runs without it and gathers the product context the Overview needs. When `docs/product/PRD.md` exists, the skill reads it for context and cites it in References.
 
 **Q: What content stays out of each document?** A: PRODUCT carries positioning and no requirements. The PRD carries the product specification and no architecture, stack, APIs, or UI components. The Design Doc carries the technical foundation and cites the PRD instead of copying it. An ADR carries one decision. Content relevant to two documents stays in the one that owns the subject, and the other links to it.
