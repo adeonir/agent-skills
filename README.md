@@ -32,6 +32,7 @@ npx skills add adeonir/agent-skills/<skill-name>
 | **[commit](skills/engineering/commit)** | Conventional commits, one per subject, with messages written from the staged diff |
 | **[debug-tools](skills/engineering/debug-tools)** | Evidence-led debugging, from investigation to verified fix |
 | **[implement](skills/engineering/implement)** | Implement a spec with each task in a fresh sub-agent integrated on one branch, several standalone tasks in parallel on their own branches, or one task or request on the current branch or a new one |
+| **[prototype](skills/engineering/prototype)** | Answer a question about logic or UI with throwaway code |
 | **[pull-request](skills/engineering/pull-request)** | Open a pull request with evidence and follow its CI, or merge one that is ready |
 | **[spec-driven](skills/engineering/spec-driven)** | Spec-driven feature development from spec to delivery, with acceptance-criteria traceability |
 | **[strip-comments](skills/engineering/strip-comments)** | Delete narrating and excusing comments and fix the code they were covering |
@@ -112,7 +113,7 @@ flowchart TD
 
 Dotted arrows show optional handoffs. The visual path goes through `design-md-builder` to `craft-ui`. `copywriting` can supply final copy after it. `code-review`, `commit`, and `pull-request` act after implementation when needed.
 
-**debug-tools**, **create-rule**, **create-skill**, **domain-language**, **grill-me**, **take-notes**, **handoff**, **retro**, **skill-feedback**, and **wrap-up** run when their own jobs are needed.
+**debug-tools**, **prototype**, **create-rule**, **create-skill**, **domain-language**, **grill-me**, **take-notes**, **handoff**, **retro**, **skill-feedback**, and **wrap-up** run when their own jobs are needed.
 **storytelling** runs at any phase and reads whatever materials exist.
 **open-pencil-workflows** extends the official [open-pencil](https://github.com/open-pencil/open-pencil/tree/master/skills/open-pencil) skill and needs it installed.
 
@@ -155,6 +156,7 @@ spec-driven discovers gap (missing entity, orphan flow, NFR drift)
 ├── design/         # design-md-builder: tune session events · craft-ui: structure.yaml + wireframes/ + mockups/ + experiments/
 ├── implement/      # implement: checklist and notes per spec
 ├── intents/        # to-intents: <id>-<slug>.md per intent, when not saved in Linear
+├── prototypes/     # prototype: one HTML file per question, outside a repository
 ├── research/       # research: <topic>.md reports · spec-driven: research cache
 └── specs/          # spec-driven: per-feature artifacts and state
 

@@ -12,6 +12,7 @@
         "./skills/engineering/commit",
         "./skills/engineering/debug-tools",
         "./skills/engineering/implement",
+        "./skills/engineering/prototype",
         "./skills/engineering/pull-request",
         "./skills/engineering/spec-driven",
         "./skills/engineering/strip-comments",

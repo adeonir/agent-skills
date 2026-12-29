@@ -1,0 +1,3 @@
+interface:
+  display_name: "Prototype"
+  short_description: "Answer a question about logic or UI with throwaway code"
