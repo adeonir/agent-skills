@@ -1,10 +1,10 @@
 ---
-name: rule-creator
+name: create-rule
 description: "Writes standing rules and project facts at project or user level, as a line in AGENTS.md or CLAUDE.md or as a rule file, from a stated convention or fact, an existing rule to change, or the sections of an oversized memory file. Use when adding a coding convention, standing preference, or project fact to the agent instructions, changing an existing rule, or splitting an oversized AGENTS.md or CLAUDE.md into rule files. Not for linter rules, procedural workflows, lifecycle hooks, or one-off task instructions."
 compatibility: Requires python3.
 ---
 
-# Rule Creator
+# Create Rule
 
 Writes standing rules and project facts at project or user level, as a line in a memory file (`AGENTS.md` or `CLAUDE.md`) or as a rule file in the rules directories, from a statement, an existing rule, or an oversized memory file.
 

@@ -46,10 +46,10 @@
       "source": "./",
       "skills": [
         "./skills/productivity/anti-slop",
+        "./skills/productivity/create-rule",
         "./skills/productivity/grill-me",
         "./skills/productivity/handoff",
         "./skills/productivity/plain-spoken",
-        "./skills/productivity/rule-creator",
         "./skills/productivity/session-retro",
         "./skills/productivity/skill-feedback",
         "./skills/productivity/skill-reliability",

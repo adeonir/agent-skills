@@ -8,9 +8,9 @@ The canonical form of a skill — its files, `SKILL.md`, the reference layer, sc
 
 ## Rules
 
-Verifiable conventions live as rules in `.agents/rules/`, loaded automatically when editing skill files. Each rule is managed with the rule-creator skill and uses examples only when they clarify the constraint.
+Verifiable conventions live as rules in `.agents/rules/`, loaded automatically when editing skill files. Each rule is managed with the create-rule skill and uses examples only when they clarify the constraint.
 
-These are authoring rules: path-scoped to the skill files they govern and applied while a skill is written. In a repository that installs `rule-creator`, the same `.agents/rules/` path holds runtime rules for the agent, which are unconditional. Keep the two contexts apart.
+These are authoring rules: path-scoped to the skill files they govern and applied while a skill is written. In a repository that installs `create-rule`, the same `.agents/rules/` path holds runtime rules for the agent, which are unconditional. Keep the two contexts apart.
 
 | Rule file | Scope | Covers |
 |-----------|-------|--------|

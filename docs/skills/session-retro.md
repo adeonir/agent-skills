@@ -18,7 +18,7 @@ flowchart LR
 | Environment | What the `AGENTS.md` files say and which checks already run |
 | Classification | A category and a cause for each point: automated check, standard, navigation, `AGENTS.md` size, no-op, tooling gap, tool economy, or information access |
 | Candidates | A list in chat ordered by severity, each with evidence, cause, and the change, then the categories where nothing was found |
-| Apply | The candidates you pick, applied and left uncommitted; a rule or an `AGENTS.md` line goes through `rule-creator` |
+| Apply | The candidates you pick, applied and left uncommitted; a rule or an `AGENTS.md` line goes through `create-rule` |
 
 ## Usage
 
@@ -37,7 +37,7 @@ A defect in a skill is not a candidate: it comes as a `skill-feedback` block at 
 
 ## Requirements
 
-- The `rule-creator` skill, to apply a change to a rule or an `AGENTS.md`
+- The `create-rule` skill, to apply a change to a rule or an `AGENTS.md`
 - The `skill-feedback` skill, optional, for the defects found in skills
 
 ## FAQ

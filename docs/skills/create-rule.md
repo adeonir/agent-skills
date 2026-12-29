@@ -1,4 +1,4 @@
-# Rule Creator
+# Create Rule
 
 Write standing agent rules and project facts at project or user level, in `AGENTS.md` or `CLAUDE.md` or in a rule file.
 
