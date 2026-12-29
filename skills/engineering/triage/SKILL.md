@@ -53,7 +53,7 @@ An S, M, or L with an open decision keeps its size and goes to `/grill-me <input
 
 ## Position
 
-An open issue waits for a person when it is labelled `human` without `agent`, or when it has unticked criteria and all of them are marked `(human)`.
+An open issue waits for a person when it is labelled `human` without `agent`, or when it has unticked criteria and all of them are marked `human`.
 
 | State | Next |
 |-------|------|

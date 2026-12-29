@@ -28,7 +28,7 @@ When the spec is not none, load the `tdd` skill and build test-first through a b
 
 Never run an action that `git revert` cannot undo outside a local or test environment, such as a destructive migration, a payment, a deletion in an external service, or a deploy. Write the code for it, verify it locally, and name in the notes the action left for a person to run. When the task cannot be finished without the action, report a blocker.
 
-A criterion marked `(human)` is a person's: never attempt it. Prepare the state it needs in the worktree from your final commit, as the last step before reporting, return it with proof none, and put in the notes what the person does. It is never a blocker. Do every other criterion yourself, including one that needs the running app observed.
+A criterion marked `human` is a person's: never attempt it. Prepare the state it needs in the worktree from your final commit, as the last step before reporting, return it with proof none, and put in the notes what the person does. It is never a blocker. Do every other criterion yourself, including one that needs the running app observed.
 
 Before reporting, merge the current tip of [base branch] into your branch, resolve any conflict, and finish the merge with `git commit --no-edit`. Then run the tests your change affects on that commit and record the commit SHA they ran on. [full suite line] Fix a failure your change causes, wherever the fix is. A failure that also happens on [base branch] without your change is not yours: leave it untouched and report it as a note. When the same check still fails after three attempts to fix it, stop and report it as a blocker, with the last error and what you tried.
 

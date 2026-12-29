@@ -63,7 +63,7 @@ Progress:
 1. **Summary:** what the branch does and why, in one to three short sentences, with the smallest visual that makes the point clear: a shaped diff for a change inside an existing structure, Mermaid for an interaction, or a short file tree for ownership.
 2. **Evidence:** `**Before:**` and `**After:**`, each with its command and output, or a line that says what the image shows. Never list passing tests: the CI shows them.
 3. **Merge risk:** what a revert does not undo, such as a migration, deleted data, or a changed public contract, and what it affects. Always present when the title carries `!`.
-4. **Closing reference:** one `Closes #N` line per issue that the user, the branch name, or the commits name, only when `git config --local --get tracker.kind` returns `github`. When closing a parent, omit its sub-issues. Write `Refs #N` instead when the issue or one of its sub-issues has an unticked criterion marked `(human)`, or when an open sub-issue is labelled `human` without `agent`, because the merge would close it before the person's part is done. Add it to a template's body too.
+4. **Closing reference:** one `Closes #N` line per issue that the user, the branch name, or the commits name, only when `git config --local --get tracker.kind` returns `github`. When closing a parent, omit its sub-issues. Write `Refs #N` instead when the issue or one of its sub-issues has an unticked criterion marked `human`, or when an open sub-issue is labelled `human` without `agent`, because the merge would close it before the person's part is done. Add it to a template's body too.
 
 ## Rules
 

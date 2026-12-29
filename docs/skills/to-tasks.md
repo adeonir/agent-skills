@@ -41,7 +41,7 @@ One issue per task, with the `task` label and its blocking tasks. When the sourc
 |--------|-------------|
 | `agent` | An agent does the whole task |
 | `human` | Only a person can do it, such as issuing a credential |
-| `agent` and `human` | An agent does most of it, and a person does the criteria marked `(human)`, such as typing an administrator password |
+| `agent` and `human` | An agent does most of it, and a person does the criteria marked `human`, such as typing an administrator password |
 
 No task waits for a published release or a deployed environment. A requirement that needs one is named in the breakdown review.
 
