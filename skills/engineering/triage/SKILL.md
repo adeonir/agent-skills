@@ -55,7 +55,7 @@ An S, M, or L with an open decision keeps its size and goes to `/grill-me <input
 
 | State | Next |
 |-------|------|
-| The pull request is merged | `/session-retro` when the work ran in this session, otherwise `none` |
+| The pull request is merged | `/session-retro` when the work ran in this session, otherwise `/session-retro <issue or branch>` |
 | The pull request is closed without a merge | `none`; ask the user whether the work continues |
 | The pull request has a failing check | `/debug-tools <check>` |
 | The pull request has requested changes or unresolved comments | `/implement task <requested change>` |
