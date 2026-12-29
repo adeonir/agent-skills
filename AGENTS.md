@@ -28,7 +28,6 @@ agent-skills/
 ├── AGENTS.md                # this file
 ├── CLAUDE.md                # points to AGENTS.md
 ├── README.md                # repo-level skill index
-├── knowledge/               # design guidance for craft-ui
 ├── .artifacts/              # gitignored local artifacts
 └── skills/
     ├── engineering/
@@ -108,7 +107,7 @@ Rules:
 
 `scripts/` and `assets/` are optional. Use them when the skill genuinely needs deterministic operations or static assets — data files for a script, or a file the render inlines into its output (e.g. a stylesheet).
 
-A script's language follows the job, not the skill: pure computation and text validators are Python stdlib (`slop_scan.py`, `validate_copy.py`, `check-contrast.py`); live web preview and render servers are bun/TS (`render-server.ts`, `preview-server.ts`). Match an existing sibling's conventions when adding one — a skill that ships both runtimes declares each in `allowed-tools` (`Bash(bun:*) Bash(python3:*)`).
+A script's language follows the job, not the skill: pure computation and text validators are Python stdlib (`slop_scan.py`, `validate_copy.py`, `check-contrast.py`); live web preview servers are bun/TS (`preview-server.ts`). Match an existing sibling's conventions when adding one — a skill that ships both runtimes declares each in `allowed-tools` (`Bash(bun:*) Bash(python3:*)`).
 
 Skills using MCP must detect availability before invoking the tool, document a fallback when the MCP is unavailable, and mark each dependency hard-required or optional.
 
@@ -118,7 +117,7 @@ Skills write to `docs/` (committed, human-readable, audience-first) or `.artifac
 
 `epic-tracker` writes no artifacts — its output lives in the tracker.
 
-`wrap-up` is the only skill that mutates another skill's artifact: it reads `.artifacts/HANDOFF.md` (owned by `handoff`) to enrich the session notes it writes to Obsidian, then removes the blocks it read — only after every note write succeeds, and never a block another session wrote. Reading a sibling's artifact is ordinary composition (`craft-ui`'s mockup phase integrates the arrangement, tokens, and content); a mutating integrator is the exception, and `wrap-up` is its single instance — no other skill may write to or clear a sibling's artifact.
+`wrap-up` is the only skill that mutates another skill's artifact: it reads `.artifacts/HANDOFF.md` (owned by `handoff`) to enrich the session notes it writes to Obsidian, then removes the blocks it read — only after every note write succeeds, and never a block another session wrote. Reading a sibling's artifact is ordinary composition; a mutating integrator is the exception, and `wrap-up` is its single instance — no other skill may write to or clear a sibling's artifact.
 
 `.artifacts/` is excluded locally via `.git/info/exclude` on first write — it stays out of `git status` without touching `.gitignore`. Commit specific files only when explicitly requested.
 
@@ -133,7 +132,7 @@ Each skill has a page for people at `docs/skills/<skill-name>.md`, generated fro
 
 ## Terminology Disambiguation
 
-`register` / `surface` are shared design vocabulary across `craft-ui`, `design-md-builder`, and `copywriting`: **register** = posture (`brand` vs `product`, two values), **surface** = granular type named by context. Each skill carries its own `brand.md` + `product.md`; the terms must not diverge. `write-docs` originates `register` upstream: its `PRODUCT.md` sets the product's posture (`brand` vs `product`), which the design skills read from that artifact — the definition must not diverge from theirs.
+`register` / `surface` are shared design vocabulary across `design-md-builder` and `copywriting`: **register** = posture (`brand` vs `product`, two values), **surface** = granular type named by context. Each skill carries its own `brand.md` + `product.md`; the terms must not diverge. `write-docs` originates `register` upstream: its `PRODUCT.md` sets the product's posture (`brand` vs `product`), which the design skills read from that artifact — the definition must not diverge from theirs.
 
 ## New Skill Checklist
 

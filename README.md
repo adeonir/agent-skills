@@ -51,7 +51,6 @@ npx skills add adeonir/agent-skills/<skill-name>
 | **[brainstorm](skills/product/brainstorm)** | Structured idea exploration from a blank space or an existing plan, diverge to converge |
 | **[brief](skills/product/brief)** | Brief from the available materials: background, objectives, audience, scope, constraints, and gaps |
 | **[copywriting](skills/product/copywriting)** | Copy for brand, product, and UX surfaces — write, extract, refresh, revoice, sync, plus critique and audit |
-| **[craft-ui](skills/product/craft-ui)** | Wireframe the arrangement, then mockup the visual direction, and deliver the chosen one |
 | **[design-md-builder](skills/product/design-md-builder)** | Visual identity — explore a direction, assess or evolve an existing one, and author its tokens |
 | **[domain-language](skills/product/domain-language)** | Canonical domain vocabulary: challenge, sharpen, and record terms as they resolve |
 | **[epic-tracker](skills/product/epic-tracker)** | Epics, stories, spikes, and bugs — tracked in Linear or GitHub |
@@ -94,14 +93,11 @@ flowchart TD
     DW_T -->|technical context| ET
 
     DW_P -.->|identity input| SB[design-md-builder]
-    SB -.->|visual identity| CU[craft-ui]
     DW_P -.->|product requirements| AF[app-flow]
     DW_P -.->|content input| CW[copywriting]
-    CU -.->|mockup| CW
 
     ET -->|delivery item| SD[spec-driven]
     DW_T -.->|technical context| SD
-    CU -.->|mockup| SD
     CW -.->|final copy| SD
 
     SD -.->|review changes| RL[code-review]
@@ -111,7 +107,7 @@ flowchart TD
     classDef plain fill:transparent,stroke:transparent
 ```
 
-Dotted arrows show optional handoffs. The visual path goes through `design-md-builder` to `craft-ui`. `copywriting` can supply final copy after it. `code-review`, `commit`, and `pull-request` act after implementation when needed.
+Dotted arrows show optional handoffs. The visual path ends at `design-md-builder`. `copywriting` can supply final copy after it. `code-review`, `commit`, and `pull-request` act after implementation when needed.
 
 **debug-tools**, **prototype**, **create-rule**, **create-skill**, **domain-language**, **grill-me**, **take-notes**, **handoff**, **retro**, **skill-feedback**, and **wrap-up** run when their own jobs are needed.
 **storytelling** runs at any phase and reads whatever materials exist.
@@ -128,12 +124,11 @@ For a feature, a common route is:
 5. `write-docs` -> technical decisions and trade-offs when needed.
 6. `epic-tracker` -> delivery work in the tracker.
 7. `design-md-builder` -> visual identity when a visual path is needed.
-8. `craft-ui` -> wireframes and mockups when this visual path is used.
-9. `copywriting` -> final copy when needed, including after the visual path.
-10. `spec-driven` -> feature specification and implementation.
-11. `code-review` -> review of the changes when needed.
-12. `commit` -> commits when needed.
-13. `pull-request` -> pull requests when needed.
+8. `copywriting` -> final copy when needed, including after the visual path.
+9. `spec-driven` -> feature specification and implementation.
+10. `code-review` -> review of the changes when needed.
+11. `commit` -> commits when needed.
+12. `pull-request` -> pull requests when needed.
 
 ### Feedback loop
 
@@ -153,7 +148,7 @@ spec-driven discovers gap (missing entity, orphan flow, NFR drift)
 .artifacts/
 ├── archive/
 │   └── specs/      # spec-driven: specs archived manually
-├── design/         # design-md-builder: tune session events · craft-ui: structure.yaml + wireframes/ + mockups/ + experiments/
+├── design/         # design-md-builder: tune session events
 ├── implement/      # implement: checklist and notes per spec
 ├── intents/        # to-intents: <id>-<slug>.md per intent, when not saved in Linear
 ├── prototypes/     # prototype: one HTML file per question, outside a repository
@@ -162,7 +157,7 @@ spec-driven discovers gap (missing entity, orphan flow, NFR drift)
 
 docs/
 ├── adr/            # write-docs: append-only decision log
-├── design/         # design-md-builder: locked direction (moodboard.md) · craft-ui: chosen mockup · storytelling: storytelling.md
+├── design/         # design-md-builder: locked direction (moodboard.md) · storytelling: storytelling.md
 ├── features/       # write-docs: feature PRD and design doc per feature
 ├── glossaries/     # domain-language: <context>.md per context, when the glossary is split
 └── product/        # brief: brief-<slug>.md · brainstorm: brainstorm-<work>.md · write-docs: project PRD and design-doc · copywriting: copy.yaml · app-flow: FLOWS.md
