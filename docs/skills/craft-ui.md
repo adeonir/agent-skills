@@ -66,6 +66,7 @@ The delivered `docs/design/mockup.html` is self-contained — it opens in a brow
 
 - Bun (for the render server)
 - Python 3 (for the structure linter; PyYAML is used when installed, and a bundled reader covers the template's own format when it is not)
+- The `commit` skill (for in-app experiments)
 
 ## FAQ
 

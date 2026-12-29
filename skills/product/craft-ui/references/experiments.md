@@ -62,7 +62,7 @@ The overlay is the bar: previous and next arrows that cycle the search param, th
 
 The app's own reload shows each change. A verdict that spans variants ("the header from B with the sidebar from C") is a composite: reconcile the type scale, palette, density, and arrangement into one system and add it as a new variant with its key in the overlay tag; the variants it drew from stay on the branch. Done when the user names the chosen variant, in the conversation or through a `choice` event.
 
-**Step 7. Commit the experiment.** Commit every variant, the switch, and the overlay tag on the experiment branch, so the branch reruns as it was judged, then switch back to the branch the user started on. Done when the experiment code is committed.
+**Step 7. Commit the experiment.** Load the `commit` skill on the experiment branch and name the files of every variant, the switch, and the overlay tag, so the branch reruns as it was judged, then switch back to the branch the user started on. Done when the experiment code is committed.
 
 **Step 8. Report.** Report the question the experiment settled, the chosen variant, the property the choice turned on, and the branch as the primary source, in a block the user can paste into the issue that implements it. State that the production implementation rewrites the variant. Done when the report carries the four.
 
