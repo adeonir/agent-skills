@@ -47,6 +47,7 @@
       "skills": [
         "./skills/productivity/anti-slop",
         "./skills/productivity/create-rule",
+        "./skills/productivity/create-skill",
         "./skills/productivity/grill-me",
         "./skills/productivity/handoff",
         "./skills/productivity/plain-spoken",

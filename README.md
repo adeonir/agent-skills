@@ -65,6 +65,7 @@ npx skills add adeonir/agent-skills/<skill-name>
 | ----- | ----------- |
 | **[anti-slop](skills/productivity/anti-slop)** | Edit drafts into sharper, more human prose, with a report of each change against the original |
 | **[create-rule](skills/productivity/create-rule)** | Write standing agent rules at project or user level |
+| **[create-skill](skills/productivity/create-skill)** | Write a new skill that follows the repository's conventions |
 | **[grill-me](skills/productivity/grill-me)** | Round-by-round interview of a plan until every decision is settled, then reports terms and decisions to record |
 | **[handoff](skills/productivity/handoff)** | Save and resume conversation state across sessions |
 | **[plain-spoken](skills/productivity/plain-spoken)** | STE-inspired technical prose with less jargon and preserved precision |
@@ -111,7 +112,7 @@ flowchart TD
 
 Dotted arrows show optional handoffs. The visual path goes through `design-md-builder` to `craft-ui`. `copywriting` can supply final copy after it. `code-review`, `commit`, and `pull-request` act after implementation when needed.
 
-**debug-tools**, **create-rule**, **domain-language**, **grill-me**, **take-notes**, **handoff**, **retro**, **skill-feedback**, and **wrap-up** run when their own jobs are needed.
+**debug-tools**, **create-rule**, **create-skill**, **domain-language**, **grill-me**, **take-notes**, **handoff**, **retro**, **skill-feedback**, and **wrap-up** run when their own jobs are needed.
 **storytelling** runs at any phase and reads whatever materials exist.
 **open-pencil-workflows** extends the official [open-pencil](https://github.com/open-pencil/open-pencil/tree/master/skills/open-pencil) skill and needs it installed.
 

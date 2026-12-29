@@ -4,7 +4,7 @@ Authoring conventions for skills in this repository.
 
 This file is **repo-level guidance for skill authors**. It is never installed alongside skills and never reaches the consumer. Each skill ships via `skills.sh`.
 
-The canonical form of a skill — its files, `SKILL.md`, the reference layer, scripts, and assets — is defined in [`knowledge/skill-architecture-patterns.md`](knowledge/skill-architecture-patterns.md). Read it before writing or reshaping a skill.
+The canonical form of a skill — its files, `SKILL.md`, the reference layer, scripts, and assets — is defined in [`skills/productivity/create-skill/references/skill-pattern.md`](skills/productivity/create-skill/references/skill-pattern.md). Read it before writing or reshaping a skill. The rules in `.agents/rules/` win where they differ from it.
 
 ## Rules
 
@@ -28,7 +28,7 @@ agent-skills/
 ├── AGENTS.md                # this file
 ├── CLAUDE.md                # points to AGENTS.md
 ├── README.md                # repo-level skill index
-├── knowledge/               # the skill pattern
+├── knowledge/               # design guidance for craft-ui
 ├── .artifacts/              # gitignored local artifacts
 └── skills/
     ├── engineering/
@@ -121,6 +121,15 @@ Skills write to `docs/` (committed, human-readable, audience-first) or `.artifac
 `wrap-up` is the only skill that mutates another skill's artifact: it reads `.artifacts/HANDOFF.md` (owned by `handoff`) to enrich the session notes it writes to Obsidian, then removes the blocks it read — only after every note write succeeds, and never a block another session wrote. Reading a sibling's artifact is ordinary composition (`craft-ui`'s mockup phase integrates the arrangement, tokens, and content); a mutating integrator is the exception, and `wrap-up` is its single instance — no other skill may write to or clear a sibling's artifact.
 
 `.artifacts/` is excluded locally via `.git/info/exclude` on first write — it stays out of `git status` without touching `.gitignore`. Commit specific files only when explicitly requested.
+
+## Skill Documentation
+
+Each skill has a page for people at `docs/skills/<skill-name>.md`, generated from the skill. The agent reads `SKILL.md` and `references/`, never the page.
+
+- `display_name` is the H1 of the page, and `short_description` is its tagline.
+- The page takes its requirements from `compatibility` and `dependencies`, its integrations from the skills that the description and triggers name, and its output from the paths that the steps declare.
+- The `README.md` index and `.claude-plugin/marketplace.json` hold exactly the set of skills on disk.
+- Every host loads all descriptions at startup. Keep their total inside the smallest host budget, 8000 characters by default in Codex; when it exceeds that, shorten descriptions or remove skills.
 
 ## Terminology Disambiguation
 

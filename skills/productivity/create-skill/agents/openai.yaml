@@ -1,0 +1,3 @@
+interface:
+  display_name: "Create Skill"
+  short_description: "Write a new skill that follows the repository's conventions"
