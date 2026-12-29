@@ -1,10 +1,10 @@
 ---
-name: debug-tools
+name: debug
 description: "Evidence-led debugging for unexpected, silent, intermittent, or regressed behavior, including slowdowns and leaks. Use when tracing a bug to its root cause, finding what broke something that used to work, adding or removing targeted debug logs, or verifying a fix. Not for known one-line fixes, code review of a diff, runtime review of deployed services, or PM bug triage."
 compatibility: Requires python3 and git.
 ---
 
-# Debug Tools
+# Debug
 
 Find a bug's root cause from evidence, fix it once the user approves, and verify the fix.
 

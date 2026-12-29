@@ -30,7 +30,7 @@ Only read: change no file, branch, issue, or pull request, and never run the ski
 
 | Input | Next |
 |-------|------|
-| A defect or slowdown whose cause is unknown | `/debug-tools <symptom>` |
+| A defect or slowdown whose cause is unknown | `/debug <symptom>` |
 | Finished changes to assess | `/code-review` |
 | A spec or task issue | Position |
 | An idea, a document, an intent, any other issue, or a defect whose cause is known | Sizes |
@@ -57,7 +57,7 @@ An S, M, or L with an open decision keeps its size and goes to `/grill-me <input
 |-------|------|
 | The pull request is merged | `/retro` when the work ran in this session, otherwise `/retro <issue or branch>` |
 | The pull request is closed without a merge | `none`; ask the user whether the work continues |
-| The pull request has a failing check | `/debug-tools <check>` |
+| The pull request has a failing check | `/debug <check>` |
 | The pull request has requested changes or unresolved comments | `/implement task <requested change>` |
 | The pull request has a running check or waits for a required review | `none`; name what it waits for |
 | The pull request is open and no row above matches | `/pull-request merge <number>` |

@@ -30,7 +30,7 @@ npx skills add adeonir/agent-skills/<skill-name>
 | ----- | ----------- |
 | **[code-review](skills/engineering/code-review)** | Confidence-scored review of local changes, a branch, or a pull request, in quick and deep modes, checked against its issue |
 | **[commit](skills/engineering/commit)** | Conventional commits, one per subject, with messages written from the staged diff |
-| **[debug-tools](skills/engineering/debug-tools)** | Evidence-led debugging, from investigation to verified fix |
+| **[debug](skills/engineering/debug)** | Evidence-led debugging, from investigation to verified fix |
 | **[implement](skills/engineering/implement)** | Implement a spec with each task in a fresh sub-agent integrated on one branch, several standalone tasks in parallel on their own branches, or one task or request on the current branch or a new one |
 | **[prototype](skills/engineering/prototype)** | Answer a question about logic or UI with throwaway code |
 | **[pull-request](skills/engineering/pull-request)** | Open a pull request with evidence and follow its CI, or merge one that is ready |
@@ -109,7 +109,7 @@ flowchart TD
 
 Dotted arrows show optional handoffs. The visual path ends at `design-md-builder`. `copywriting` can supply final copy after it. `code-review`, `commit`, and `pull-request` act after implementation when needed.
 
-**debug-tools**, **prototype**, **create-rule**, **create-skill**, **domain-language**, **grill-me**, **take-notes**, **handoff**, **retro**, **skill-feedback**, and **wrap-up** run when their own jobs are needed.
+**debug**, **prototype**, **create-rule**, **create-skill**, **domain-language**, **grill-me**, **take-notes**, **handoff**, **retro**, **skill-feedback**, and **wrap-up** run when their own jobs are needed.
 **storytelling** runs at any phase and reads whatever materials exist.
 **open-pencil-workflows** extends the official [open-pencil](https://github.com/open-pencil/open-pencil/tree/master/skills/open-pencil) skill and needs it installed.
 

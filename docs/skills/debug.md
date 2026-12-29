@@ -1,4 +1,4 @@
-# Debug Tools
+# Debug
 
 Evidence-led debugging, from investigation to verified fix.
 
@@ -51,7 +51,7 @@ cleanup debug statements
 
 ## FAQ
 
-**Q: When should I use debug-tools vs static code review?** A: Use debug-tools for runtime issues and unexpected behavior. Use code review for static analysis of code changes.
+**Q: When should I use debug vs static code review?** A: Use debug for runtime issues and unexpected behavior. Use code review for static analysis of code changes.
 
 **Q: What if the first fix doesn't work?** A: The workflow loops back to investigation with new evidence. After 3 failed attempts, it stops fixing and gives an architectural assessment instead of retrying the same approach.
 

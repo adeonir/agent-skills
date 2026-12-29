@@ -19,7 +19,7 @@ flowchart TD
 | L | One deliverable that takes several tasks | `to-spec` |
 | XL | More than one deliverable | `to-intents` |
 
-An S, M, or L with an open decision goes to `grill-me` first. Each intent that `to-intents` writes can come back as an input and gets its own size. A bug with an unknown cause goes to `debug-tools`.
+An S, M, or L with an open decision goes to `grill-me` first. Each intent that `to-intents` writes can come back as an input and gets its own size. A bug with an unknown cause goes to `debug`.
 
 ## Usage
 

@@ -10,7 +10,7 @@
       "skills": [
         "./skills/engineering/code-review",
         "./skills/engineering/commit",
-        "./skills/engineering/debug-tools",
+        "./skills/engineering/debug",
         "./skills/engineering/implement",
         "./skills/engineering/prototype",
         "./skills/engineering/pull-request",
