@@ -1,6 +1,6 @@
 # Implement
 
-Implement a spec with each task in a fresh sub-agent integrated on one branch, or one task or request in the session or, with `--subagent`, in one sub-agent.
+Implement a spec with each task in a fresh sub-agent integrated on one branch, several standalone tasks in parallel on their own branches, or one task or other agreed work in the session or, with `--subagent`, in one sub-agent.
 
 ## What It Does
 
@@ -16,7 +16,10 @@ flowchart TD
     H --> F
     F -->|Tasks unblocked| E
     F -->|Nothing ready| G[Report]
-    M -->|task| I[Read the task or request]
+    M -->|several tasks| O[Read the tasks]
+    O --> P[One sub-agent per task on its own branch]
+    P --> Q[Report with overlaps]
+    M -->|one task| I[Read the source]
     I --> J{--subagent?}
     J -->|no| K[Implement in the session]
     J -->|yes| L[One sub-agent implements on a chosen tier]
@@ -27,21 +30,28 @@ flowchart TD
 | Mode | Output |
 |------|--------|
 | Spec | One integration branch per spec, reused across runs; one fresh implementer per ready task in its own worktree; the integration branch fast-forwarded to each finished task, with a lighter merger bringing a task up to a moved integration branch; integration tracked in `.artifacts/implement/[issue-id]/checklist.md` with investigation notes beside it; a report of tasks with commits and verification, blockers, and tasks not started |
-| Task | Commits on the chosen branch for one task of a spec, a standalone task, or a free-form request, implemented directly in the session by default or by one sub-agent with a chosen model tier with `--subagent`, with a task issue left in progress for its pull request to close, and a report of commits, verification, and blockers |
+| Several tasks | One branch and worktree per standalone task, each implemented by a fresh sub-agent in parallel, and a report of commits, verification, blockers, and the files more than one branch changed |
+| One task | Commits on the chosen branch for one task of a spec, a standalone task, or other agreed work, implemented directly in the session by default or by one sub-agent with a chosen model tier with `--subagent`, with a task issue left in progress for its pull request to close, and a report of commits, verification, and blockers |
 
 ## Usage
 
 ```text
-/implement spec implement every task of this spec issue
-/implement task implement this task of the spec
-/implement task implement this standalone task that has no spec
-/implement task --subagent implement this task in a sub-agent
-/implement task add a retry to the failed upload request
+/implement implement every task of this spec issue
+/implement implement this task of the spec
+/implement implement these standalone tasks in parallel
+/implement --subagent implement this task in a sub-agent
+/implement implement the plan in docs/plan.md
+/implement add a retry to the failed upload request
+/implement implement what we agreed
 ```
+
+One task can come from an issue, a file, a link, text, or the conversation. A spec and several tasks come from issues.
+
+The `spec` and `task` arguments are optional, as in `/implement spec 40`. Without them, the issue's label decides: `spec` implements the whole spec, and `task` implements that task. An issue with neither label runs as one task, several issues run as several tasks, and work that is not in an issue runs as one task.
 
 ## Output
 
-In `spec` mode: local commits on the integration branch `[issue-id]-[slug]`, one branch per task until it is integrated, each task set to in progress on dispatch and to done once it is integrated with every criterion ticked, the spec set to in progress with its first task, and the checklist and investigation notes in `.artifacts/implement/[issue-id]/`; the main checkout is never switched. In `task` mode: local commits on the chosen branch, with a task issue set to in progress. Nothing is pushed.
+In `spec` mode: local commits on the integration branch `[issue-id]-[slug]`, one branch per task until it is integrated, each task set to in progress on dispatch and to done once it is integrated with every criterion ticked, the spec set to in progress with its first task, and the checklist and investigation notes in `.artifacts/implement/[issue-id]/`; the main checkout is never switched. In `task` mode: local commits on the chosen branch, or on one branch per task when there are several, with each task issue set to in progress. Nothing is pushed.
 
 A task labelled only `human` is work only a person can do, so no mode implements it. In `spec` mode, the tasks that depend on it wait until it is done in the tracker, and the report lists it.
 
@@ -57,4 +67,4 @@ Git. For `spec` mode, a connected tracker tool or authenticated CLI with sub-iss
 
 ## Integration
 
-Loads the `tdd` skill to build each task of a spec test-first, and the `commit` skill to commit.
+Loads the `tdd` skill when the change alters behavior a test can verify, and the `commit` skill to commit.

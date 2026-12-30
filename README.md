@@ -31,7 +31,7 @@ npx skills add adeonir/agent-skills/<skill-name>
 | **[code-review](skills/engineering/code-review)** | Confidence-scored review of local changes, a branch, or a pull request, in quick and deep modes, checked against its issue |
 | **[commit](skills/engineering/commit)** | Conventional commits, one per subject, with messages written from the staged diff |
 | **[debug](skills/engineering/debug)** | Evidence-led debugging, from investigation to verified fix |
-| **[implement](skills/engineering/implement)** | Implement a spec with each task in a fresh sub-agent integrated on one branch, several standalone tasks in parallel on their own branches, or one task or request on the current branch or a new one |
+| **[implement](skills/engineering/implement)** | Implement a spec with each task in a fresh sub-agent integrated on one branch, several standalone tasks in parallel on their own branches, or one task or other agreed work on the current branch or a new one |
 | **[prototype](skills/engineering/prototype)** | Answer a question about logic or UI with throwaway code |
 | **[pull-request](skills/engineering/pull-request)** | Open a pull request with evidence and follow its CI, or merge one that is ready |
 | **[spec-driven](skills/engineering/spec-driven)** | Spec-driven feature development from spec to delivery, with acceptance-criteria traceability |
@@ -39,7 +39,7 @@ npx skills add adeonir/agent-skills/<skill-name>
 | **[tdd](skills/engineering/tdd)** | Build a change test-first, with tests anchored to the spec, issue, or request at confirmed seams |
 | **[to-intents](skills/engineering/to-intents)** | Turn inputs into concrete intents with the user, saved as Linear documents or local files |
 | **[to-spec](skills/engineering/to-spec)** | Turn agreed context into a behavior and technical specification tracked as an issue |
-| **[to-tasks](skills/engineering/to-tasks)** | Break a plan, a spec, or the conversation into tasks with their blocking tasks, registered in the tracker |
+| **[to-tasks](skills/engineering/to-tasks)** | Break a plan, a spec, a described change, or the conversation into tasks with their blocking tasks, registered in the tracker |
 | **[tracker-config](skills/engineering/tracker-config)** | Configure the project's issue tracker, Linear or GitHub, in the repository's local git config |
 | **[triage](skills/engineering/triage)** | Size an input or locate the work, and name the next skill |
 

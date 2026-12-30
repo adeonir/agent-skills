@@ -18,11 +18,11 @@ flowchart TD
 |-------|--------|
 | Context | Intended outcome and constraints |
 | Investigation | Grounded decisions, unverified claims marked, and the chosen test boundary |
-| Open decisions | One round of questions on what changes user-visible behavior or scope, and on the test boundary when there is a choice; a decision the user cannot answer goes to Further notes |
+| Open decisions | One round of questions on what changes user-visible behavior or scope, and on the test boundary when there is a choice; the run stops and lists any decision still open |
 | Specification | Draft with problem statement, solution, expected behavior, out of scope, implementation decisions, testing decisions, further notes, and reference, checked against the context and the code |
 | Save | One tracker issue with the `spec` label, returned with the numbers and test boundaries chosen without asking |
 
-Every check in the spec runs with the existing code and what the spec delivers, without waiting for a release. The steps of a manual test stay out of the spec.
+Every check in the spec runs with the existing code and what the spec delivers. The delivery ends at the code committed on the branch, so no check depends on anything that happens after it. The steps of a manual test stay out of the spec.
 
 ## Usage
 

@@ -1,6 +1,6 @@
 # To Tasks
 
-Break a plan, a spec, or the conversation into tasks an agent can implement.
+Break a plan, a spec, a described change, or the conversation into tasks an agent can implement.
 
 ## What It Does
 
@@ -18,18 +18,19 @@ flowchart TD
 
 | Phase | Output |
 |-------|--------|
-| Source | Requirements, decisions, and exclusions from a plan, a spec, or the conversation, plus any existing sub-issues |
+| Source | Requirements, decisions, and exclusions from an issue, a file, a link, text, or the conversation, plus any existing sub-issues |
 | Investigation | Prefactor candidates, wide mechanical changes, and open questions whose answers change the tasks |
 | Breakdown | Tasks cut as vertical slices that together cover the requirements, each with its blocking tasks |
-| Breakdown review | User-approved titles, one-line summaries, blocking tasks, and labels, plus the questions still unanswered |
+| Breakdown review | User-approved titles, one-line summaries, blocking tasks, and labels, plus the questions still unanswered and the open exclusions, which are the differences between the source and the code that the tasks leave out |
 | Registration | One issue per task, with its blocking tasks |
-| Return | Task links, and the unanswered questions with the requirements they leave uncovered |
+| Return | Task links, the unanswered questions with the requirements they leave uncovered, and any open exclusions not yet approved |
 
 ## Usage
 
 ```text
 /to-tasks break this spec issue into tasks
 /to-tasks break the plan in docs/plan.md into tasks
+/to-tasks break adding a retry to failed uploads into tasks
 /to-tasks break what we discussed into tasks
 ```
 
@@ -41,11 +42,11 @@ One issue per task, with the `task` label and its blocking tasks. When the sourc
 |--------|-------------|
 | `agent` | An agent does the whole task |
 | `human` | Only a person can do it, such as issuing a credential |
-| `agent` and `human` | An agent does most of it, and a person does the criteria marked `human`, such as typing an administrator password |
+| `agent` and `human` | An agent does most of it, and a person does the criteria marked `human`, such as judging whether a printed label is legible |
 
-Each criterion is in one task, where it can be proved. When the proof needs an environment that no task delivers, such as two signed builds and a local update feed, a separate verification task prepares it and proves those criteria.
+Each criterion is in one task, where it can be proved. When the proof needs an environment that neither the code nor the tasks deliver, a separate verification task prepares it and proves those criteria.
 
-No task waits for a published release or a deployed environment. A requirement that needs one is named in the breakdown review.
+The delivery ends at the code committed on the branch, so no task or criterion depends on anything that happens after it.
 
 ## Requirements
 
