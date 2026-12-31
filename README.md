@@ -70,7 +70,7 @@ npx skills add adeonir/agent-skills/<skill-name>
 | **[handoff](skills/productivity/handoff)** | Save and resume conversation state across sessions |
 | **[plain-spoken](skills/productivity/plain-spoken)** | STE-inspired technical prose with less jargon and preserved precision |
 | **[retro](skills/productivity/retro)** | Propose changes to the agent's environment from what went wrong in a session |
-| **[skill-feedback](skills/productivity/skill-feedback)** | Report a skill's defects from the session where it ran, ready for the session that edits it |
+| **[skill-feedback](skills/productivity/skill-feedback)** | Report a skill's defects from the session where it ran, or judge that feedback and apply what you approve |
 | **[skill-reliability](skills/productivity/skill-reliability)** | Score a skill's trigger precision and workflow risk, then propose verifiable fixes |
 | **[take-notes](skills/productivity/take-notes)** | Obsidian notes for projects, challenges, brag docs, and transcriptions |
 | **[wrap-up](skills/productivity/wrap-up)** | Session and daily notes in Obsidian at the end of a work session |
