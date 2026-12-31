@@ -11,6 +11,9 @@ require('./run.js')(async function (ids, get) {
       const bottom = y + height
       if (child.rotation) {
         findings.push({kind: 'rotated', id})
+      // The plugin API exposes no skew field; an unrotated layer with a slanted y axis is skewed.
+      } else if (Math.abs(child.relativeTransform[0][1]) > 1e-6) {
+        findings.push({kind: 'skewed', id})
       } else {
         if (x < 0 || y < 0 || right > frame.width || bottom > frame.height) {
           findings.push({kind: frame.clipsContent ? 'clipped' : 'overflow', id, parent: frame.id})
