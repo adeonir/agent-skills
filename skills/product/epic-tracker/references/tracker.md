@@ -89,8 +89,6 @@ Dependencies travel as structured `blocked_by` metadata. Resolve URLs to tracker
 
 The relation is the record, and no artifact body carries a copy of it. When a create carves work out of an artifact that already exists and that artifact depends on the new one, the stored relation belongs to the existing artifact: once the create returns an id, call `set_dependencies` on that artifact with its `blocked_by` plus the new id.
 
-If a referenced blocker does not exist, skip it with a warning and report the omitted relation; never claim a link that was not established.
-
 ## Priority
 
 Any epic, story, spike, or bug can carry a `priority` — `urgent`, `high`, `medium`, or `low`. It is orthogonal to every other field: severity states how badly a defect breaks the product for whoever hits it, priority states what to pick up next, and the two are set independently on the same bug.
