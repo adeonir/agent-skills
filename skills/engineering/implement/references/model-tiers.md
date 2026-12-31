@@ -16,11 +16,11 @@ At each dispatch, map the tier to a model of the active provider: its smallest o
 
 ## Reasoning Effort
 
-Choose the effort of each sub-agent together with its tier, by what the work calls for:
+Choose the effort of each sub-agent together with its tier, from the levels its model offers, by what the work calls for:
 
-- `low`: the path is known, copies a pattern, or its architecture and contract decisions are already settled in the spec.
-- `medium`: the work needs chained reasoning, tracing interactions across parts, or finding a cause before coding.
-- `high`: subtle concurrency, complex invariants, or a bug with no obvious cause.
+- Lower levels: the path is known, copies a pattern, or its architecture and contract decisions are already settled in the spec.
+- Middle levels: the work needs chained reasoning, tracing interactions across parts, or finding a cause before coding.
+- Upper levels: subtle concurrency, complex invariants, or a bug with no obvious cause.
 
 Pass the model and the effort explicitly in the dispatch tool's arguments, even when they match your own settings: a sub-agent dispatched without them can inherit the orchestrator's model.
 
@@ -30,6 +30,6 @@ When a sub-agent ends with an error and returns no report, show the user the err
 
 ## When a Check Still Fails
 
-When the only blocker in an implementer's, a merger's, or a fixer's report is a check that still fails after its three attempts, make one effort escalation: continue the same session, on the same model, with the effort one step higher, because a model switch loses the prompt cache. Give it the last error and what it tried, let it make up to three more attempts on that check, and have it report in the same format as its brief. When the check still fails, or the sub-agent already ran at `high`, the work is blocked. Record each effort escalation under Notes.
+When the only blocker in an implementer's, a merger's, or a fixer's report is a check that still fails after its three attempts, make one effort escalation: continue the same session, on the same model, with the effort one step higher, because a model switch loses the prompt cache. Give it the last error and what it tried, let it make up to three more attempts on that check, and have it report in the same format as its brief. When the check still fails, or the sub-agent already ran at the highest effort its model offers, the work is blocked. Record each effort escalation under Notes.
 
 Every other blocker, such as a missing decision, a contradiction, or an action that cannot be undone, stays a blocker, because more effort does not resolve it.
