@@ -10,7 +10,8 @@ flowchart TD
     A --> B[Prepare integration branch]
     B --> C[Rebuild state from the checklist]
     C --> D[Investigate when tasks need it]
-    D --> E[Dispatch ready tasks]
+    D --> S[Ask for open design choices tasks share]
+    S --> E[Dispatch ready tasks]
     E --> F[Integrate each finished task]
     F -->|Integration branch moved| H[Merge with a merger]
     H --> F
@@ -57,7 +58,7 @@ A task labelled only `human` is work only a person can do, so no mode implements
 
 In a task labelled `agent` and `human`, the agent does everything except the criteria marked `human`. In `task` mode with one task, it asks you to do them at the end. In the other runs, the report lists them, the task stays in progress, and its worktree is kept for you. Once you tick them, the next `spec` run closes the task and removes the worktree. A task that needs the result of one of those criteria waits for it.
 
-When a task finishes, the acceptance criteria that a test, a command, or an observation of the running app proves are ticked in its issue. In `spec` mode, once no task is ready or running, the decisions the blocked tasks need are asked in one message, and the tasks you answer for run again.
+When a task finishes, the acceptance criteria that a test, a command, or an observation of the running app proves are ticked in its issue. In `spec` mode, a design choice that is still open and that more than one task depends on is asked before the first dispatch. Once no task is ready or running, the decisions the blocked tasks need are asked in one message, and the tasks you answer for run again.
 
 In the runs that use sub-agents, each task runs on a light, medium, or heavy model, chosen by how much the task leaves uncertain, with medium as the default. Sub-agents start at low reasoning effort, and the orchestrator raises it to medium or high when the work needs more reasoning. When a model, its provider, or a usage limit fails, a fresh sub-agent continues in the same worktree on another model. When an implementer's, a merger's, or a fixer's only blocker is a check that still fails after three attempts, it first gets one reasoning-effort step up in its own session when the host lets effort be set there, and then, if it still fails or is already at high effort or that step is unavailable, one model tier up in a fresh dispatch when the host lets a model be chosen. The report lists each model that ran, each replacement, and each escalation.
 

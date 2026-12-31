@@ -10,7 +10,7 @@ Judge a task by the uncertainty it leaves, not by its size: a rename across twen
 |------|---------|
 | Light | A mechanical change whose path the task already describes, or that copies an existing pattern |
 | Medium | New behavior inside the existing architecture |
-| Heavy | An open design choice, concurrency, a data migration, security, or a contract other tasks consume |
+| Heavy | A design choice that no other task depends on, concurrency, a data migration, security, or a contract other tasks consume |
 
 Medium is the default for implementers. Investigation runs on light, a merger starts on light, and a fixer starts on medium. Heavy models spend the user's plan limits fastest, so choose heavy only when you can name what in the task requires it.
 
