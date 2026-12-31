@@ -53,7 +53,7 @@ A `CLAUDE.md` at either level may hold its content behind `@path` imports: a one
 
 1. **Stack mismatch.** Project level only. Read `package.json`, `pyproject.toml`, `Cargo.toml`, `go.mod`, or the equivalent to identify the stack; when the rule names a stack the project does not use, flag it and ask whether to proceed. Skip at user level, because a rule spanning every project is not bound to the current one's stack.
 2. **Duplicate topic.** Match the intended topic against the rules index. Topic identity is the path relative to the rules directory, so `frontend/testing.md` and `backend/testing.md` are distinct topics. When a file matches, read it: already covered → tell the user and drop the candidate; adjacent topic → propose appending an H2 section instead of a new file.
-3. **Contradiction.** Read the memory files at both levels with imports resolved (`AGENTS.md`, `CLAUDE.md`, and `.claude/CLAUDE.md` in the project, `~/.claude/CLAUDE.md` at user level), the memory file of the folder the rule targets, plus the rules in the other directories. When a line there already states it, tell the user and drop the candidate; a section being split out of its own source does not count. When the rule contradicts an instruction there, flag both passages and ask which wins. When the conflict crosses levels, name the winner: project.
+3. **Contradiction.** Read the memory files at both levels with imports resolved (`AGENTS.md`, `CLAUDE.md`, and `.claude/CLAUDE.md` in the project, `~/.agents/AGENTS.md` and `~/.claude/CLAUDE.md` at user level), the memory file of the folder the rule targets, plus the rules in the other directories. When a line there already states it, tell the user and drop the candidate; a section being split out of its own source does not count. When the rule contradicts an instruction there, flag both passages and ask which wins. When the conflict crosses levels, name the winner: project.
 
 Flag findings as a short list and let the user decide. Never override silently.
 
@@ -97,16 +97,6 @@ In the Claude home, a rule for one folder is a path-scoped rule file, not a memo
 **Project signals:** the input names a stack, directory, or framework of the current repository, or says "this project", "here", "in this repo". A path signal is a project signal.
 
 **No signal → ask.** Never infer the level from the content of the rule; writing to a user directory reaches every project on the machine.
-
-When the rule belongs to several projects but not all of them, neither level fits. Write the rule once into a shared directory the user names, then link it into this project's rules directory:
-
-```bash
-ln -s ~/shared-claude-rules/security.md .claude/rules/security.md
-```
-
-Never use `ln -sf` for any link: the link must fail on an existing path rather than replace what is there. Only the current project is reachable, so the report carries the same command for the user to run in the others rather than linking outside the working directory.
-
-Symlinks in a rules directory are resolved and loaded normally, and a circular link is detected rather than followed. A linked rule has a blast radius wider than its directory: changing it writes through to every project linked to the same target.
 
 ### Scope
 

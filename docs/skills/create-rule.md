@@ -68,9 +68,7 @@ Claude Code loads `.claude/rules/` without a manual `@` import, recursively, so 
 
 **Q: Can a user-level rule be path-scoped?** A: No. Path-scoped user rules are not documented as supported and are reported to be ignored, so a path signal resolves the level to project.
 
-**Q: What if the rule belongs to several projects but not all of them?** A: Neither level fits, so the rule is written once into a shared directory you name and linked into the current project, for example `ln -s ~/shared-claude-rules/security.md .claude/rules/security.md`. Only the current project is reachable, so the report gives the same command for you to run in the others.
-
-**Q: What happens when I edit a linked rule?** A: The change writes through to the shared target, so the skill names the target and every project it reaches before applying.
+**Q: What happens when I edit a linked rule?** A: The change writes through to the link's target, so the skill names the target before applying.
 
 **Q: What if a rule already exists for the same topic?** A: The context check reads the memory files and all four directories. When the existing rule already covers the input, the skill stops. When the topic is adjacent, it proposes a new H2 in the existing file. When the rules contradict, it asks which wins, and across levels it names the winner: project.
 

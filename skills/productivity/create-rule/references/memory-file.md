@@ -10,6 +10,7 @@ The memory file sets the destination directory, never a judgment about a section
 |--------|-------------|
 | `./AGENTS.md` | `.agents/rules/` |
 | `./CLAUDE.md`, `./.claude/CLAUDE.md` | `.claude/rules/` |
+| `~/.agents/AGENTS.md` | `~/.agents/rules/` |
 | `~/.claude/CLAUDE.md` | `~/.claude/rules/` |
 
 One run has one source, so one destination level. Never move a section across levels: when a project section reads as a personal preference that belongs at user level, report it as a finding and leave it in the source; the user runs the split again against the other source if they agree.
