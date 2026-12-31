@@ -27,7 +27,7 @@ Progress:
 
 3. **Dispatch the tasks.** Load [implementer-brief.md](implementer-brief.md) and dispatch every task that is not blocked at once, with no fixed limit. This is a tasks run: give each brief the base branch, the full suite line for a tasks run, and as spec the parent when it is a spec, or `none`. Load [in-progress-status.md](in-progress-status.md) and set each task to the tracker's in-progress status as it is dispatched. Load [model-tiers.md](model-tiers.md), choose the tier, model, and reasoning effort of each task, and print one line per task with its tier, model, effort, and reason. Spawn one fresh implementer sub-agent per task with the brief and its inputs, on that model. Done when every task that is not blocked is dispatched.
 
-4. **Collect the reports.** Load [model-tiers.md](model-tiers.md). Apply its model replacement, effort escalation, and tier retry rules to reports that qualify, giving each fresh dispatch the brief and its inputs for a previous attempt and returning to this step on each new report until no replacement or escalation remains. Any other report with blockers makes the task blocked. In the issue of each finished task, tick each acceptance criterion the report gives a proof for, and change nothing else in the body. Every dispatched task keeps its worktree and its branch. Done when every dispatched task is finished or blocked, with no replacement or escalation still running, and the proven criteria of the finished ones are ticked.
+4. **Collect the reports.** Load [model-tiers.md](model-tiers.md). Apply its rules to a sub-agent that ends with an error and to a check that still fails, and return to this step on each new report. A report that remains with blockers makes the task blocked. In the issue of each finished task, tick each acceptance criterion the report gives a proof for, and change nothing else in the body. Every dispatched task keeps its worktree and its branch. Done when every dispatched task is finished or blocked, with no effort escalation still running, and the proven criteria of the finished ones are ticked.
 
 5. **Find the overlaps.** For each finished task, list the files its branch changed with `git diff --name-only [base branch]...[task branch]`. A file that more than one branch changed is an overlap: those branches may conflict when they merge. Done when every finished branch's list has been compared with the others.
 
@@ -42,7 +42,7 @@ Progress:
    Overlaps: [each file more than one branch changed, with those branches, or none]
    Blockers: [each blocked task with its reason, or none]
    Models: [each task with the model of each implementer that ran on it, in order, prefixed with its task ID, or none]
-   Notes: [each observation and deviation from the implementer reports, each criterion with no proof that is not marked `human`, each tracker update that was skipped or failed, each model replacement, each effort escalation, each tier retry, and each model or effort you could not set as chosen, prefixed with its task ID, or none]
+   Notes: [each observation and deviation from the implementer reports, each criterion with no proof that is not marked `human`, each tracker update that was skipped or failed, and each effort escalation, prefixed with its task ID, or none]
    Human: [each unticked `human` criterion, with its task ID, its worktree, and what the person does, or none]
    ```
 
