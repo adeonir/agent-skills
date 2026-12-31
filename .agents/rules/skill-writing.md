@@ -82,3 +82,9 @@ Run `npx -y example-cli@latest lint`.
 Use the v2 endpoint: `api.example.com/v2/messages`.
 Run `npx -y example-cli@2.4.1 lint`.
 ```
+
+## Observed Failures Only
+
+**Impact: MEDIUM**
+
+Write a condition, exception, or fallback only for a failure that a run showed or a behavior the user decided. A feedback report authorizes a fix for the failure it reports and nothing around it. Leave a guessed failure out of the file, because each guard written for one is text the next edit has to reconcile.
