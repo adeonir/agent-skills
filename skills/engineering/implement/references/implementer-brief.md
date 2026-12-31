@@ -4,7 +4,7 @@ The brief and inputs a fresh implementer sub-agent receives for one task.
 
 ## Inputs
 
-Give the sub-agent pointers, not copies, and no conversation context:
+Fill the template under Brief with these inputs and send the filled text as the sub-agent's prompt. Point to issues and files instead of copying their contents, and add no conversation context:
 
 - The task issue ID, read through the tracker, or `none` when the source is not an issue
 - The spec issue ID when the task belongs to a spec, or `none`
