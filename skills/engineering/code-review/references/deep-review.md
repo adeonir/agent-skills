@@ -14,7 +14,7 @@ Two agents always run; three are conditional:
 - **bug-scan** and **compliance** — always.
 - **issue** — when an issue was found. If not, skip it.
 - **git-history** — when the changed files have meaningful history (skip on brand-new files with no prior commits).
-- **prior-PRs** — when `gh` is available **and** the repo has a GitHub remote. If not, skip it and note the skip in the totals line.
+- **prior-PRs** — when the repo has a GitHub remote **and** GitHub MCP or `gh` reaches it. If not, skip it and note the skip in the totals line. Give this agent the GitHub channel rule from the skill's Rules.
 
 ## Fan Out by Material
 
@@ -26,7 +26,7 @@ Dispatch the active agents in a single turn, one fresh sub-agent each. Each retu
 | compliance | fast model | the gathered guideline files | diff vs explicit documented rules — follow `guidelines-audit.md` |
 | issue | reasoning model | the issue content, its parent spec when it is a task, and the implementation notes | missing/partial, incorrect, and out-of-scope behavior — follow `issue-review.md` |
 | git-history | reasoning model | `git log` / `git blame` of `CHANGED_FILES` | regressions, reverted fixes, and changes that contradict why the code was last touched |
-| prior-PRs | fast model | past PRs touching these files + their review comments (`gh`) | recurring concerns reviewers raised before that apply again |
+| prior-PRs | fast model | past PRs touching these files + their review comments, from GitHub | recurring concerns reviewers raised before that apply again |
 
 ## Judge (batched, strongest model)
 

@@ -67,7 +67,7 @@ A pull request is read in a temporary worktree, which is removed after the revie
 - GitHub MCP or `gh` CLI — to review a pull request
 - GitHub MCP, `gh` CLI, or Linear MCP — optional, to read an issue the change references
 - A host that can open a session on another model — only to review with a model you name
-- `gh` CLI — optional, for the deep review's prior-PRs pass; it is skipped gracefully when `gh` or a GitHub remote is absent
+- GitHub MCP or `gh` CLI — optional, for the deep review's prior-PRs pass; it is skipped gracefully when neither reaches GitHub or a GitHub remote is absent
 
 ## FAQ
 

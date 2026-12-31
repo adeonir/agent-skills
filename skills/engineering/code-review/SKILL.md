@@ -2,7 +2,7 @@
 name: code-review
 description: "Code review of local changes, a branch, or a pull request, in quick and deep modes, with confidence-scored findings and a check of the change against its spec, task, or other issue. Use for diff review, pull request review, guideline audits, issue compliance review, re-reviewing fixes, or applying findings. Not for markdown or prose review, manual acceptance testing, visual design review, or commit and branch mechanics."
 argument-hint: "[pull request | issue] [deep]"
-compatibility: Requires git and python3 3.9 or newer. Reads a pull request through GitHub MCP or gh, and a referenced issue through GitHub MCP, gh, or Linear MCP; gh also serves the deep review's prior-PRs pass.
+compatibility: Requires git and python3 3.9 or newer. Reads pull requests and GitHub issues through GitHub MCP or gh, and Linear issues through Linear MCP.
 allowed-tools: Bash(git:*) Bash(gh:*) Bash(find:*) Bash(python3:*) Read Write Edit Task
 ---
 
@@ -71,5 +71,7 @@ On a re-review, the report opens with a status table with the columns `Finding`,
 9. **Verdict:** the script's `VERDICT:` text as it stands, `Ready` or `Changes needed`, with the number of items to confirm when there are any. On a partial review, append `, on a partial review`.
 
 ## Rules
+
+Reach GitHub through GitHub MCP, and through the `gh` CLI when the MCP is not available, does not have the operation, or its token has no access. When GitHub refuses the operation for any other reason, report the refusal and never retry it through `gh`.
 
 Write every line as a present-tense fact about the code under review, never the review session behind it or the conversation around it ("as discussed", "as you asked", "the user confirmed"). The status table is the one record of what changed since the previous review, and it carries no conversation either.
