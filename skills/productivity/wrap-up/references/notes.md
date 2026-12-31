@@ -51,7 +51,7 @@ When generating a filename from user input:
 
 Skip this check when bootstrap added the entry in this run. Otherwise, list `<obsidian.path>/` with List a folder, and write nothing until the check ends.
 
-When the folder is missing and bootstrap updated the entry with a new path, warn the user that the old folder still needs renaming to the new path in Obsidian's file explorer, and wait. List the folder again when the user says it is done, and repeat the warning while it is missing. Never move the folder or its notes. When the user declines the rename, continue, name the old folder in the report, and skip Update older notes.
+When the folder is missing and bootstrap updated the entry with a new path, warn the user that the old folder still needs renaming to the new path in Obsidian's file explorer, and wait until the user says it is done. Never move the folder or its notes.
 
 When the folder is missing and bootstrap did not update the entry, ask the user whether it was renamed. On yes, ask for the new path and run `python3 <this-skill>/scripts/registry.py --registry ~/.config/wrap-up/projects.yml update --from "<root>" --path "<new-path>"`, using `root` from the lookup, then use the new path; on exit 2, report the script's message and stop. On no, continue with the current path.
 

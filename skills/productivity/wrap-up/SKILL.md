@@ -62,7 +62,7 @@ The daily note has the title `<Weekday, Month D, YYYY>`, the calendar day it cov
 3. **Observations:** `- #<category> <observation>` bullets with a free-form category, such as `#pattern`, `#method`, `#cadence`, `#blocker`, or `#mood`: cross-cutting day-level facts and recurring practice, never a method tried once in a session.
 4. **Relations:** `- contains [[<session note>]]` for today's session notes and other day-level references.
 
-The report in Step 6 gives the session note path, when one was written, and the daily note path; what the notes record in one to three sentences, and what changed on an update; then every open item: handoff blocks left because they belong to other sessions, a failed write, an old Obsidian folder the user did not rename, older notes updated or left with a link to the previous project name, and the past-month daily notes grouped by target folder. With no open item, it says so. It never pastes either note.
+The report in Step 6 gives the session note path, when one was written, and the daily note path; what the notes record in one to three sentences, and what changed on an update; then every open item: handoff blocks left because they belong to other sessions, a failed write, older notes updated or left with a link to the previous project name, and the past-month daily notes grouped by target folder. With no open item, it says so. It never pastes either note.
 
 ## Rules
 

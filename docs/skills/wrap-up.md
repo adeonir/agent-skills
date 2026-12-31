@@ -59,7 +59,7 @@ The skill runs only from the slash command; the model never starts it on its own
 
 **Q: What if the project is not in the registry yet?** A: A bootstrap prompt asks for project name, Obsidian path, and base tags. The new entry is appended to `~/.config/wrap-up/projects.yml`.
 
-**Q: What if the repo moved or the project was renamed?** A: When the old root no longer exists, the skill offers to update that entry instead of adding a second one. If the Obsidian folder is not at the new path, it warns you to rename the folder in Obsidian's file explorer, waits, and checks again; it never moves the folder itself.
+**Q: What if the repo moved or the project was renamed?** A: When the old root no longer exists, the skill offers to update that entry instead of adding a second one. If the Obsidian folder is not at the new path, it warns you to rename the folder in Obsidian's file explorer and waits; it never moves the folder itself.
 
 **Q: What if I renamed the project's Obsidian folder?** A: When the folder at `obsidian.path` no longer exists, the skill asks whether it was renamed and updates the entry with the new path.
 

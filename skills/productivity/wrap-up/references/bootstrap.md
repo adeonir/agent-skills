@@ -10,7 +10,7 @@ When the lookup listed entries whose root no longer exists, ask the user whether
 
 Ask the user for the new project name, Obsidian path, and base tags, showing the current values to keep.
 
-Run `python3 <this-skill>/scripts/registry.py --registry ~/.config/wrap-up/projects.yml update --from "<old-root>" --name "<name>" --path "<obsidian-path>" --tags "<tags>"`. The script moves the entry to the repo root and reads it back. On exit 2 because the repo root already has an entry, show that entry and ask whether to overwrite it; on yes, run the command again with `--replace`. On any other exit 2, report the script's message and stop.
+Run `python3 <this-skill>/scripts/registry.py --registry ~/.config/wrap-up/projects.yml update --from "<old-root>" --name "<name>" --path "<obsidian-path>" --tags "<tags>"`. The script moves the entry to the repo root and reads it back. On exit 2, report the script's message and stop.
 
 Keep the `previous_name`, `previous_obsidian_path`, and `previous_tags` the script prints for the notes. Done when the script exits 0.
 
