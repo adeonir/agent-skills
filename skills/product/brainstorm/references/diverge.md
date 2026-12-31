@@ -44,6 +44,4 @@ With fewer than 4 alternatives, apply unused techniques before advancing.
 
 ## Error Handling
 
-- The user wants to skip to a specific solution: warn once that brainstorming value comes from exploring alternatives; suggest formalizing as a document if they already have a direction.
 - The alternatives feel too similar: apply inversion or constraint removal to generate genuinely different options.
-- The problem is too narrow for 4 alternatives: check whether it is too specific — broaden the scope or decompose differently.

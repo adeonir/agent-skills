@@ -48,7 +48,7 @@ Present a recommendation with its rationale, stated as a recommendation, not a d
 
 ## User Decision
 
-The user picks the direction or asks to loop back. A picked direction goes to the challenge. A loop back returns to discovery with the refined understanding; state what new information is needed before restarting.
+The user picks the direction or asks to loop back. A picked direction goes to the challenge. On a loop back, carry the refined understanding and state what new information is needed before restarting.
 
 ## Challenge
 
@@ -59,10 +59,8 @@ Attack the chosen direction before capture. The challenge always runs; the `deep
 
 When reasoning alone cannot settle a decisive assumption, write one Open Questions item naming the smallest disposable experiment, what it would test, and which observation would rule out the direction. Leave the assumption open. Do not run the experiment or count the prototype as a deliverable.
 
-The direction either survives and goes to capture, or the challenge finds a hole: name the hole, then loop back — to diverge when new alternatives could close it, to discovery when the hole is in the motivation or the constraints.
+The direction either survives, or the challenge finds a hole: name the hole.
 
 ## Error Handling
 
-- Every alternative eliminated by constraints: loop back to discovery; the constraints may be too tight, or the problem needs reframing.
-- The user cannot decide between the top two: name the one question that would break the tie, and suggest answering it before deciding.
-- The user wants to combine everything: warn about the complexity, and ask which trade-off they are trying to avoid.
+- Every alternative eliminated by constraints: the constraints may be too tight, or the problem needs reframing.
