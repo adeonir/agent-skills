@@ -17,7 +17,3 @@ With an issue in hand, run the Check Findings Against the Issue section of `issu
 ## Guidelines
 
 - The findings agent covers every concern in one pass; do not silently drop one because the diff "looks" unrelated.
-
-## Error Handling
-
-- Binary files in diff: skip them and note them in the summary.

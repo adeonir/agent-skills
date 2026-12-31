@@ -48,5 +48,3 @@ Return the violations under the heading `## Guidelines Compliance`, each as one 
 ## Error Handling
 
 - No guideline files found: skip the compliance check and return the line `No guideline files found.`; the main agent adds it to the `## Summary`
-- Guideline file is empty: skip it and continue
-- Ambiguous guideline: do not report violations for unclear rules

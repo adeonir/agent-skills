@@ -11,7 +11,7 @@ Stop at the first source that yields an issue:
 3. The issue references in the commit messages of the reviewed range (`#123`, `Closes #45`, `ENG-123`).
 4. On a pull request, the issues its title or description references.
 
-Read the tracker from `git config --local --get-regexp '^tracker\.'`: `kind` names it, and `repository` or `team` scopes it. Read a GitHub issue through GitHub MCP, or with `gh issue view <number> --repo <repository>` when GitHub MCP is not available. Read a Linear issue through its MCP. Before the first call to any tracker MCP tool, take its fully qualified name from the host catalog and read its argument schema; never guess either. When the settings are missing, or no tool reaches the issue, treat the reference as unresolved. A `#<number>` that is a pull request is not an issue.
+Read the tracker from `git config --local --get-regexp '^tracker\.'`: `kind` names it, and `repository` or `team` scopes it. Read a GitHub issue through GitHub MCP, or with `gh issue view <number> --repo <repository>` when GitHub MCP is not available. Read a Linear issue through its MCP. Before the first call to any tracker MCP tool, take its fully qualified name from the host catalog and read its argument schema; never guess either. When the settings are missing, or no tool reaches the issue, treat the reference as unresolved, and report it when the user passed it. A `#<number>` that is a pull request is not an issue.
 
 When a source yields several issues, all of them count, except a task whose spec is among them: the spec covers it.
 
@@ -69,5 +69,4 @@ Return the gaps under the heading `## Issue Compliance`, each as one item that o
 
 ## Error Handling
 
-- An issue the user passed is unreachable: report it, skip the issue agent, and show `Issue: none` in the totals line
 - Ambiguous requirement: do not report gaps against it

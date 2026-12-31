@@ -30,7 +30,7 @@ Dispatch the active agents in a single turn, one fresh sub-agent each. Each retu
 
 ## Judge (batched, strongest model)
 
-Collect every finding from every agent and pass them to **one** judge on the strongest available model in a single call. When this session was started as the conductor, it is the judge: score the findings here, with no judge sub-agent. For each finding it returns a confidence score 0-100 (rubric in `common.md`), and the `To confirm` line for a `critical` finding it scores 60 to 79; for guideline findings it confirms the cited rule actually says what the finding claims, and for issue findings that the quoted requirement says what the gap claims. The judge is independent of the finders — a finder never scores its own work.
+Collect every finding from every agent and pass them to **one** judge on the strongest available model in a single call. For each finding it returns a confidence score 0-100 (rubric in `common.md`), and the `To confirm` line for a `critical` finding it scores 60 to 79; for guideline findings it confirms the cited rule actually says what the finding claims, and for issue findings that the quoted requirement says what the gap claims. The judge is independent of the finders — a finder never scores its own work.
 
 ## Assemble
 
@@ -41,7 +41,3 @@ Collect every finding from every agent and pass them to **one** judge on the str
 ## Guidelines
 
 - Skip a conditional agent cleanly and note it, rather than running it on empty material.
-
-## Error Handling
-
-- `gh` unavailable or no GitHub remote: skip prior-PRs, note it, continue.

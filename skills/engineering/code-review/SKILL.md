@@ -14,7 +14,7 @@ Review code in quick or deep mode, annotating the diff against hallucination and
 
 Start immediately when triggered; no confirmation needed to begin.
 
-When the request names a model, before Step 1 open a new session on that model through the host, with the user's request, to run this skill as the conductor. Tell the user where that session is and end here. The conductor works every step: it picks the mode, dispatches the sub-agents, judges the findings, and asks the user which fixes to apply. When the host cannot open a session on that model, tell the user and stop.
+When the request names a model, before Step 1 open a new session on that model through the host, with the user's request, to run this skill from Step 1. Tell the user where that session is and end here. When the host cannot open a session on that model, tell the user and stop.
 
 Copy this checklist and tick it off:
 
@@ -33,7 +33,7 @@ Resolve `<this-skill>` to the directory the `SKILL.md` was read from; if the hos
 
 2. **Locate the issue.** Load [issue-review.md](references/issue-review.md) · the issue sources, what each kind of issue puts under check, the implementation notes, and the issue check, and work its Locate the Issue section. Done when the issue content is in hand, or the totals line will show `Issue: none`.
 
-3. **Run the mode.** Load [common.md](references/common.md) · the trust boundary, the line allowlist, the confidence rubric, and the finding format, and [guidelines-audit.md](references/guidelines-audit.md) · the standards check. Every agent receives both, with `ANNOTATED_DIFF` and `CHANGED_FILES`. Load [concerns.md](references/concerns.md) · the concern checklist, and [smells.md](references/smells.md) · the code smells, for the agent that reviews the diff. On a pull request, brief every agent as the Read section of `pull-request.md` states. Run every agent, except the judge of a conductor session, as a fresh sub-agent with no conversation context, so the review stays independent of the session that wrote the change. Invoking this skill is the user's request for those sub-agents. Only when the host cannot start a sub-agent, run the agents inline in this session and mark it in the totals line. Then pick the mode:
+3. **Run the mode.** Load [common.md](references/common.md) · the trust boundary, the line allowlist, the confidence rubric, and the finding format, and [guidelines-audit.md](references/guidelines-audit.md) · the standards check. Every agent receives both, with `ANNOTATED_DIFF` and `CHANGED_FILES`. Load [concerns.md](references/concerns.md) · the concern checklist, and [smells.md](references/smells.md) · the code smells, for the agent that reviews the diff. On a pull request, brief every agent as the Read section of `pull-request.md` states. This session is the main agent. Run every other agent as a fresh sub-agent with no conversation context, so the review stays independent of the session that wrote the change. Invoking this skill is the user's request for those sub-agents. Only when the host cannot start a sub-agent, run the agents inline in this session and mark it in the totals line. Then pick the mode:
 
    - **Quick** is the default ("review", "check my diff"): load [quick-review.md](references/quick-review.md) · the walkthrough and findings pass.
    - **Deep** runs when the user asks for depth ("deep review", "full review") or the change is risky or wide-reaching: load [deep-review.md](references/deep-review.md) · the fan-out by material and the judge, at higher cost.
@@ -60,7 +60,7 @@ Resolve `<this-skill>` to the directory the `SKILL.md` was read from; if the hos
 
 On a re-review, the report opens with a status table with the columns `Finding`, `Status`, and `Notes`: one row per prior finding, with its `file:line` and title, its status `fixed`, `persisting`, or `regressed`, and a short detail. Then comes the title `# Code Review: <branch, pull request, or working tree>` and the line `` Reviewed against `<base>` | <date> ``, followed by these sections, each written as `## <title>`, in this order. An optional section with nothing to show is left out. Every item keeps the number the script gave it.
 
-1. **Summary:** a plain-language walkthrough of what the change does, grouped by area or file, in two to five sentences; then every `Issue conflict:` line, every skipped binary file, every `Anomaly:` line, and the `No guideline files found.` line when the audit returned it.
+1. **Summary:** a plain-language walkthrough of what the change does, grouped by area or file, in two to five sentences; then every `Issue conflict:` line, every `Anomaly:` line, and the `No guideline files found.` line when the audit returned it.
 2. **Findings:** the script's `## Findings` items.
 3. **Guidelines Compliance:** the script's `## Guidelines Compliance` items.
 4. **Issue Compliance:** the script's `## Issue Compliance` items; left out when the issue agent was skipped.
