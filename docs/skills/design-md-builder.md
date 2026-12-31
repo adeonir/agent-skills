@@ -51,7 +51,7 @@ compare DESIGN.md with the previous version
 ```text
 DESIGN.md                         # only identity source, at the project root
 docs/design/moodboard.md          # locked direction when exploration ran
-docs/design/moodboard/<direction>/ # optional tiles when an image tool generated them
+docs/design/moodboard/<direction>/ # optional tiles from the image generator the user picked
 docs/design/design.html           # explicit preview export only
 docs/design/styleguide.html       # explicit preview export only
 .artifacts/design/preview/        # transient views and feedback events
@@ -65,7 +65,7 @@ The frontmatter contains only `colors`, `typography`, `rounded`, `spacing`, and 
 - Python for supplemental component contrast.
 - Bun for interactive preview.
 - Optional design-tool MCP for reading an existing user-owned design file.
-- Optional image-generation tool for direction tiles.
+- Optional image generator, chosen by the user, for direction tiles.
 
 ## FAQ
 
