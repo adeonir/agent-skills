@@ -47,7 +47,7 @@ Progress:
    - **`commit_title`:** the pull request title followed by `(#{number})`. When the title is not `type: description`, write one from the pull request's diff in that form. Never use the default `Merge pull request #N`.
    - **`commit_message`:** a single space, because an empty string makes GitHub fill in its default message. With `gh`, pass `--body ""`.
 
-   For `rebase`, GitHub keeps the original commits and ignores both. Then read the pull request again with method `get`. When `merged` is not `true`, wait and read it once more, and stop and report when it is still not. Done when `merged` is `true`.
+   For `rebase`, GitHub keeps the original commits and ignores both. Then read the pull request again with method `get`. Done when `merged` is `true`.
 
 5. **Clean up.** Update the local base in the checkout that already holds `{base}`, or in the main one when none does; `git worktree list --porcelain` shows both. Run the rest of this step there too:
 
