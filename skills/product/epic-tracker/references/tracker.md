@@ -30,7 +30,7 @@ Trackers reflow the markdown they store: Linear in particular collapses list ite
 
 Read the tracker from `git config --local --get-regexp '^tracker\.'` before the first tracker operation: `kind` names it, and `team` and `project`, or `repository`, give the destination. Consume these settings without writing them. When they are missing, report that the tracker needs configuring with tracker-config, retain any draft, and stop; never choose a tracker.
 
-Reach GitHub through GitHub MCP, or the `gh` CLI when GitHub MCP is not available, and Linear through its MCP. Execute the generic operations below through that channel, inspecting each tool's contract before calling it and using fully qualified MCP tool names. If a required operation is unavailable, report that limitation.
+Reach GitHub through GitHub MCP, and through the `gh` CLI when the MCP is not available, does not have the operation, or its token has no access. When GitHub refuses the operation for any other reason, report the refusal and never retry it through `gh`. Reach Linear through its MCP. Execute the generic operations below through the tracker's channel, inspecting each tool's contract before calling it and using fully qualified MCP tool names. If no channel has a required operation, report that limitation.
 
 ## Explicit Override
 
