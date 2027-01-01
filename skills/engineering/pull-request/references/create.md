@@ -56,7 +56,7 @@ Progress:
 
 ## Output format
 
-**Title:** `type: description` or `type(scope): description`, in the imperative and in the form of the project's log. Use the commit's subject when the branch has one commit, and otherwise a description that covers the branch. Leave out file names, exact values, and fillers such as `improve logic`. Add `!` before the colon when the issue, the spec, or the user says the change breaks compatibility, or when the diff shows what breaks and for whom. Never add it on a suspicion.
+**Title:** Write `type: description` in the imperative. Read the titles of the last 10 merged pull requests, or all of them when fewer exist. Use `type(scope): description` only when at least three titles include a scope and none omit it. For a single commit, take the description from its subject. Otherwise, describe the whole branch. Leave out file names, exact values, and fillers such as `improve logic`. Add `!` before the colon when the issue, the spec, or the user says the change breaks compatibility, or when the diff shows what breaks and for whom. Never add it on a suspicion.
 
 **Body:** these parts in this order, the first three as `## <title>` sections. Leave out any part except Summary when it has nothing to carry.
 

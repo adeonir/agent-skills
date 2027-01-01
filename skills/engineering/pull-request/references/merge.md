@@ -32,7 +32,7 @@ Progress:
 
    Use the method that at least three entries share and no other method matches; ask the user when there is none. Save it in the repository's local git config with `git config --local tracker.merge-method {method}`. Done when `{method}` is `squash`, `merge`, or `rebase`.
 
-3. **Check the state.** Call `GitHub:pull_request_read` with method `get`, keep `head.sha` as `{head-sha}`, and act on `mergeable_state`:
+3. **Check the state.** Call `GitHub:pull_request_read` with method `get`, keep `head.sha` as `{head-sha}` and `title` as `{title}`, and act on `mergeable_state`:
 
    | State | Action |
    |-------|--------|
@@ -44,7 +44,7 @@ Progress:
    Done when the state is `clean`.
 
 4. **Merge.** Call `GitHub:merge_pull_request` with `merge_method: {method}`, `expectedHeadSha: {head-sha}`, and the message below. When it fails and Rules allows no other channel, stop and report the error.
-   - **`commit_title`:** the pull request title followed by `(#{number})`. When the title is not `type: description`, write one from the pull request's diff in that form. Never use the default `Merge pull request #N`.
+   - **`commit_title`:** `{title} (#{number})`. When `{title}` matches neither `type: description` nor `type(scope): description`, write one from the pull request's diff in the form `type: description`. Never use the default `Merge pull request #N`.
    - **`commit_message`:** a single space, because an empty string makes GitHub fill in its default message. With `gh`, pass `--body ""`.
 
    For `rebase`, GitHub keeps the original commits and ignores both. Then read the pull request again with method `get`. Done when `merged` is `true`.
