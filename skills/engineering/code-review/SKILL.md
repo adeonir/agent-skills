@@ -14,8 +14,6 @@ Review code in quick or deep mode, annotating the diff against hallucination and
 
 Start immediately when triggered; no confirmation needed to begin.
 
-When the request names a model, before Step 1 open a new session on that model through the host, with the user's request, to run this skill from Step 1. Tell the user where that session is and end here. When the host cannot open a session on that model, tell the user and stop.
-
 Copy this checklist and tick it off:
 
 ```text

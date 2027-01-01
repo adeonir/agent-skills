@@ -50,7 +50,6 @@ deep review my changes
 full review
 apply the suggested fixes
 re-review to check if the issues are fixed
-review my changes with <model>
 ```
 
 ## Output
@@ -66,14 +65,11 @@ A pull request is read in a temporary worktree, which is removed after the revie
 - The `commit` skill — to commit each fix
 - GitHub MCP or `gh` CLI — to review a pull request
 - GitHub MCP, `gh` CLI, or Linear MCP — optional, to read an issue the change references
-- A host that can open a session on another model — only to review with a model you name
 - GitHub MCP or `gh` CLI — optional, for the deep review's prior-PRs pass; it is skipped gracefully when neither reaches GitHub or a GitHub remote is absent
 
 ## FAQ
 
 **Q: Quick vs deep — when do I use which?** A: Quick is the default: two cheap agents (a walkthrough and a generalist findings pass) over the diff, plus an issue pass when an issue exists — fast, good for everyday changes. Deep fans out across different materials — the diff, your guideline files, the issue, git history, and prior PRs — with a separate judge, and costs more. Use it on risky or wide-reaching changes, or say "deep review".
-
-**Q: What happens when I name a model?** A: The skill opens a new session on that model, and the review runs there the same way as without a model. You follow it there; it does not report back to the session you started from. When the host cannot open a session on that model, the skill tells you and stops.
 
 **Q: How does it keep cost down?** A: Model tiering. Quick runs the walkthrough on a fast model, and the findings and issue passes on a reasoning model. Deep runs the reasoning model for bug-scan, issue, and git-history, and the fast model for compliance and prior-PRs; the single batched judge runs on the strongest model, since it is the only gate to the report. The history and PR passes are skipped when there is nothing to read.
 
